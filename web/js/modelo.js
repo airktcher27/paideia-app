@@ -103,6 +103,7 @@ export function crearRutaDesde(d, leida, { estado = "por-empezar", semilla = nul
   const ruta = {
     id: nuevoId(), nombre: leida.nombre || "Ruta sin nombre", areas, nivel: leida.nivel || "", objetivo: leida.objetivo || "",
     descripcion: leida.descripcion || "", fuente: leida.fuente || "", estado, semilla, creada: ahora, editada: ahora,
+    serie: leida.serie || "", parte: leida.parte || null, requiere: leida.requiere || [],
     modulos: (leida.modulos || []).map((m) => ({
       id: nuevoId(), nombre: m.nombre, objetivo: m.objetivo || "",
       pasos: m.pasos.map((p) => {
@@ -124,6 +125,7 @@ export function crearRutaDesde(d, leida, { estado = "por-empezar", semilla = nul
     })),
   };
   d.rutas.push(ruta);
+  marcarLeidosPrevios(d, ruta);
   return { ruta, recursosNuevos: nuevos };
 }
 
@@ -256,20 +258,67 @@ export function pasoCorto(d, maxMin = 20) {
 
 // ---------- importar rutas de Biblioteca ----------
 // datosBiblioteca: { obras, ediciones, rutas } (los registros de la app Biblioteca o su respaldo JSON).
+// Pasos cuyo recurso ya terminaste (por ejemplo, un libro marcado como leído en Biblioteca): quedan hechos,
+// sin fecha, para que no inflen el calendario de constancia de hoy.
+export function marcarLeidosPrevios(d, ruta) {
+  let n = 0;
+  for (const { paso } of todosLosPasos(ruta)) {
+    const r = paso.recursoId ? buscarRecurso(d, paso.recursoId) : null;
+    if (r?.estado !== "hecho" || d.progreso[paso.id]?.hecho) continue;
+    d.progreso[paso.id] = { ...(d.progreso[paso.id] || {}), hecho: true, hechoEn: null, previo: true };
+    n++;
+  }
+  return n;
+}
+
+// Categoría de Biblioteca → área de Paideia.
+export function areaDeCategoria(d, categoria) {
+  const c = normalizar(categoria);
+  if (!c) return null;
+  const reglas = [["filosof", "filosofia"], ["psicolog", "psicologia"], ["literat", "literatura"], ["novela", "literatura"], ["histor", "historia"],
+    ["polit", "politica"], ["arte", "artes"], ["ciencia", "cbs"], ["program", "programacion"], ["informat", "programacion"], ["idioma", "idiomas"], ["portug", "idiomas"]];
+  const regla = reglas.find(([k]) => c.includes(k));
+  return regla && d.areas.some((a) => a.id === regla[1]) ? regla[1] : areaPorNombre(d, categoria);
+}
+
+const ESTADO_DE_BIBLIOTECA = { terminado: "hecho", leido: "hecho", leyendo: "en-curso", abandonado: "abandonado" };
+const limpiarTituloLibro = (t) => String(t || "").replace(/\s+[-–]\s+\d+\.?\s*(ª\s*)?ed(ici[oó]n)?\.?\s*$/i, "").replace(/\s+:\s+/, ": ").trim();
+
+// Trae de Biblioteca (su base local o su respaldo JSON) las obras al catálogo, con su estado de lectura y su área,
+// y sus rutas de lectura. Lo ya leído marca como hechos los pasos de tus rutas que usan ese libro.
 export function importarDeBiblioteca(d, bib) {
   const obras = new Map((bib.obras || []).map((o) => [o.id, o]));
-  const isbnDe = (obraId) => (bib.ediciones || []).find((e) => e.obra === obraId && e.isbn)?.isbn || obras.get(obraId)?.deseo?.isbn || "";
-  const editorialDe = (obraId) => (bib.ediciones || []).find((e) => e.obra === obraId && e.editorial)?.editorial || "";
+  const edicionDe = (obraId) => (bib.ediciones || []).filter((e) => e.obra === obraId).sort((a, b) => (b.isbn ? 1 : 0) - (a.isbn ? 1 : 0))[0] || null;
+  const isbnDe = (obraId) => edicionDe(obraId)?.isbn || obras.get(obraId)?.deseo?.isbn || "";
+  const editorialDe = (obraId) => edicionDe(obraId)?.editorial || "";
+  let nuevas = 0; let actualizadas = 0;
+  for (const o of obras.values()) {
+    const e = edicionDe(o.id);
+    const area = areaDeCategoria(d, o.categoria);
+    const estado = ESTADO_DE_BIBLIOTECA[normalizar(o.estado)] || "por-ver";
+    const portada = /^https?:/i.test(e?.portada || "") ? e.portada : "";
+    const { recurso, nuevo } = agregarRecurso(d, {
+      tipo: "libro", titulo: limpiarTituloLibro(o.titulo), autor: (o.autores || [])[0] || "", anio: String(e?.anio || o.anio || ""),
+      editorial: e?.editorial || "", isbn: e?.isbn || "", portada, areas: area ? [area] : [], estado, origen: "biblioteca",
+    });
+    if (!recurso.biblioteca) recurso.biblioteca = o.id;
+    if (!recurso.portada && portada) recurso.portada = portada;
+    if (e?.traductor && !recurso.traductor) recurso.traductor = e.traductor;
+    // El estado de Biblioteca solo avanza el de Paideia (nunca lo devuelve a «por ver»).
+    const orden = ["por-ver", "en-curso", "abandonado", "hecho"];
+    if (orden.indexOf(estado) > orden.indexOf(recurso.estado)) { recurso.estado = estado; if (!nuevo) actualizadas++; }
+    if (nuevo) nuevas++;
+  }
   let rutas = 0;
   for (const r of bib.rutas || []) {
     if (d.rutas.some((x) => x.origenBiblioteca === r.id)) continue;
-    const areaId = r.categoria ? areaPorNombre(d, r.categoria) : null;
+    const areaId = r.categoria ? areaDeCategoria(d, r.categoria) : null;
     const leida = {
       nombre: r.nombre, areas: [], objetivo: r.descripcion || "", fuente: "Importada de Biblioteca",
       modulos: [{ nombre: "Lecturas", objetivo: "", pasos: (r.pasos || []).map((p) => {
         if (p.tipo === "obra" && obras.has(p.ref)) {
           const o = obras.get(p.ref);
-          return { tipo: "libro", titulo: o.titulo, nota: p.nota || "", recurso: { autor: (o.autores || []).join(", "), isbn: isbnDe(o.id), editorial: editorialDe(o.id) } };
+          return { tipo: "libro", titulo: limpiarTituloLibro(o.titulo), nota: p.nota || "", recurso: { autor: (o.autores || [])[0] || "", isbn: isbnDe(o.id), editorial: editorialDe(o.id) } };
         }
         return { tipo: "actividad", titulo: p.texto || p.nota || "Paso", nota: p.tipo === "archivo" ? "Archivo digital en tu Biblioteca" : "" };
       }) }],
@@ -280,5 +329,7 @@ export function importarDeBiblioteca(d, bib) {
     for (const [i, p] of (r.pasos || []).entries()) if (p.hecho && ruta.modulos[0].pasos[i]) marcarPaso(d, ruta.modulos[0].pasos[i].id, true);
     rutas++;
   }
-  return rutas;
+  let pasos = 0;
+  for (const ruta of d.rutas) pasos += marcarLeidosPrevios(d, ruta);
+  return { rutas, nuevas, actualizadas, pasos };
 }

@@ -574,3 +574,16 @@ textarea.texto-md { white-space: pre-wrap; flex: 1; }
 .codigo-ejemplo summary { cursor: pointer; font-weight: 600; }
 .codigo-ejemplo pre { overflow-x: auto; font-size: 12.5px; line-height: 1.5; background: var(--superficie-2); padding: 12px; border-radius: 8px; }
 :is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) :is(.celda-codigo, .pantalla-jspsych) { border: var(--contorno); }
+
+/* ----- Series de rutas (0.4) ----- */
+.serie-semillas { border: 1px solid var(--borde); border-radius: var(--radio-chico); padding: 8px 12px; margin-bottom: 8px; background: var(--fondo); }
+.serie-semillas > summary { cursor: pointer; padding: 4px 0; }
+.serie-semillas .lista-semillas { margin-top: 8px; }
+.semilla-parte { align-items: center; }
+.numero-parte { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--superficie-2); color: var(--texto-2); font-weight: 700; font-size: 13px; }
+.serie-ruta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+.serie-ruta .partes { display: flex; gap: 4px; }
+.serie-ruta .parte { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--borde); color: var(--texto-2); background: var(--superficie); }
+.serie-ruta .parte.actual { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
+.serie-ruta .parte.terminada:not(.actual) { border-color: var(--acento); color: var(--acento); }
+.serie-ruta .parte.falta { opacity: 0.45; border-style: dashed; }

@@ -296,7 +296,7 @@ function abrirAjustes(enfocar) {
           <button type="button" class="boton primario" data-ajuste="conectar">Conectar</button><p class="error-form" id="error-sync"></p></div>`}</div>
 
       <div class="ajustes-seccion"><h3>Rutas</h3>
-        <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
+        <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer libros y rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
       <div class="ajustes-seccion"><h3>Repaso</h3>
@@ -424,10 +424,15 @@ async function traerDeBiblioteca() {
       i.click();
     });
   }
-  if (!bib?.rutas?.length) { toast("No encontré rutas de lectura en Biblioteca."); return; }
-  const n = importarDeBiblioteca(estado.datos, bib);
+  if (!bib?.obras?.length && !bib?.rutas?.length) { toast("No encontré libros ni rutas en Biblioteca."); return; }
+  const r = importarDeBiblioteca(estado.datos, bib);
   guardar(); pintar();
-  toast(n ? `${n} ${n === 1 ? "ruta traída" : "rutas traídas"} de Biblioteca` : "Esas rutas ya estaban en Paideia.");
+  const partes = [];
+  if (r.nuevas) partes.push(`${r.nuevas} ${r.nuevas === 1 ? "libro nuevo" : "libros nuevos"} en el catálogo`);
+  if (r.actualizadas) partes.push(`${r.actualizadas} con su estado al día`);
+  if (r.pasos) partes.push(`${r.pasos} ${r.pasos === 1 ? "paso marcado como leído" : "pasos marcados como leídos"}`);
+  if (r.rutas) partes.push(`${r.rutas} ${r.rutas === 1 ? "ruta" : "rutas"}`);
+  toast(partes.length ? `De Biblioteca: ${partes.join(" · ")}` : "Tu Biblioteca ya estaba al día en Paideia.", { ms: 6000 });
 }
 
 function leerBibliotecaLocal() {

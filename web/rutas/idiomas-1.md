@@ -1,10 +1,12 @@
-# Portugués brasileño desde el español
+# Portugués 1 · A1-A2 desde el español
 área: Idiomas
+serie: Portugués
+parte: 1
 nivel: inicial
-objetivo: Aprovechar tu español para entender y hablar portugués brasileño, empezando por la pronunciación y los "falsos amigos".
+objetivo: Aprovechar tu español para entender y hablar portugués brasileño básico, empezando por la pronunciación y los falsos amigos.
 fuente: Paideia · armada por Claude (dic 2026)
 
-Tá Falado está hecho justo para hispanohablantes: compara cada frase en portugués con su versión en español. Su sitio quedó archivado en marzo de 2026, pero los audios y transcripciones siguen disponibles. La práctica diaria es corta: escuchar, repetir y escribir cinco líneas.
+Primera de cuatro partes que van de cero a un C1 académico, con el examen oficial Celpe-Bras como referencia. Tá Falado está hecho justo para hispanohablantes: compara cada frase en portugués con su versión en español. Su sitio quedó archivado en marzo de 2026, pero los audios y transcripciones siguen disponibles. La práctica diaria es corta: escuchar, repetir y escribir cinco líneas.
 
 ## Módulo 1 · Pronunciación
 objetivo: Pronunciar las vocales abiertas y nasales y las consonantes que no existen en español.
@@ -17,6 +19,7 @@ objetivo: Pronunciar las vocales abiertas y nasales y las consonantes que no exi
 objetivo: Concentrarte solo en lo que cambia respecto al español.
 - [podcast] Tá Falado, lecciones de gramática · 5 h · url:https://coerll.utexas.edu/brazilpod/tafalado/ · idioma: inglés y portugués
 - [repaso] falsos amigos, contracciones (no, na, do, da), "a gente", infinitivo personal, "ter" y "haver"
+- [libro] Modern Brazilian Portuguese Grammar — unidades básicas: artículos, pronombres, ser y estar, presente, pretérito perfeito · 8 h · autor: John Whitlam · ed: Routledge · idioma: inglés
 - [ejercicio] Escribe cinco frases al día usando lo de la lección · 10 min
 - [control] ¿Qué es el infinitivo personal y cómo se dice esa idea en español?
 
@@ -24,6 +27,8 @@ objetivo: Concentrarte solo en lo que cambia respecto al español.
 objetivo: Entender conversaciones reales a velocidad normal.
 - [podcast] Brasilpod, de la Universidad de Texas en Austin — otras series con transcripción · 4 h · url:https://coerll.utexas.edu/brazilpod/ · idioma: portugués
 - [actividad] Escucha un episodio sin texto, luego con texto, y anota cinco expresiones nuevas · 30 min
+- [actividad] Vocabulario base: 20 palabras nuevas por semana como conceptos del glosario de Paideia, para que pasen al repaso · 3 h
+- [video] Una película brasileña con subtítulos en español y luego en portugués (por ejemplo, Central do Brasil) · 2 h · idioma: portugués
 
 ## Módulo 4 · Leer cuentos
 objetivo: Leer literatura breve con ayuda del glosario.

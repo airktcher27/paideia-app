@@ -1,6 +1,6 @@
 // Permite abrir Paideia sin internet (solo en la versión web; la app nativa ya trae sus archivos).
 // Siempre intenta traer la versión nueva primero.
-const CACHE = "paideia-v0.3.1";
+const CACHE = "paideia-v0.4.0";
 const ARCHIVOS = [
   "./",
   "css/estilos.css",
@@ -61,15 +61,42 @@ const ARCHIVOS = [
   "js/vistas/rutas.js",
   "js/zip.js",
   "manifest.webmanifest",
-  "rutas/artes.md",
-  "rutas/cbs.md",
-  "rutas/filosofia.md",
-  "rutas/historia.md",
-  "rutas/idiomas.md",
-  "rutas/literatura.md",
-  "rutas/politica.md",
-  "rutas/programacion.md",
-  "rutas/psicologia.md"
+  "rutas/artes-1.md",
+  "rutas/artes-2.md",
+  "rutas/artes-3.md",
+  "rutas/artes-4.md",
+  "rutas/cbs-1.md",
+  "rutas/cbs-2.md",
+  "rutas/cbs-3.md",
+  "rutas/cbs-4.md",
+  "rutas/filosofia-1.md",
+  "rutas/filosofia-2.md",
+  "rutas/filosofia-3.md",
+  "rutas/filosofia-4.md",
+  "rutas/historia-1.md",
+  "rutas/historia-2.md",
+  "rutas/historia-3.md",
+  "rutas/historia-4.md",
+  "rutas/idiomas-1.md",
+  "rutas/idiomas-2.md",
+  "rutas/idiomas-3.md",
+  "rutas/idiomas-4.md",
+  "rutas/literatura-1.md",
+  "rutas/literatura-2.md",
+  "rutas/literatura-3.md",
+  "rutas/literatura-4.md",
+  "rutas/politica-1.md",
+  "rutas/politica-2.md",
+  "rutas/politica-3.md",
+  "rutas/politica-4.md",
+  "rutas/programacion-1.md",
+  "rutas/programacion-2.md",
+  "rutas/programacion-3.md",
+  "rutas/programacion-4.md",
+  "rutas/psicologia-1.md",
+  "rutas/psicologia-2.md",
+  "rutas/psicologia-3.md",
+  "rutas/psicologia-4.md"
 ];
 
 self.addEventListener("install", (e) => {

@@ -1,13 +1,17 @@
-# Hobsbawm: del largo siglo XIX al siglo XX
-área: Historia, Política
+# Historia 2 · El largo siglo XIX: revoluciones, capital e imperio
+área: Historia
+serie: Historia
+parte: 2
 nivel: intermedio
-objetivo: Recorrer de 1789 a 1991 con la tetralogía de Hobsbawm, contrastándola con fuentes primarias y con sus críticos.
+objetivo: Recorrer de 1789 a 1914 con la trilogía de Hobsbawm, contrastándola con fuentes primarias y con la historia latinoamericana del mismo siglo.
+requiere: Historia 1 · Panorama: el mundo, América Latina y Colombia
 fuente: Paideia · armada por Claude (dic 2026)
 
 Cada libro de Hobsbawm se acompaña de documentos de la época y de un punto de control. El último módulo pone su lectura marxista frente a otras interpretaciones.
 
 ## Módulo 1 · El mapa antes del viaje
 objetivo: Tener una línea de tiempo general de Europa entre 1750 y 1914.
+- [libro] The French Revolution: A Very Short Introduction — o cualquier síntesis corta en español · 3 h · autor: William Doyle · ed: Oxford University Press · idioma: inglés · opcional
 - [video] Crash Course European History — episodios 18 a 24 (Ilustración, Revolución francesa, Congreso de Viena, Revolución industrial) · 2 h · autor: John Green · idioma: inglés
 - [actividad] Arma en la línea de tiempo los diez hechos que te parezcan clave entre 1750 y 1914 · 30 min
 
@@ -28,20 +32,16 @@ objetivo: Ver el triunfo del capitalismo industrial y de la burguesía.
 ## Módulo 4 · La era del imperio, 1875-1914
 objetivo: Entender el imperialismo y el camino a la Primera Guerra Mundial.
 - [libro] La era del imperio, 1875-1914 · 10 h · autor: Eric Hobsbawm · ed: Crítica
-- [libro] Sonámbulos: cómo Europa fue a la guerra en 1914 — para el estallido de la guerra · 12 h · autor: Christopher Clark · ed: Galaxia Gutenberg · opcional
 - [repaso] imperialismo, Belle Époque, sufragio, crisis de julio, sistema de alianzas
-- [control] ¿En qué difiere la explicación de Clark sobre 1914 de las que culpan a un solo país?
+- [control] ¿Qué relación ve Hobsbawm entre la economía mundial y el imperialismo?
 
-## Módulo 5 · Historia del siglo XX
-objetivo: Recorrer la era de las catástrofes, la edad de oro y el derrumbe.
-- [libro] Historia del siglo XX · 14 h · autor: Eric Hobsbawm · ed: Crítica
-- [web] Our World in Data — gráficas de PIB per cápita y democracia en el siglo XX, como contexto · 30 min · url:https://ourworldindata.org
-- [repaso] era de las catástrofes, edad de oro, Guerra Fría, derrumbe, siglo XX corto
-- [control] ¿Por qué Hobsbawm llama "corto" al siglo XX?
+## Módulo 5 · El siglo XIX desde América Latina
+objetivo: Ver el mismo siglo desde la periferia que Hobsbawm mira de lejos.
+- [libro] Historia contemporánea de América Latina — capítulos sobre 1850-1930 (el orden neocolonial) · 6 h · autor: Tulio Halperin Donghi · ed: Alianza
+- [libro] Comunidades imaginadas — capítulo 4 («Pioneros criollos») · 2 h · autor: Benedict Anderson · ed: FCE
+- [repaso] orden neocolonial, economía exportadora, liberales y conservadores, nación, comunidad imaginada
+- [control] ¿Por qué Anderson dice que los criollos americanos fueron pioneros del nacionalismo?
 
-## Módulo 6 · Historiografía: Hobsbawm y sus críticos
-objetivo: Separar los hechos de la interpretación y formar tu propia posición.
-- [libro] Sobre el olvidado siglo XX — el ensayo sobre Hobsbawm · 1 h · autor: Tony Judt · ed: Taurus
-- [libro] Postguerra: una historia de Europa desde 1945 — para contrastar el periodo posterior a 1945 · 15 h · autor: Tony Judt · ed: Taurus · opcional
-- [proyecto] Ensayo de 1000 palabras: "¿Fue el siglo XIX la era de la burguesía?", con un argumento a favor y uno en contra · 4 h
-- [control] ¿Qué le critica Judt a Hobsbawm y qué le reconoce?
+## Módulo 6 · Cierre
+objetivo: Formar tu propia posición sobre el siglo.
+- [proyecto] Ensayo de 1000 palabras: «¿Fue el siglo XIX la era de la burguesía?», con un argumento a favor y uno en contra, y un ejemplo latinoamericano · 4 h

@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.3.1** (fases 1, 2 y 3)
+**Versión 0.4.0** (fases 1, 2 y 3, y rutas por niveles)
 
 ## Qué hace
 
@@ -35,29 +35,61 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 ## Rutas que trae
 
-Vienen nueve rutas armadas y con los recursos verificados (ediciones en español cuando existen). En **Rutas → Rutas sugeridas** eliges cuáles agregar; *CBS* y *Psicología* empiezan activas.
+Nueve áreas, cada una en **cuatro partes encadenadas**: 1 inicial, 2 intermedio, 3 avanzado y 4 muy avanzado (36 rutas, unos 800 pasos). Usan tus ediciones de Biblioteca cuando las tienes. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente.
 
-| Ruta | Módulos | Pasos | Horas aprox. |
-|---|---|---|---|
-| Ciencia computacional del comportamiento: de Python a modelos de aprendizaje | 9 | 47 | 80 |
-| Formación psicoterapéutica: teoría, técnica y relación (Freud, Klein, Malan, Rogers, Maroda, McWilliams…) | 7 | 30 | 61 |
-| Dibujo desde cero, con historia del arte en paralelo (línea, anatomía, color, anime) | 7 | 38 | 55 |
-| Genealogía del poder: Nietzsche, Foucault y Han | 7 | 29 | 32 |
-| Hobsbawm: del largo siglo XIX al siglo XX | 6 | 22 | 54 |
-| Anarquismo clásico, leído en sus términos y con sus críticos | 7 | 26 | 42 |
-| Python para datos, con datos de OPAL | 7 | 24 | 69 |
-| Portugués brasileño desde el español | 5 | 16 | 17 |
-| La novela rusa: Dostoievski y Tolstói | 6 | 21 | 75 |
+| Serie | Parte | Nivel | Pasos | Horas |
+|---|---|---|---|---|
+| **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 43 |
+|  | 2 · Modelos de aprendizaje y decisión | intermedio | 23 | 59 |
+|  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 14 | 66 |
+|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 24 | 61 |
+| **Psicología** | 1 · Fundamentos de la clínica | inicial | 21 | 43 |
+|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 27 | 67 |
+|  | 3 · Técnica psicodinámica y psicoanálisis contemporáneo | avanzado | 28 | 68 |
+|  | 4 · Psicología forense | muy avanzado | 25 | 62 |
+| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 29 | 47 |
+|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 25 | 70 |
+|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 27 | 85 |
+|  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 41 | 72 |
+| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 20 | 40 |
+|  | 2 · Anarquismo clásico, leído en sus términos y con sus críticos | intermedio | 26 | 49 |
+|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 23 | 53 |
+|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 66 |
+| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 19 | 46 |
+|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 19 | 46 |
+|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 23 | 98 |
+|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 21 | 71 |
+| **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 19 | 43 |
+|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 22 | 111 |
+|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 23 | 88 |
+|  | 4 · Latinoamérica, lo contemporáneo y la teoría literaria | muy avanzado | 20 | 131 |
+| **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 25 | 42 |
+|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 27 | 56 |
+|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 21 | 45 |
+|  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 22 | 63 |
+| **Programación** | 1 · Fundamentos de computación | inicial | 19 | 97 |
+|  | 2 · La web: HTML, CSS y JavaScript | intermedio | 20 | 84 |
+|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 19 | 123 |
+|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 23 | 111 |
+| **Portugués** | 1 · A1-A2 desde el español | inicial | 19 | 30 |
+|  | 2 · B1: gramática completa y escucha diaria | intermedio | 18 | 63 |
+|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 15 | 61 |
+|  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 13 | 56 |
 
-Están en `web/rutas/*.md`: puedes corregirlas ahí mismo.
+Están en `web/rutas/*.md`: puedes corregirlas ahí mismo. Programación es ingeniería de software (CS50, la web, algoritmos, Rust y Tauri); el análisis de datos y los modelos están en CBS.
+
+**Traer libros de Biblioteca** (*Ajustes → Rutas*): pasa tus obras al catálogo con su estado (leído, leyendo) y su área, y marca como hechos, sin sumar tiempo al calendario, los pasos de tus rutas que usan libros que ya leíste.
 
 ## Escribir una ruta en texto
 
 ```markdown
 # Nombre de la ruta
 área: Psicología, CBS
+serie: Psicología
+parte: 2
 nivel: intermedio
 objetivo: Qué vas a poder hacer al terminar.
+requiere: Psicología 1 · Fundamentos de la clínica
 
 Descripción libre (opcional).
 

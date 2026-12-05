@@ -4,7 +4,7 @@ import {
   resumenRuta, buscarRuta, buscarRecurso, pasoHecho, marcarPaso, crearRutaDesde, fechaEstimada, rutasActivas, areaPorNombre, agregarRecurso, todosLosPasos,
 } from "../modelo.js";
 import { leerRutaMarkdown, escribirRutaMarkdown, TIPOS, esTipoRecurso } from "../rutas-md.js";
-import { SEMILLAS } from "../semillas.js";
+import { SEMILLAS, SEMILLAS_ANTIGUAS, semillaPorId, siguienteSemilla } from "../semillas.js";
 import { abrirDialogo, confirmar, toast, chipsAreas, barraProgreso, iconoTipo, insigniaRuta, textoDuracion, opcionesAreas } from "../ui.js";
 
 let filtro = preferencia("filtro-rutas", "activa");
@@ -18,7 +18,9 @@ export function pintarRutas(raiz) {
   const filtros = [["activa", "Activas"], ["por-empezar", "Por empezar"], ["pausa", "En pausa"], ["terminada", "Terminadas"], ["archivada", "Archivadas"], ["todas", "Todas"]]
     .filter(([e]) => e === "todas" || e === "activa" || cuenta(e));
   if (!filtros.some(([e]) => e === filtro)) filtro = "todas";
-  const lista = d.rutas.filter((r) => (filtro === "todas" ? r.estado !== "archivada" : r.estado === filtro));
+  const orden = (r) => { const x = semillaPorId(r.semilla); return x ? SEMILLAS.indexOf(x) : 999; };
+  const lista = d.rutas.filter((r) => (filtro === "todas" ? r.estado !== "archivada" : r.estado === filtro))
+    .sort((a, b) => (a.estado === "activa" ? 0 : 1) - (b.estado === "activa" ? 0 : 1) || orden(a) - orden(b));
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Rutas</h1><p class="bajada">${rutasActivas(d).length} activas de ${d.rutas.length}.</p></div>
       <div class="botones-fila"><button type="button" class="boton" data-accion="semillas">Rutas iniciales</button><button type="button" class="boton primario" data-accion="importar">+ Importar ruta</button></div></div>
     <div class="chips">${filtros.map(([e, n]) => `<button type="button" class="chip" data-filtro-rutas="${e}" aria-pressed="${filtro === e}">${n}${e !== "todas" ? ` · ${cuenta(e)}` : ""}</button>`).join("")}</div>
@@ -45,6 +47,7 @@ export function pintarRuta(raiz, id) {
   const fin = r.estado === "activa" ? fechaEstimada(d, r) : null;
   const sig = res.siguiente?.paso.id;
   raiz.innerHTML = `<a class="enlace volver" href="#rutas">← Rutas</a>
+    ${bloqueSerie(r)}
     <div class="cabeza-vista"><div class="titulos"><div class="meta">${insigniaRuta(r.estado)}${chipsAreas(r.areas)}${r.nivel ? `<span>Nivel ${escapar(r.nivel)}</span>` : ""}</div>
       <h1 style="margin-top:6px">${escapar(r.nombre)}</h1>${r.objetivo ? `<p class="bajada">${escapar(r.objetivo)}</p>` : ""}</div>
       <div class="botones-fila">
@@ -129,6 +132,10 @@ export async function cambiarEstado(r, nuevo) {
   r.estado = nuevo;
   r.editada = Date.now();
   guardar(); pintar();
+  const sig = nuevo === "terminada" ? siguienteSemilla(r.semilla) : null;
+  if (sig && !d.rutas.some((x) => x.semilla === sig.id)) {
+    toast(`¡Terminaste ${r.nombre.split(" · ")[0]}! ¿Seguimos con la parte ${sig.parte}?`, { accion: "Agregarla activa", alAccion: () => agregarSiguiente(r, "activa"), ms: 9000 });
+  }
 }
 
 function moverPaso(pasoId, dir) {
@@ -148,6 +155,7 @@ export const accionesRutas = {
   "modo-edicion": () => { edicion = !edicion; pintar(); },
   importar: () => abrirImportar(),
   semillas: () => abrirSemillas(),
+  "agregar-siguiente": (b) => agregarSiguiente(buscarRuta(estado.datos, b.dataset.ruta)),
   "editar-ruta": (b) => editarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
   "exportar-ruta": (b) => exportarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
   "terminar-ruta": (b) => cambiarEstado(buscarRuta(estado.datos, b.dataset.ruta), "terminada"),
@@ -222,44 +230,118 @@ objetivo: Saber qué busca una genealogía.
 - [control] ¿Por qué "bueno" no significa lo mismo para el noble que para el esclavo?
 `;
 
+async function leerSemillas(lista) {
+  return Promise.all(lista.map(async (s) => {
+    const md = await (await fetch(s.archivo, { cache: "no-cache" })).text();
+    const { ruta } = leerRutaMarkdown(md);
+    const pasos = ruta.modulos.reduce((n, m) => n + m.pasos.length, 0);
+    const horas = Math.round(ruta.modulos.flatMap((m) => m.pasos).filter((p) => !p.opcional).reduce((n, p) => n + (p.minutos || 0), 0) / 60);
+    return { s, ruta, pasos, horas };
+  }));
+}
+
+// Importa una semilla (si no está ya). Devuelve la ruta creada o la que ya existía.
+function importarSemilla({ s, ruta }, estadoInicial) {
+  const d = estado.datos;
+  const ya = d.rutas.find((r) => r.semilla === s.id);
+  if (ya) return { ruta: ya, recursosNuevos: 0, nueva: false };
+  const r = crearRutaDesde(d, ruta, { estado: estadoInicial, semilla: s.id });
+  if (!d.ajustes.semillas.includes(s.id)) d.ajustes.semillas.push(s.id);
+  return { ...r, nueva: true };
+}
+
+// Rutas de la versión 0.3: sin avance se borran; con avance se archivan (su avance y sus notas se conservan).
+function reemplazarAntiguas() {
+  const d = estado.datos;
+  let borradas = 0; let archivadas = 0;
+  for (const r of [...d.rutas]) {
+    if (!SEMILLAS_ANTIGUAS.includes(r.semilla)) continue;
+    const conAvance = todosLosPasos(r).some(({ paso }) => d.progreso[paso.id]);
+    if (conAvance) { r.estado = "archivada"; r.semilla = `${r.semilla}-v03`; archivadas++; }
+    else { d.rutas = d.rutas.filter((x) => x.id !== r.id); borradas++; }
+    d.ajustes.semillas = d.ajustes.semillas.filter((x) => x !== r.semilla.replace(/-v03$/, ""));
+  }
+  return { borradas, archivadas };
+}
+
 export async function abrirSemillas() {
   const d = estado.datos;
-  let textos;
+  let filas;
   try {
-    textos = await Promise.all(SEMILLAS.map(async (s) => ({ ...s, md: await (await fetch(s.archivo, { cache: "no-cache" })).text() })));
+    filas = await leerSemillas(SEMILLAS);
   } catch {
     toast("No pude leer las rutas iniciales. Revisa tu conexión e intenta de nuevo.");
     return;
   }
-  const filas = textos.map((s) => {
-    const { ruta } = leerRutaMarkdown(s.md);
-    const pasos = ruta.modulos.reduce((n, m) => n + m.pasos.length, 0);
-    const horas = Math.round(ruta.modulos.flatMap((m) => m.pasos).filter((p) => !p.opcional).reduce((n, p) => n + (p.minutos || 0), 0) / 60);
-    const ya = d.rutas.some((r) => r.semilla === s.id);
-    return { s, ruta, pasos, horas, ya };
-  });
+  const antiguas = d.rutas.filter((r) => SEMILLAS_ANTIGUAS.includes(r.semilla));
+  const series = [...new Set(SEMILLAS.map((x) => x.area))];
+  const tiene = (id) => d.rutas.some((r) => r.semilla === id);
+  const fila = ({ s, ruta, pasos, horas }) => {
+    const ya = tiene(s.id);
+    const marcada = !ya && (s.parte === 1 || tiene(SEMILLAS.find((x) => x.area === s.area && x.parte === s.parte - 1)?.id));
+    return `<label class="semilla semilla-parte"><input type="checkbox" name="semilla" value="${s.id}" ${ya ? "disabled checked" : marcada ? "checked" : ""}>
+      <span class="numero-parte">${s.parte}</span>
+      <span style="flex:1;min-width:0"><b>${escapar(ruta.nombre.replace(/^[^·]+·\s*/, ""))}</b><br><span class="ayuda">${escapar(ruta.nivel)} · ${ruta.modulos.length} módulos · ${pasos} pasos · ~${horas} h${ya ? " · ya la tienes" : ""}</span></span>
+      ${ya ? "" : `<select class="selector" name="estado-${s.id}" aria-label="Cómo empieza"><option value="activa" ${s.activa ? "selected" : ""}>Activa</option><option value="por-empezar" ${s.activa ? "" : "selected"}>Por empezar</option></select>`}</label>`;
+  };
   abrirDialogo({
     ancho: true,
     html: `<div class="dialogo-cuerpo"><h2>Rutas iniciales</h2>
-      <p class="ayuda" style="margin:0 0 12px">Nueve rutas, una por área, armadas por Claude con recursos verificados. Elige cuáles importar y cómo empiezan.</p>
-      <div class="lista-semillas">${filas.map(({ s, ruta, pasos, horas, ya }) => `<label class="semilla"><input type="checkbox" name="semilla" value="${s.id}" ${ya ? "disabled" : "checked"}>
-        <span style="flex:1;min-width:0"><b>${escapar(ruta.nombre)}</b><br><span class="ayuda">${escapar(ruta.areas.join(", "))} · ${ruta.modulos.length} módulos · ${pasos} pasos · ~${horas} h${ya ? " · ya la tienes" : ""}</span></span>
-        ${ya ? "" : `<select class="selector" name="estado-${s.id}"><option value="activa" ${s.activa ? "selected" : ""}>Activa</option><option value="por-empezar" ${s.activa ? "" : "selected"}>Por empezar</option></select>`}</label>`).join("")}</div></div>
+      <p class="ayuda" style="margin:0 0 12px">Nueve áreas, cada una en cuatro partes encadenadas: de principiante (1) a muy avanzado (4). Vienen marcadas las primeras partes; las demás puedes agregarlas ahora o cuando termines la anterior.</p>
+      ${antiguas.length ? `<div class="aviso" style="margin-bottom:12px"><label class="casilla" style="margin:0"><input type="checkbox" name="reemplazar" checked>
+        Reemplazar ${antiguas.length === 1 ? "tu ruta" : `tus ${antiguas.length} rutas`} de la versión anterior (las que no tienen avance se borran; las que tienen avance se archivan con sus notas)</label></div>` : ""}
+      ${series.map((area) => {
+        const del = filas.filter((x) => x.s.area === area);
+        const horas = del.reduce((n, x) => n + x.horas, 0);
+        return `<details class="serie-semillas" ${del.some((x) => !tiene(x.s.id)) ? "open" : ""}><summary><b>${escapar(del[0].s.serie)}</b> <span class="ayuda">· 4 partes · ~${horas} h</span></summary>
+          <div class="lista-semillas">${del.map(fila).join("")}</div></details>`;
+      }).join("")}</div>
       <div class="dialogo-pie"><button class="boton" value="no">Cancelar</button><button class="boton primario" value="ok">Importar</button></div>`,
     alEnviar: (f) => {
-      const elegidas = [...f.querySelectorAll('input[name="semilla"]:checked')].map((x) => x.value);
+      const elegidas = [...f.querySelectorAll('input[name="semilla"]:checked:not(:disabled)')].map((x) => x.value);
+      const quitadas = f.reemplazar?.checked ? reemplazarAntiguas() : null;
       let rutas = 0; let recursos = 0;
-      for (const { s, ruta } of filas.filter((x) => elegidas.includes(x.s.id) && !x.ya)) {
-        const r = crearRutaDesde(estado.datos, ruta, { estado: f[`estado-${s.id}`]?.value || "por-empezar", semilla: s.id });
-        rutas++; recursos += r.recursosNuevos;
-        if (!estado.datos.ajustes.semillas.includes(s.id)) estado.datos.ajustes.semillas.push(s.id);
+      for (const x of filas.filter((y) => elegidas.includes(y.s.id))) {
+        const r = importarSemilla(x, f[`estado-${x.s.id}`]?.value || "por-empezar");
+        if (r.nueva) { rutas++; recursos += r.recursosNuevos; }
       }
       guardar();
-      location.hash = "#hoy";
+      location.hash = "#rutas";
       pintar();
-      toast(`${rutas} ${rutas === 1 ? "ruta importada" : "rutas importadas"} · ${recursos} recursos en el catálogo`);
+      toast(`${rutas} ${rutas === 1 ? "ruta importada" : "rutas importadas"} · ${recursos} recursos en el catálogo${quitadas ? ` · ${quitadas.borradas + quitadas.archivadas} anteriores reemplazadas` : ""}`, { ms: 5000 });
     },
   });
+}
+
+// Agrega la parte siguiente de una serie (desde la ruta o al terminarla).
+export async function agregarSiguiente(r, estadoInicial = "por-empezar") {
+  const sig = siguienteSemilla(r.semilla);
+  if (!sig) return null;
+  let leida;
+  try { [leida] = await leerSemillas([sig]); } catch { toast("No pude leer la parte siguiente. ¿Hay internet?"); return null; }
+  const { ruta, nueva } = importarSemilla(leida, estadoInicial);
+  guardar(); pintar();
+  if (nueva) toast(`Agregada: ${ruta.nombre}`, { accion: "Ver", alAccion: () => { location.hash = `#ruta/${ruta.id}`; } });
+  return ruta;
+}
+
+// Tarjeta «parte n de 4» con enlaces a la anterior y la siguiente.
+function bloqueSerie(r) {
+  const s = semillaPorId(r.semilla);
+  if (!s) return "";
+  const d = estado.datos;
+  const ant = SEMILLAS.find((x) => x.area === s.area && x.parte === s.parte - 1);
+  const sig = siguienteSemilla(s.id);
+  const rAnt = ant && d.rutas.find((x) => x.semilla === ant.id);
+  const rSig = sig && d.rutas.find((x) => x.semilla === sig.id);
+  return `<div class="serie-ruta"><span class="etiqueta">${escapar(s.serie)} · parte ${s.parte} de 4</span>
+    <div class="partes">${[1, 2, 3, 4].map((n) => {
+      const x = d.rutas.find((y) => y.semilla === `${s.area}-${n}`);
+      return `<${x ? `a href="#ruta/${x.id}"` : "span"} class="parte ${n === s.parte ? "actual" : ""} ${x?.estado === "terminada" ? "terminada" : ""} ${x ? "" : "falta"}" title="${x ? escapar(x.nombre) : "Todavía no la agregas"}">${n}</${x ? "a" : "span"}>`;
+    }).join("")}</div>
+    <span class="espaciador"></span>
+    ${rAnt ? `<a class="boton chico fantasma" href="#ruta/${rAnt.id}">← Parte ${ant.parte}</a>` : ""}
+    ${rSig ? `<a class="boton chico" href="#ruta/${rSig.id}">Parte ${sig.parte} →</a>` : sig ? `<button type="button" class="boton chico" data-accion="agregar-siguiente" data-ruta="${r.id}">Agregar la parte ${sig.parte}</button>` : ""}</div>`;
 }
 
 // ---------- editar ----------

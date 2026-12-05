@@ -1,6 +1,6 @@
 [package]
 name = "paideia"
-version = "0.3.1"
+version = "0.4.0"
 description = "Paideia: centro de aprendizaje profundo"
 authors = ["Mateo"]
 edition = "2021"

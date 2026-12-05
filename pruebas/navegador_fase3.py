@@ -47,6 +47,7 @@ async def main():
             pg.on('console', lambda m: errores.append('console: ' + m.text) if m.type == 'error' and 'ERR_' not in m.text and '404' not in m.text else None)
             await pg.goto(URL, wait_until='networkidle')
             await pg.click('[data-accion="semillas"]'); await pg.wait_for_selector('.lista-semillas')
+            await pg.check('input[name="semilla"][value="cbs-2"]')
             await pg.click('#dialogo .dialogo-pie .primario'); await pg.wait_for_timeout(500)
 
             # 1. Novedades: sugerencia, búsqueda, a la bandeja, seguir a un autor

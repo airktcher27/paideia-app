@@ -1,6 +1,6 @@
 // Núcleo compartido: estado, utilidades, fechas y catálogos fijos (áreas, tipos, estados).
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";
 export const ESQUEMA = 1;
 
 export const estado = { datos: null };
@@ -120,5 +120,5 @@ export const ESTADOS_RECURSO = {
   abandonado: "Abandonado",
 };
 export const MOTIVOS_ABANDONO = ["Muy básico", "Muy avanzado", "No era lo que buscaba", "Mala calidad", "Lo retomo después"];
-export const NIVELES = ["inicial", "intermedio", "avanzado"];
+export const NIVELES = ["inicial", "intermedio", "avanzado", "muy avanzado"];
 export const COMPRENSION = { 1: "Casi nada", 2: "A medias", 3: "Bien", 4: "Muy bien" };

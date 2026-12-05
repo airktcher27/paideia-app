@@ -39,7 +39,7 @@ export function normalizarTipo(t) {
 }
 export const esTipoRecurso = (t) => TIPOS_RECURSO.includes(t);
 
-const CLAVES_RUTA = { area: "areas", areas: "areas", nivel: "nivel", objetivo: "objetivo", fuente: "fuente", requiere: "requiere" };
+const CLAVES_RUTA = { area: "areas", areas: "areas", nivel: "nivel", objetivo: "objetivo", fuente: "fuente", requiere: "requiere", serie: "serie", parte: "parte" };
 const CLAVES_ATRIBUTO = { autor: "autor", autores: "autor", ed: "editorial", editorial: "editorial", ano: "anio", anio: "anio", "año": "anio",
   idioma: "idioma", url: "url", isbn: "isbn", doi: "doi" };
 // Del paso mismo (no del recurso): un cuaderno de Python de web/cuadernos/ o una lección interactiva de Paideia.
@@ -89,15 +89,15 @@ export function leerPaso(linea) {
     }
     paso.nota = paso.nota ? `${paso.nota} · ${p}` : p;
   }
-  if (tipo === "repaso") paso.terminos = (paso.titulo + (paso.nota ? `, ${paso.nota}` : "")).split(/\s*,\s*/).filter(Boolean);
+  if (tipo === "repaso") paso.terminos = (paso.titulo + (paso.nota ? `, ${paso.nota}` : "")).replace(/^t[ée]rminos\s*:\s*/i, "").split(/\s*,\s*/).filter(Boolean);
   return paso;
 }
 
-// Texto → { ruta, avisos }. ruta = { nombre, areas[], nivel, objetivo, fuente, requiere[], descripcion, modulos[] }
+// Texto → { ruta, avisos }. ruta = { nombre, areas[], nivel, objetivo, fuente, requiere[], serie, parte, descripcion, modulos[] }
 export function leerRutaMarkdown(texto) {
   const lineas = String(texto ?? "").replace(/\r/g, "").split("\n");
   const avisos = [];
-  const ruta = { nombre: "", areas: [], nivel: "", objetivo: "", fuente: "", requiere: [], descripcion: "", modulos: [] };
+  const ruta = { nombre: "", areas: [], nivel: "", objetivo: "", fuente: "", requiere: [], serie: "", parte: null, descripcion: "", modulos: [] };
   let modulo = null;
   let enCabecera = false; // justo después de un título: se leen "clave: valor"
   const descripcion = [];
@@ -126,7 +126,9 @@ export function leerRutaMarkdown(texto) {
           if (kv.clave === "objetivo") { modulo.objetivo = kv.valor; return; }
         } else if (CLAVES_RUTA[kv.clave]) {
           const destino = CLAVES_RUTA[kv.clave];
-          if (destino === "areas" || destino === "requiere") ruta[destino] = kv.valor.split(/\s*,\s*/).filter(Boolean);
+          if (destino === "areas") ruta.areas = kv.valor.split(/\s*,\s*/).filter(Boolean);
+          else if (destino === "requiere") ruta.requiere = kv.valor.split(/\s*;\s*/).filter(Boolean); // los nombres pueden tener comas
+          else if (destino === "parte") ruta.parte = Number.parseInt(kv.valor, 10) || null;
           else ruta[destino] = kv.valor;
           return;
         }
@@ -159,8 +161,11 @@ export function escribirRutaMarkdown(ruta, { recursoDe = () => null, nombresArea
   const l = [`# ${ruta.nombre}`];
   const areas = nombresAreas(ruta.areas || []);
   if (areas.length) l.push(`área: ${areas.join(", ")}`);
+  if (ruta.serie) l.push(`serie: ${ruta.serie}`);
+  if (ruta.parte) l.push(`parte: ${ruta.parte}`);
   if (ruta.nivel) l.push(`nivel: ${ruta.nivel}`);
   if (ruta.objetivo) l.push(`objetivo: ${ruta.objetivo}`);
+  if (ruta.requiere?.length) l.push(`requiere: ${ruta.requiere.join("; ")}`);
   if (ruta.fuente) l.push(`fuente: ${ruta.fuente}`);
   if (ruta.descripcion) l.push("", ruta.descripcion);
   for (const m of ruta.modulos || []) {

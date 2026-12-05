@@ -1,0 +1,46 @@
+# CBS 2 · Modelos de aprendizaje y decisión
+área: CBS, Psicología
+serie: CBS
+parte: 2
+nivel: intermedio
+objetivo: Construir, simular y ajustar los modelos clásicos de la conducta: Rescorla-Wagner, aprendizaje por refuerzo, difusión y teoría prospectiva.
+requiere: CBS 1 · Datos y estadística para la conducta
+fuente: Paideia · armada por Claude (dic 2026)
+
+## Módulo 1 · Modelos de aprendizaje: Rescorla-Wagner
+objetivo: Implementar un modelo de aprendizaje asociativo, simularlo y ajustarlo a datos.
+- [paper] Rescorla y Wagner (1972), A theory of Pavlovian conditioning: Variations in the effectiveness of reinforcement and nonreinforcement — el capítulo original · 2 h · idioma: inglés
+- [paper] Wilson y Collins (2019), Ten simple rules for the computational modeling of behavioral data — eLife, acceso abierto · 2 h · doi:10.7554/eLife.49547 · idioma: inglés
+- [libro] Computational Modeling of Cognition and Behavior — capítulos 1 a 3 · 5 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
+- [curso] Neuromatch Academy, Model Types (W1D1) — tutoriales 1 a 3: modelos "qué", "cómo" y "por qué" · 3 h · url:https://compneuro.neuromatch.io/tutorials/W1D1_ModelTypes/student/W1D1_Tutorial1.html · idioma: inglés
+- [actividad] Juega con el simulador de Rescorla-Wagner antes de programarlo: adquisición, bloqueo, sobreexpectativa e inhibición · 30 min · lección: rescorla-wagner
+- [notebook] Implementa Rescorla-Wagner en Python: simula adquisición, extinción y bloqueo de Kamin · 3 h · cuaderno: rescorla-wagner
+- [ejercicio] Ajusta la tasa de aprendizaje (alfa) a datos simulados por máxima verosimilitud y comprueba que la recuperas · 3 h · cuaderno: ajuste-alfa
+- [repaso] error de predicción, tasa de aprendizaje, bloqueo, extinción, recuperación de parámetros
+- [control] ¿Por qué el modelo predice el bloqueo de Kamin y qué no puede explicar?
+
+## Módulo 2 · Aprendizaje por refuerzo
+objetivo: Pasar del condicionamiento clásico a la elección de acciones.
+- [libro] Reinforcement Learning: An Introduction — 2.ª ed., capítulos 1, 2 y 6 · 15 h · autor: Richard S. Sutton y Andrew G. Barto · url:http://incompleteideas.net/book/the-book-2nd.html · idioma: inglés
+- [paper] Daw, Gershman, Seymour, Dayan y Dolan (2011), Model-based influences on humans' choices and striatal prediction errors — Neuron · 2 h · doi:10.1016/j.neuron.2011.02.027 · idioma: inglés
+- [notebook] Bandido de dos brazos: simula un agente con Q-learning y softmax y recupera sus parámetros · 4 h
+- [repaso] valor Q, softmax, exploración y explotación, diferencia temporal, aprendizaje basado en modelo, aprendizaje sin modelo
+- [control] ¿Qué diferencia hay entre aprendizaje basado en modelo y sin modelo en la tarea de dos pasos?
+
+## Módulo 3 · Decisiones rápidas: el modelo de difusión
+objetivo: Modelar a la vez tiempos de reacción y aciertos.
+- [paper] Ratcliff y McKoon (2008), The diffusion decision model: theory and data for two-choice decision tasks — Neural Computation · 3 h · doi:10.1162/neco.2008.12-06-420 · idioma: inglés
+- [notebook] Simula un proceso de difusión y mira cómo cambian los tiempos de reacción al mover el umbral y la tasa de deriva · 3 h
+- [repaso] tasa de deriva, umbral, tiempo no decisional, intercambio velocidad-precisión
+- [control] ¿Qué parámetro cambiarías para modelar a alguien que prioriza la precisión sobre la velocidad?
+
+## Módulo 4 · Decisión bajo riesgo
+objetivo: Conocer la teoría prospectiva y sus parámetros.
+- [paper] Kahneman y Tversky (1979), Prospect theory: an analysis of decision under risk — Econometrica · 3 h · doi:10.2307/1914185 · idioma: inglés
+- [libro] Pensar rápido, pensar despacio — partes III y IV · 8 h · autor: Daniel Kahneman · ed: Debate · opcional
+- [repaso] aversión a la pérdida, punto de referencia, ponderación de probabilidades, efecto marco
+- [control] ¿Por qué la teoría prospectiva predice que la gente rechaza apuestas justas?
+
+## Módulo 5 · Proyecto
+objetivo: Comparar modelos con datos simulados.
+- [proyecto] Simula datos de un bandido con dos modelos distintos (Q-learning con y sin perseveración), ajústalos y compáralos con AIC o BIC: ¿recuperas el modelo verdadero? · 10 h

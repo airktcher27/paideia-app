@@ -1,13 +1,21 @@
-// Rutas iniciales que trae Paideia (en web/rutas/*.md). Las armó Claude en diciembre de 2026 con recursos verificados.
-// "activa" marca las que empiezan activas al importarlas por primera vez (decisión: CBS + formación psicodinámica).
-export const SEMILLAS = [
-  { id: "cbs", archivo: "rutas/cbs.md", activa: true },
-  { id: "psicologia", archivo: "rutas/psicologia.md", activa: true },
-  { id: "filosofia", archivo: "rutas/filosofia.md" },
-  { id: "artes", archivo: "rutas/artes.md" },
-  { id: "historia", archivo: "rutas/historia.md" },
-  { id: "politica", archivo: "rutas/politica.md" },
-  { id: "programacion", archivo: "rutas/programacion.md" },
-  { id: "idiomas", archivo: "rutas/idiomas.md" },
-  { id: "literatura", archivo: "rutas/literatura.md" },
+// Rutas iniciales que trae Paideia (en web/rutas/*.md). Las armó Claude en diciembre de 2026.
+// Cada área es una serie de cuatro partes encadenadas, de principiante a muy avanzado (versión 0.4).
+// "activa" marca las que empiezan activas al importarlas por primera vez (CBS 1 y Psicología 1).
+const SERIES = [
+  ["cbs", "CBS"], ["psicologia", "Psicología"], ["filosofia", "Filosofía"], ["politica", "Política"], ["historia", "Historia"],
+  ["literatura", "Literatura"], ["artes", "Artes"], ["programacion", "Programación"], ["idiomas", "Portugués"],
 ];
+const ACTIVAS = new Set(["cbs-1", "psicologia-1"]);
+
+export const SEMILLAS = SERIES.flatMap(([clave, serie]) => [1, 2, 3, 4].map((parte) => ({
+  id: `${clave}-${parte}`, archivo: `rutas/${clave}-${parte}.md`, serie, area: clave, parte, activa: ACTIVAS.has(`${clave}-${parte}`),
+})));
+
+// Las rutas de la versión 0.3 (una por área); se pueden reemplazar por las series.
+export const SEMILLAS_ANTIGUAS = ["cbs", "psicologia", "filosofia", "artes", "historia", "politica", "programacion", "idiomas", "literatura"];
+
+export const semillaPorId = (id) => SEMILLAS.find((s) => s.id === id) || null;
+export const siguienteSemilla = (id) => {
+  const s = semillaPorId(id);
+  return s ? SEMILLAS.find((x) => x.area === s.area && x.parte === s.parte + 1) || null : null;
+};
