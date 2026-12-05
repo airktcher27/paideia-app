@@ -1,0 +1,118 @@
+# Inicio
+
+Tu día de un vistazo: lo que toca hoy, los recordatorios y un resumen de *Semestre*, *Finanzas*, *Gym* y *Biblioteca*.
+Funciona en el PC (sirve como página de inicio del navegador) y en el celular (instalable), con tema automático, claro, oscuro o **negro** (OLED).
+
+**Versión 0.8.0 · Fase 1 (panel) + Fase 2 (acciones rápidas, buscador y notificaciones)**
+
+**Novedades de la 0.8.0 · Paideia**
+- Tarjeta de **Paideia**: el siguiente paso de cada ruta activa, las tarjetas de repaso de hoy y cuánto estudiaste hoy y esta semana (sin metas ni rachas).
+- El repaso pendiente sale en *Hoy*; el buscador encuentra rutas, recursos y conceptos del glosario.
+- Inicio la ve cuando usas Paideia en su versión web en este navegador (la app nativa guarda sus datos aparte; si la conectaste en la web una vez, Inicio baja lo último del repo cifrado).
+
+**Novedades de la 0.7.0 · Viaje**
+- Tarjeta de **Viaje**: antes de salir, la cuenta regresiva, lo próximo y lo que falta por definir (transportes, noches sin hospedaje).
+  Durante el viaje: el día (p. ej. *Día 3 de 20*), lo de hoy y dónde duermes esta noche.
+- Lo del viaje de hoy sale en *Hoy*; a 15 días o menos de salir, lo que falta sale en *Recordatorios*. El buscador también encuentra el plan.
+- En el resumen de arriba aparece Viaje solo cuando hay un viaje próximo o en curso.
+
+**Novedades de la 0.6.0 · Notas**
+- Tarjeta de **Notas**: recordatorios pendientes (vencidos en rojo) y las notas que tocaste hace poco; cada fila abre la nota.
+- Los recordatorios de hoy salen en *Hoy* y los vencidos en *Recordatorios*. El buscador también encuentra notas.
+
+**Novedades de la 0.5.0 · estilos Gatitos y Tinta**
+- Dos estilos nuevos en Ajustes → *Estilo*, cada uno con modo claro, oscuro y negro:
+  - **Gatitos**: azul tinta, durazno y blanco, letras redondeadas (Fredoka y Nunito).
+  - **Tinta**: blanco y negro, tarjetas blancas con contorno grueso y títulos en mayúsculas (Montserrat y Nunito).
+- En los dos, la barra de arriba termina en **gotas de tinta** y un gato se asoma sobre la tarjeta principal; otro aparece al final de la página.
+- Los gatos vienen de una colección de ilustraciones de uso libre (están en la carpeta de gatos, con su LEEME).
+- Sereno, Daylight y Panel siguen igual.
+
+**Novedades de la 0.4.0 · nueva organización**
+- Arriba: la fecha y el saludo, el buscador y una **tarjeta destacada** con la cuenta regresiva más cercana
+  (las demás quedan como fichas debajo). Sin cuentas regresivas, muestra cómo va tu día con un anillo de avance.
+- **Acciones rápidas** a la vista (Tarea, Gasto, Comida, Peso); el botón ＋ y la tecla N siguen funcionando.
+- **Resumen de tus apps** en tarjetas pequeñas (neto, PAPA, calorías, libros); al tocarlas bajas a su tarjeta completa.
+- **Hoy** como línea de tiempo: hora, círculo para marcar las tareas como hechas y el avance del día.
+- Cada estilo trae su detalle: hoja en Sereno, sol y montañas en Daylight, puntos y números en Panel.
+
+**Novedades de la 0.3.0**
+- **Tres estilos** del sistema de diseño común (Ajustes → Estilo): **Sereno** (crema y verde matcha, títulos con serifa),
+  **Daylight** (lavanda, azul marino y amarillo) y **Panel** (carbón, naranja y números de puntos). El estilo se sincroniza entre dispositivos.
+- Cada estilo en **modo** automático, claro, oscuro o negro (por dispositivo, como antes).
+- Los colores, fuentes y radios salen de `css/temas.css`, el mismo módulo que usarán las demás apps. Reemplaza a las paletas.
+
+**Novedades de la 0.2.0**
+- **Acciones rápidas** (botón ＋ abajo a la derecha, o la tecla **N** en el PC):
+  - **Tarea** para Semestre, con la fecha escrita en palabras como en la app (“mañana”, “viernes 3pm”, “15 dic”), lista o materia y prioridad.
+  - **Gasto o ingreso** para Finanzas: monto, cuenta, categoría, fecha y nota. Recuerda la última cuenta y categoría.
+  - **Comida** para Gym: un alimento con sus gramos o una de tus comidas guardadas, con las calorías y la proteína antes de anotarla.
+  - **Peso** de hoy para Gym (si ya había uno hoy, lo reemplaza).
+  - **Marcar tareas como hechas** tocando el círculo en la tarjeta de Semestre, con *Deshacer*.
+- **Buscador global** (tecla **/** en el PC): tareas y materias, movimientos (también por monto: escribe `25500`), deudas y cuentas,
+  alimentos, comidas guardadas y ejercicios, libros, accesos directos y cuentas regresivas. Flechas y Enter para moverte.
+- **Notificaciones** (Ajustes → Notificaciones): las tareas con recordatorio a su hora y un resumen del día con lo urgente,
+  desde la hora que elijas. Como en Semestre, llegan con Inicio abierto o instalado: sin servidor no hay avisos con la página cerrada.
+
+- **Saludo** con el día y la fecha, y **cuentas regresivas** a las fechas que elijas (tócalas para editarlas).
+- **Hoy:** tus clases (con la que está pasando *ahora*), las tareas del día, pagos o cortes de tarjeta, deudas que vencen hoy y si ya entrenaste.
+- **Recordatorios automáticos**, sacados de tus datos: tareas atrasadas, entregas y parciales cercanos, pago y corte de la tarjeta,
+  deudas por vencer, presupuesto pasado, meta de ahorro del mes, entrenamientos que te faltan en la semana, comida sin anotar,
+  apps sin sincronizar, contraseñas o tokens que fallan y repos que se acercan a 1 GB.
+- **Tarjetas** de cada app: Semestre (tareas, entregas y parciales, promedio y PAPA), Finanzas (neto, gastos, presupuesto,
+  tarjetas, deudas, cajita), Gym (semana, racha, calorías y proteína de hoy, peso) y Biblioteca (leyendo ahora, rutas, leídos del año).
+- **Estado de tus apps:** si cada una está sincronizada, con cambios sin subir o con algún problema, y cuánto pesa su repo de datos.
+- **Accesos directos** editables (ícono, nombre y dirección; *Editar* para ordenarlos, cambiarlos o agregar).
+- **Ocultar montos** con el ojo de arriba (se recuerda en cada dispositivo).
+- Elige qué tarjetas ver y en qué orden (Ajustes → Tarjetas).
+
+## Cómo lee tus otras apps (sin tocarlas)
+
+Todas tus apps viven en `airktcher27.github.io`, así que Inicio puede abrir lo que cada una ya guardó **en este dispositivo**
+y bajar lo último de su repo de datos con la clave que esa app ya tiene guardada. No pide contraseñas ni tokens, y **nunca escribe**
+en los datos de otra app: lo que baja de GitHub se mezcla solo en memoria para mostrarlo.
+
+- En un dispositivo donde nunca abriste una app, su tarjeta dice que la abras una vez.
+- Si cambias la contraseña o el token de una app, ábrela primero; Inicio te avisa en *Recordatorios*.
+- Los cálculos (promedios, saldos, cortes de tarjeta, rutas…) son los de cada app: Inicio usa sus mismos archivos.
+  Por eso, si actualizas una app, Inicio queda al día solo.
+- Al abrir Inicio se muestra al instante lo guardado en el dispositivo; si pasaron más de 5 minutos, trae lo último de GitHub.
+  El botón de arriba a la derecha lo hace cuando quieras.
+
+## Cómo escriben las acciones rápidas
+
+Es lo único en que Inicio toca otra app. Escribe en la base de esa app con **el mismo formato que usa la propia app**
+y la sube a **su** repo con **su** token y la clave que esa app guardó en este dispositivo (sirve aunque cada app tenga un token distinto).
+Usa el mismo motor de sincronización (`comun/`): baja lo último, mezcla registro por registro y sube.
+
+- Si la app no está conectada o no tiene la contraseña en este dispositivo, el cambio queda guardado aquí y se sube la próxima vez que la abras.
+- Por seguridad, si el archivo remoto se cifró con otra contraseña o tiene un formato viejo, Inicio **no sube nada**: lo hace la app al abrirla.
+
+## Publicarla (una sola vez)
+
+1. En GitHub crea el repo **público** `inicio-app` y sube todo el contenido de esta carpeta.
+2. *Settings → Pages → Branch: main / (root)*. La app queda en `https://airktcher27.github.io/inicio-app/`.
+3. (Opcional, para tener accesos y cuentas regresivas iguales en el PC y el celular) crea el repo **privado** `inicio-datos`
+   y agrégalo a tu token fine-grained (*Repository access → Only select repositories*) con **Contents: Read and write**.
+   En Inicio: *Conectar*. Si ya tienes otra app conectada, el usuario sale solo y puedes usar el mismo token.
+   Puedes usar la misma contraseña de cifrado de tus otras apps.
+
+**Como página de inicio del navegador en el PC:** pon `https://airktcher27.github.io/inicio-app/` como página de inicio
+(y, si quieres, como página de pestaña nueva con una extensión). **En el celular:** ábrela en Chrome → *Agregar a la pantalla principal*.
+
+## Estructura
+
+```
+index.html · css/estilos.css · sw.js · manifest.webmanifest · img/
+js/app.js            arranque, tablero, ajustes, accesos y cuentas regresivas
+js/nucleo.js         estado, fechas y montos
+js/fuentes.js        lee la base local y el repo de cada app (solo lectura)
+js/registros.js      lo propio de Inicio partido en registros
+js/escritura.js      escribe y sube a otra app (acciones rápidas)
+js/acciones.js       formularios de tarea, gasto, comida y peso
+js/buscador.js       buscador global
+js/avisos.js         notificaciones
+js/tarjetas/         semestre.js · finanzas.js · gym.js · biblioteca.js (resumen, agenda y recordatorios de cada app)
+js/comun/            el módulo común de sincronización (idéntico en todas las apps)
+```
+

@@ -1,0 +1,198 @@
+diff --git a/README.md b/README.md
+index 64076b0..cdce34d 100644
+--- a/README.md
++++ b/README.md
+@@ -3,7 +3,12 @@
+ Tu día de un vistazo: lo que toca hoy, los recordatorios y un resumen de *Semestre*, *Finanzas*, *Gym* y *Biblioteca*.
+ Funciona en el PC (sirve como página de inicio del navegador) y en el celular (instalable), con tema automático, claro, oscuro o **negro** (OLED).
+ 
+-**Versión 0.7.0 · Fase 1 (panel) + Fase 2 (acciones rápidas, buscador y notificaciones)**
++**Versión 0.8.0 · Fase 1 (panel) + Fase 2 (acciones rápidas, buscador y notificaciones)**
++
++**Novedades de la 0.8.0 · Paideia**
++- Tarjeta de **Paideia**: el siguiente paso de cada ruta activa, las tarjetas de repaso de hoy y cuánto estudiaste hoy y esta semana (sin metas ni rachas).
++- El repaso pendiente sale en *Hoy*; el buscador encuentra rutas, recursos y conceptos del glosario.
++- Inicio la ve cuando usas Paideia en su versión web en este navegador (la app nativa guarda sus datos aparte; si la conectaste en la web una vez, Inicio baja lo último del repo cifrado).
+ 
+ **Novedades de la 0.7.0 · Viaje**
+ - Tarjeta de **Viaje**: antes de salir, la cuenta regresiva, lo próximo y lo que falta por definir (transportes, noches sin hospedaje).
+diff --git a/index.html b/index.html
+index 643463e..c3aa670 100644
+--- a/index.html
++++ b/index.html
+@@ -33,9 +33,9 @@
+       if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
+     } catch {}
+   </script>
+-  <link rel="stylesheet" href="css/temas.css?v=0.7.0">
+-  <link rel="stylesheet" href="css/estilos.css?v=0.7.0">
+-  <link rel="stylesheet" href="css/gatitos.css?v=0.7.0">
++  <link rel="stylesheet" href="css/temas.css?v=0.8.0">
++  <link rel="stylesheet" href="css/estilos.css?v=0.8.0">
++  <link rel="stylesheet" href="css/gatitos.css?v=0.8.0">
+ </head>
+ <body>
+   <header class="barra">
+@@ -294,6 +294,6 @@
+     </form>
+   </dialog>
+ 
+-  <script type="module" src="js/app.js?v=0.7.0"></script>
++  <script type="module" src="js/app.js?v=0.8.0"></script>
+ </body>
+ </html>
+diff --git a/js/app.js b/js/app.js
+index 9f7598e..5b7c73c 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -13,11 +13,12 @@ import * as gym from "./tarjetas/gym.js";
+ import * as biblioteca from "./tarjetas/biblioteca.js";
+ import * as notas from "./tarjetas/notas.js";
+ import * as viaje from "./tarjetas/viaje.js";
++import * as paideia from "./tarjetas/paideia.js";
+ import { iniciarAcciones, abrirMenu, abrirAccion, completarTarea } from "./acciones.js";
+ import { buscar, pintarResultados } from "./buscador.js";
+ import { estadoPermiso, pedirPermiso, ajustesAvisos, guardarAjustesAvisos, revisarAvisos, probarAviso } from "./avisos.js";
+ 
+-const MODULOS = { semestre, finanzas, gym, biblioteca, notas, viaje };
++const MODULOS = { semestre, finanzas, gym, biblioteca, notas, viaje, paideia };
+ const TARJETAS = {
+   agenda: "Hoy",
+   recordatorios: "Recordatorios",
+@@ -27,10 +28,11 @@ const TARJETAS = {
+   biblioteca: "Biblioteca",
+   notas: "Notas",
+   viaje: "Viaje",
++  paideia: "Paideia",
+   accesos: "Accesos directos",
+   sistema: "Estado de tus apps",
+ };
+-const ORDEN_INICIAL = ["agenda", "recordatorios", "viaje", "semestre", "finanzas", "gym", "biblioteca", "notas", "accesos", "sistema"];
++const ORDEN_INICIAL = ["agenda", "recordatorios", "viaje", "semestre", "paideia", "finanzas", "gym", "biblioteca", "notas", "accesos", "sistema"];
+ 
+ // Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
+ const ESTILOS = [
+@@ -62,6 +64,7 @@ function datosIniciales() {
+       { id: "acc-gym", nombre: "Gym", url: "../gym-app/", icono: "🏋️" },
+       { id: "acc-biblioteca", nombre: "Biblioteca", url: "../biblioteca-app/", icono: "📚" },
+       { id: "acc-notas", nombre: "Notas", url: "../notas-app/", icono: "📝" },
++      { id: "acc-paideia", nombre: "Paideia", url: "../paideia-app/", icono: "Π" },
+       { id: "acc-sia", nombre: "SIA UNAL", url: "https://sia.unal.edu.co", icono: "🎓" },
+       { id: "acc-github", nombre: "GitHub", url: "https://github.com/airktcher27", icono: "🐙" },
+       { id: "acc-mateostack", nombre: "mateostack", url: "https://mateostack.duckdns.org", icono: "🖥️" },
+diff --git a/js/fuentes.js b/js/fuentes.js
+index 0a5d2e2..504d389 100644
+--- a/js/fuentes.js
++++ b/js/fuentes.js
+@@ -15,6 +15,7 @@ export const APPS = {
+   biblioteca: { nombre: "Biblioteca", carpeta: "biblioteca-app", db: "biblioteca", cfg: "biblioteca:sync", icono: "▤", color: "#7F77DD" },
+   notas: { nombre: "Notas", carpeta: "notas-app", db: "notas", cfg: "notas:sync", icono: "✎", color: "#d9a21b" },
+   viaje: { nombre: "Viaje", carpeta: "viaje-app", db: "viaje", cfg: "viaje:sync", icono: "✈", color: "#2b7fc4" },
++  paideia: { nombre: "Paideia", carpeta: "paideia-app", db: "paideia", cfg: "paideia:sync", icono: "Π", color: "#33452f" },
+ };
+ 
+ // Dirección de cada app, al lado de Inicio: …/inicio-app/ → …/semestre-app/
+diff --git a/js/nucleo.js b/js/nucleo.js
+index 099aecf..d085d78 100644
+--- a/js/nucleo.js
++++ b/js/nucleo.js
+@@ -1,6 +1,6 @@
+ // Núcleo de Inicio: estado, utilidades, fechas y formato de montos.
+ 
+-export const VERSION = "0.7.0";
++export const VERSION = "0.8.0";
+ export const ESQUEMA = 1;
+ 
+ export const estado = {
+diff --git a/js/tarjetas/paideia.js b/js/tarjetas/paideia.js
+new file mode 100644
+index 0000000..2faafae
+--- /dev/null
++++ b/js/tarjetas/paideia.js
+@@ -0,0 +1,69 @@
++// Tarjeta de Paideia: qué sigue en tus rutas activas, las tarjetas de repaso de hoy y cuánto estudiaste esta semana.
++// Usa el modelo de la propia app (…/paideia-app/js/modelo.js y estudio.js). Sin metas ni rachas, como en Paideia.
++// Ojo: Inicio ve Paideia si la usas en la versión web en este dispositivo (la app nativa guarda aparte), o si en este
++// navegador abriste Paideia web una vez y la conectaste: entonces baja lo último del repo cifrado.
++import { urlApp } from "../fuentes.js";
++import { escapar, sumarDias, inicioSemana } from "../nucleo.js";
++
++const duracion = (min) => {
++  min = Math.round(min || 0);
++  if (min < 60) return `${min} min`;
++  const h = Math.floor(min / 60), m = min % 60;
++  return m ? `${h} h ${m} min` : `${h} h`;
++};
++
++export async function resumir(lectura, { hoy }) {
++  const base = urlApp("paideia") + "js/";
++  const [{ desdeRegistros }, modelo, estudio] = await Promise.all([import(base + "registros.js"), import(base + "modelo.js"), import(base + "estudio.js")]);
++  const d = modelo.normalizarDatos(desdeRegistros(lectura.registros));
++  const activas = modelo.rutasActivas(d).map((ruta) => {
++    const r = modelo.resumenRuta(d, ruta);
++    return r.siguiente ? { id: ruta.id, nombre: ruta.nombre, porcentaje: r.porcentaje, hechos: r.hechos, total: r.total, siguiente: r.siguiente.paso.titulo, pasoId: r.siguiente.paso.id, minutos: r.siguiente.paso.minutos || null } : null;
++  }).filter(Boolean);
++  const cola = estudio.colaRepaso(d);
++  const porDia = modelo.minutosPorDia(d);
++  const lunes = inicioSemana(hoy);
++  let semana = 0;
++  for (let i = 0; i < 7; i++) semana += porDia.get(sumarDias(lunes, i)) || 0;
++  return {
++    hoy, activas, minutosHoy: porDia.get(hoy) || 0, semana,
++    repaso: { total: cola.total, vencidas: cola.vencidas.length, nuevas: cola.nuevas.length },
++    tarjetas: d.tarjetas.length, conceptos: d.conceptos.length,
++    buscables: [
++      ...d.rutas.map((r) => ({ titulo: r.nombre, texto: `${r.nombre} ${r.objetivo || ""}`, detalle: "Ruta", hash: `#ruta/${r.id}` })),
++      ...d.recursos.map((r) => ({ titulo: r.titulo, texto: `${r.titulo} ${r.autor || ""}`, detalle: [r.autor, "Recurso"].filter(Boolean).join(" · "), hash: `#ficha/${r.id}` })),
++      ...d.conceptos.map((c) => ({ titulo: c.termino, texto: `${c.termino} ${c.definicion || ""}`, detalle: "Concepto del glosario", hash: "#glosario" })),
++    ],
++  };
++}
++
++const enlace = (hash) => urlApp("paideia") + hash;
++
++export function pintar(m) {
++  const partes = [];
++  if (m.repaso.total) {
++    partes.push(`<a class="fila-simple" href="${escapar(enlace("#repaso"))}" style="text-decoration:none;color:inherit;display:block;margin-bottom:6px">
++      <span class="fila-texto"><span class="fila-titulo">↻ ${m.repaso.total} ${m.repaso.total === 1 ? "tarjeta" : "tarjetas"} para repasar</span>
++      <span class="fila-meta">${m.repaso.vencidas} por repasar · ${m.repaso.nuevas} nuevas</span></span></a>`);
++  }
++  partes.push(`<div class="subtitulo">Sigue en tus rutas</div>`);
++  partes.push(m.activas.length
++    ? `<ul class="filas">${m.activas.slice(0, 3).map((r) => `<li class="fila-simple"><a class="fila-texto" href="${escapar(enlace(`#ruta/${r.id}`))}">
++        <span class="fila-titulo">${escapar(r.siguiente)}</span><span class="fila-meta">${escapar(r.nombre)} · ${r.porcentaje} %${r.minutos ? ` · ${duracion(r.minutos)}` : ""}</span></a></li>`).join("")}</ul>`
++    : `<p class="vacio-chico">Sin rutas activas.</p>`);
++  partes.push(`<div class="lineas"><div><span>Hoy</span><b>${m.minutosHoy ? duracion(m.minutosHoy) : "—"}</b></div><div><span>Esta semana</span><b>${m.semana ? duracion(m.semana) : "—"}</b></div>${m.conceptos ? `<div><span>Glosario</span><b>${m.conceptos}</b></div>` : ""}</div>`);
++  return partes.join("");
++}
++
++// El repaso pendiente sale en "Hoy" como una tarea sin hora.
++export function agenda(m) {
++  return m.repaso.total ? [{ tipo: "paideia", hora: null, titulo: `Repasar ${m.repaso.total} ${m.repaso.total === 1 ? "tarjeta" : "tarjetas"}`, detalle: "Paideia", color: "#33452f", hecho: false }] : [];
++}
++
++// Sin avisos: Paideia no tiene metas ni rachas.
++export const recordatorios = () => [];
++
++export function mini(m) {
++  const s = m.activas[0];
++  return { cifra: m.semana ? duracion(m.semana) : "0 min", unidad: "esta semana", detalle: m.repaso.total ? `${m.repaso.total} para repasar` : s ? `Sigue: ${s.siguiente}` : "" };
++}
+diff --git a/sw.js b/sw.js
+index b828f17..9b29013 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,10 +1,10 @@
+ // Copia sin conexión de Inicio. También guarda los módulos que Inicio usa de tus otras apps
+ // (…/semestre-app/js/calculos.js, …/finanzas-app/ledger.js…), para que las tarjetas abran sin internet.
+-const CACHE = "inicio-v0.7.0";
++const CACHE = "inicio-v0.8.0";
+ const ARCHIVOS = [
+   "./", "index.html", "css/temas.css", "css/estilos.css", "css/gatitos.css",
+   "js/app.js", "js/nucleo.js", "js/fuentes.js", "js/registros.js", "js/escritura.js", "js/acciones.js", "js/buscador.js", "js/avisos.js",
+-  "js/tarjetas/semestre.js", "js/tarjetas/finanzas.js", "js/tarjetas/gym.js", "js/tarjetas/biblioteca.js", "js/tarjetas/notas.js", "js/tarjetas/viaje.js",
++  "js/tarjetas/semestre.js", "js/tarjetas/finanzas.js", "js/tarjetas/gym.js", "js/tarjetas/biblioteca.js", "js/tarjetas/notas.js", "js/tarjetas/viaje.js", "js/tarjetas/paideia.js",
+   "js/comun/sync.js", "js/comun/crypto.js", "js/comun/github.js", "js/comun/merge.js",
+   "js/comun/store.js", "js/comun/errors.js", "js/comun/documento.js",
+   "manifest.webmanifest", "img/icono.svg", "img/icono-192.png",

@@ -1,0 +1,460 @@
+// Paideia · arranque, navegación, sincronización y ajustes.
+import { crearDocumento, ESTADOS } from "./comun/documento.js";
+import { createForgejo } from "./comun/forgejo.js";
+import { exportEncrypted, importEncrypted } from "./comun/sync.js";
+import { aRegistros, desdeRegistros } from "./registros.js";
+import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
+import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, buscarRecurso } from "./modelo.js";
+import { abrirDialogo, toast, confirmar } from "./ui.js";
+import { plataforma, enTauri } from "./plataforma.js";
+import { pintarHoy } from "./vistas/hoy.js";
+import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
+import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, nuevoRecurso, guardarCompartido, buscarEnRecursos, filaRecurso } from "./vistas/recursos.js";
+import { pintarAreas, pintarArea, accionesAreas, editarArea } from "./vistas/areas.js";
+import { abrirPaso, sesionEnCurso } from "./vistas/paso.js";
+import { pintarExtras, accionesExtras, manejarClicExtras } from "./vistas/extras.js";
+import { cuentaNovedades, editarFuente } from "./vistas/novedades.js";
+import { colaRepaso } from "./estudio.js";
+import { editarConcepto } from "./vistas/glosario.js";
+import { editarTarjeta } from "./vistas/repaso.js";
+import { importarSubrayados } from "./vistas/ficha.js";
+
+// Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
+const ESTILOS = [
+  { id: "sereno", nombre: "Sereno", muestra: ["#f2ede3", "#33452f", "#dce3d0", "#fbf8f2"], letra: "Fraunces, Georgia, serif", peso: 400,
+    fuentes: "family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700" },
+  { id: "daylight", nombre: "Daylight", muestra: ["#f7f5f0", "#7c84d6", "#f7de7e", "#1d2252"], letra: "Outfit, system-ui, sans-serif", peso: 500,
+    fuentes: "family=Outfit:wght@300;400;500;600" },
+  { id: "panel", nombre: "Panel", muestra: ["#161714", "#ee6b2f", "#d6d9c2", "#2e2f29"], letra: "'Space Grotesk', system-ui, sans-serif", peso: 600,
+    fuentes: "family=Space+Grotesk:wght@400;500;600;700&family=DotGothic16" },
+  { id: "gatitos", nombre: "Gatitos", muestra: ["#fbf7f0", "#1e1b33", "#f9c393", "#ffffff"], letra: "Fredoka, Nunito, sans-serif", peso: 600,
+    fuentes: "family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800" },
+  { id: "tinta", nombre: "Tinta", muestra: ["#ffffff", "#111111", "#e4e3de", "#111111"], letra: "Montserrat, Nunito, sans-serif", peso: 800,
+    fuentes: "family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800" },
+];
+const estiloCompartido = () => { try { const e = localStorage.getItem("apps:estilo"); if (ESTILOS.some((x) => x.id === e)) return e; } catch {} return "sereno"; };
+
+// ---------- datos y sincronización ----------
+let listo = false;
+const sync = await crearDocumento({
+  app: "paideia",
+  version: VERSION,
+  inicial: datosIniciales,
+  aRegistros,
+  desdeRegistros,
+  pedirContrasena,
+  crearCliente: (c) => createForgejo({ servidor: c.servidor, owner: c.owner, repo: c.repo, branch: c.branch || "main", path: c.path || "datos.enc.json", token: c.token }),
+  alCambiar: ({ estado: e, mensaje, datosCambiaron }) => {
+    if (!listo) return;
+    if (datosCambiaron) {
+      estado.datos = normalizarDatos(clonar(sync.datos));
+      aplicarApariencia();
+      pintar();
+    }
+    pintarEstadoSync(e, mensaje);
+  },
+});
+estado.datos = normalizarDatos(clonar(sync.datos));
+ganchos.guardar = () => sync.guardar(clonar(estado.datos));
+ganchos.pintar = () => pintar();
+ganchos.toast = toast;
+const guardar = () => ganchos.guardar();
+
+// ---------- apariencia ----------
+const K_TEMA = "paideia:tema";
+const TEMAS = ["auto", "claro", "oscuro", "negro"];
+const temaDispositivo = () => { try { const t = localStorage.getItem(K_TEMA); if (TEMAS.includes(t)) return t; } catch {} return "auto"; };
+function aplicarApariencia() {
+  if (!ESTILOS.some((x) => x.id === estado.datos.ajustes.estilo)) estado.datos.ajustes.estilo = estiloCompartido();
+  const estilo = ESTILOS.find((x) => x.id === estado.datos.ajustes.estilo);
+  const tema = temaDispositivo();
+  const modo = tema !== "auto" ? tema : matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro";
+  const raiz = document.documentElement;
+  raiz.dataset.estilo = estilo.id;
+  raiz.dataset.modo = modo;
+  raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
+  const href = `https://fonts.googleapis.com/css2?${estilo.fuentes}&display=swap`;
+  const enlace = $("#fuentes-estilo");
+  if (enlace && enlace.href !== href) enlace.href = href;
+  const fondo = getComputedStyle(raiz).getPropertyValue("--bg").trim() || "#1a1d18";
+  $('meta[name="theme-color"]').setAttribute("content", fondo);
+  try {
+    localStorage.setItem("paideia:apariencia", JSON.stringify({ tema, estilo: estilo.id, fondo }));
+    localStorage.setItem("apps:estilo", estilo.id);
+  } catch {}
+}
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => estado.datos && aplicarApariencia());
+
+// ---------- navegación ----------
+// #hoy · #rutas · #ruta/<id> · #recursos[/grupo] · #areas · #area/<id> · #buscar/<texto> · #repaso · #progreso · #linea …
+function ruta() {
+  const [seccion = "hoy", ...resto] = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
+  return { seccion: seccion || "hoy", id: resto.join("/") || null };
+}
+const SECCION_NAV = { ruta: "rutas", area: "areas", ficha: "recursos", buscar: null, cuaderno: "rutas", leccion: "rutas" };
+
+function pintar() {
+  if (!estado.datos) return;
+  const { seccion, id } = ruta();
+  const nav = SECCION_NAV[seccion] === undefined ? seccion : SECCION_NAV[seccion];
+  $$("[data-seccion]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.seccion === nav)));
+  const activas = rutasActivas(estado.datos).length;
+  $("#cuenta-activas").textContent = activas || "";
+  const bandeja = recursosEnBandeja(estado.datos).length;
+  $("#cuenta-bandeja").textContent = bandeja;
+  $("#cuenta-bandeja").classList.toggle("oculto", !bandeja);
+  const repasar = estado.datos.tarjetas.length ? colaRepaso(estado.datos).total : 0;
+  $("#cuenta-repaso").textContent = repasar;
+  $("#cuenta-repaso").classList.toggle("oculto", !repasar);
+  $("#punto-repaso")?.classList.toggle("oculto", !repasar);
+  const novedades = cuentaNovedades();
+  $("#cuenta-novedades").textContent = novedades;
+  $("#cuenta-novedades").classList.toggle("oculto", !novedades);
+  $("#lista-areas").innerHTML = areasOrdenadas(estado.datos).map((a) => `<a class="fila-lateral" href="#area/${a.id}" aria-current="${seccion === "area" && id === a.id}">
+    <span class="punto-area" style="--color:${a.color}"></span><span class="nombre">${escapar(a.nombre)}</span></a>`).join("");
+  $("#pie-lateral").textContent = `Paideia ${VERSION} · ${plataforma().nombre}`;
+
+  const raiz = $("#vista");
+  const scroll = window.scrollY;
+  switch (seccion) {
+    case "rutas": pintarRutas(raiz); break;
+    case "ruta": pintarRuta(raiz, id); break;
+    case "recursos": pintarRecursos(raiz, id); break;
+    case "areas": pintarAreas(raiz); break;
+    case "area": pintarArea(raiz, id); break;
+    case "buscar": pintarBusqueda(raiz, id || ""); break;
+    default:
+      if (!pintarExtras(raiz, seccion, id)) pintarHoy(raiz);
+  }
+  avisoSesion(raiz);
+  if (pintar.ultima === location.hash) window.scrollTo(0, scroll);
+  pintar.ultima = location.hash;
+}
+
+function avisoSesion(raiz) {
+  const s = sesionEnCurso();
+  if (!s) return;
+  const x = buscarPaso(estado.datos, s.pasoId);
+  if (!x) return;
+  const min = Math.round((Date.now() - s.inicio) / 60000);
+  raiz.insertAdjacentHTML("afterbegin", `<div class="aviso"><p>⏱ Sesión en curso (${min} min): <b>${escapar(x.paso.titulo)}</b></p><button type="button" class="boton primario" data-paso="${x.paso.id}">Volver</button></div>`);
+}
+
+function pintarBusqueda(raiz, q) {
+  const enRutas = q ? buscarEnRutas(q) : [];
+  const enRecursos = q ? buscarEnRecursos(q) : [];
+  raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Buscar</h1><p class="bajada">${q ? `“${escapar(q)}” · ${enRutas.length + enRecursos.length} resultados` : "Escribe arriba para buscar."}</p></div></div>
+    ${enRutas.length ? `<p class="subtitulo">En tus rutas</p><div class="lista-recursos">${enRutas.slice(0, 60).map((x) => x.tipo === "ruta"
+      ? `<a class="recurso" href="#ruta/${x.ruta.id}" style="text-decoration:none"><span class="portada">↗</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.ruta.nombre)}</div><div class="meta"><span>Ruta</span></div></div></a>`
+      : `<button type="button" class="recurso" data-paso="${x.paso.id}"><span class="portada">${tipoInfo(x.paso.tipo).icono}</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.paso.titulo)}</div><div class="meta"><span>${escapar(x.ruta.nombre)} · ${escapar(x.modulo.nombre)}</span></div></div></button>`).join("")}</div>` : ""}
+    ${enRecursos.length ? `<p class="subtitulo">En el catálogo</p><div class="lista-recursos">${enRecursos.slice(0, 60).map((r) => filaRecurso(r)).join("")}</div>` : ""}
+    ${q && !enRutas.length && !enRecursos.length ? `<p class="vacio">Nada con ese texto.</p>` : ""}`;
+}
+
+window.addEventListener("hashchange", () => {
+  if (document.body.dataset.panel === "lateral") document.body.dataset.panel = "vista";
+  if (ruta().seccion !== "buscar" && document.activeElement !== $("#campo-buscar")) $("#campo-buscar").value = "";
+  pintar();
+  if (pintar.ultima !== location.hash) window.scrollTo(0, 0);
+  $("#vista").focus({ preventScroll: true });
+});
+
+// ---------- clics y cambios ----------
+const ACCIONES = { ...accionesRutas, ...accionesRecursos, ...accionesAreas, ...accionesExtras };
+document.addEventListener("click", (e) => {
+  if (e.target.closest("dialog")) return;
+  const vista = e.target.closest("#vista");
+  if (vista && (manejarClicRutas(e) || manejarClicExtras(e))) return;
+  const p = e.target.closest("[data-paso]");
+  if (p) { abrirPaso(p.dataset.paso); return; }
+  const h = e.target.closest("[data-hecho]");
+  if (h) {
+    marcarPaso(estado.datos, h.dataset.hecho, true);
+    guardar(); pintar();
+    toast("Paso hecho", { accion: "Deshacer", alAccion: () => { marcarPaso(estado.datos, h.dataset.hecho, false); guardar(); pintar(); } });
+    return;
+  }
+  const r = e.target.closest("[data-recurso]");
+  if (r) { abrirRecurso(r.dataset.recurso); return; }
+  const a = e.target.closest("[data-accion]");
+  if (a && ACCIONES[a.dataset.accion]) { ACCIONES[a.dataset.accion](a); return; }
+});
+$("#vista").addEventListener("change", (e) => { manejarCambioRutas(e) || manejarCambioRecursos(e); });
+
+$("#boton-menu").addEventListener("click", () => { document.body.dataset.panel = document.body.dataset.panel === "lateral" ? "vista" : "lateral"; });
+document.addEventListener("click", (e) => {
+  if (document.body.dataset.panel === "lateral" && !e.target.closest("#lateral") && !e.target.closest("#boton-menu")) document.body.dataset.panel = "vista";
+});
+$("#boton-nueva-area").addEventListener("click", () => editarArea(null));
+$("#boton-anadir-movil").addEventListener("click", () => menuAnadir());
+
+function menuAnadir() {
+  abrirDialogo({
+    html: `<div class="dialogo-cuerpo"><h2>Añadir</h2><div class="lista-recursos">
+      <button type="button" class="recurso" data-elegir="recurso"><span class="portada">▤</span><div class="cuerpo"><div class="recurso-titulo">Un recurso</div><div class="meta">Libro, paper, video o enlace, con datos automáticos</div></div></button>
+      <button type="button" class="recurso" data-elegir="bandeja"><span class="portada">📥</span><div class="cuerpo"><div class="recurso-titulo">A la bandeja</div><div class="meta">Guárdalo ahora y clasifícalo después</div></div></button>
+      <button type="button" class="recurso" data-elegir="concepto"><span class="portada">Aa</span><div class="cuerpo"><div class="recurso-titulo">Un concepto</div><div class="meta">Al glosario, con tu definición; pasa al repaso</div></div></button>
+      <button type="button" class="recurso" data-elegir="tarjeta"><span class="portada">↻</span><div class="cuerpo"><div class="recurso-titulo">Una tarjeta de repaso</div><div class="meta">Pregunta y respuesta</div></div></button>
+      <button type="button" class="recurso" data-elegir="subrayados"><span class="portada">❝</span><div class="cuerpo"><div class="recurso-titulo">Subrayados</div><div class="meta">De KOReader (JSON o Markdown) o pegados</div></div></button>
+      <button type="button" class="recurso" data-elegir="ruta"><span class="portada">↗</span><div class="cuerpo"><div class="recurso-titulo">Una ruta en texto</div><div class="meta">Pega una ruta que te armó Claude</div></div></button>
+      <button type="button" class="recurso" data-elegir="seguir"><span class="portada">✧</span><div class="cuerpo"><div class="recurso-titulo">Seguir un tema, autor o canal</div><div class="meta">Sus novedades llegan cada semana</div></div></button>
+      <button type="button" class="recurso" data-elegir="python"><span class="portada">🐍</span><div class="cuerpo"><div class="recurso-titulo">Cuaderno de Python</div><div class="meta">Para probar código sin instalar nada</div></div></button></div></div>
+      <div class="dialogo-pie"><button class="boton" value="no">Cerrar</button></div>`,
+    alAbrir: (f, dlg) => f.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-elegir]");
+      if (!b) return;
+      dlg.close();
+      const el = b.dataset.elegir;
+      if (el === "ruta") abrirImportar();
+      else if (el === "concepto") editarConcepto(null);
+      else if (el === "tarjeta") editarTarjeta(null);
+      else if (el === "subrayados") importarSubrayados();
+      else if (el === "seguir") editarFuente(null);
+      else if (el === "python") location.hash = "#cuaderno";
+      else nuevoRecurso({ bandeja: el === "bandeja" });
+    }),
+  });
+}
+
+// Buscar
+let esperaBusqueda = null;
+$("#campo-buscar").addEventListener("input", (e) => {
+  clearTimeout(esperaBusqueda);
+  const q = e.target.value.trim();
+  esperaBusqueda = setTimeout(() => {
+    if (q) location.hash = `#buscar/${encodeURIComponent(q)}`;
+    else if (ruta().seccion === "buscar") location.hash = "#hoy";
+  }, 250);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]") && !document.querySelector("dialog[open]")) { e.preventDefault(); $("#campo-buscar").focus(); }
+});
+
+// ---------- estado de la sincronización ----------
+const TEXTOS_SYNC = {
+  [ESTADOS.SIN_CONFIGURAR]: "Sin conectar", [ESTADOS.BLOQUEADO]: "Falta contraseña", [ESTADOS.SINCRONIZADO]: "Sincronizado",
+  [ESTADOS.PENDIENTE]: "Sin subir", [ESTADOS.SINCRONIZANDO]: "Sincronizando…", [ESTADOS.ERROR]: "Error", [ESTADOS.SIN_CONEXION]: "Sin conexión",
+};
+function pintarEstadoSync(e = sync.estado, mensaje = sync.mensaje) {
+  const b = $("#boton-sync");
+  b.dataset.estado = e;
+  b.querySelector(".texto").textContent = TEXTOS_SYNC[e] || e;
+  b.title = mensaje || TEXTOS_SYNC[e] || "";
+}
+$("#boton-sync").addEventListener("click", () => {
+  if (sync.estado === ESTADOS.SIN_CONFIGURAR) abrirAjustes("sync");
+  else sync.sincronizar({ interactivo: true });
+});
+
+function pedirContrasena({ isNew }) {
+  return new Promise((resolve) => {
+    let valor = null;
+    abrirDialogo({
+      segundo: true,
+      html: `<div class="dialogo-cuerpo"><h2>${isNew ? "Crea tu contraseña de cifrado" : "Contraseña de cifrado"}</h2>
+        <p class="ayuda" style="margin:0 0 10px">${isNew ? "Con ella se cifran tus datos antes de subirlos. Usa la misma en todos tus dispositivos y guárdala bien: sin ella no se pueden recuperar." : "Es la que creaste al conectar Paideia por primera vez."}</p>
+        <label class="campo"><span>Contraseña</span><input type="password" name="c" autocomplete="${isNew ? "new-password" : "current-password"}" required minlength="${isNew ? 8 : 1}"></label>
+        ${isNew ? `<label class="campo"><span>Repítela</span><input type="password" name="c2" autocomplete="new-password" required></label>` : ""}<p class="error-form"></p></div>
+        <div class="dialogo-pie"><button class="boton" value="no">Cancelar</button><button class="boton primario" value="ok">Seguir</button></div>`,
+      alAbrir: (f) => f.c.focus(),
+      alEnviar: (f) => {
+        if (isNew && f.c.value !== f.c2.value) throw new Error("Las contraseñas no coinciden.");
+        if (isNew && f.c.value.length < 8) throw new Error("Usa al menos 8 caracteres.");
+        valor = f.c.value;
+      },
+      alCerrar: () => resolve(valor),
+    });
+  });
+}
+
+// ---------- ajustes ----------
+$("#boton-ajustes").addEventListener("click", () => abrirAjustes());
+
+function abrirAjustes(enfocar) {
+  const d = estado.datos;
+  const c = sync.config;
+  const tema = temaDispositivo();
+  abrirDialogo({
+    ancho: true,
+    html: `<div class="dialogo-cuerpo"><h2>Ajustes</h2>
+      <div class="ajustes-seccion"><h3>Apariencia</h3>
+        <div class="estilos-opciones" id="opciones-estilo">${ESTILOS.map((x) => `<button type="button" class="estilo-opcion" data-estilo="${x.id}" aria-pressed="${x.id === d.ajustes.estilo}">
+          <span class="mini" style="background:${x.muestra[0]}"><i style="background:${x.muestra[1]}"></i><i style="background:${x.muestra[2]}"></i><i style="background:${x.muestra[3]}"></i></span>
+          <span class="nombre-estilo" style="font-family:${x.letra};font-weight:${x.peso}">${x.nombre}</span></button>`).join("")}</div>
+        <div class="segmentado" id="opciones-tema" style="margin-top:10px">${TEMAS.map((t) => `<button type="button" data-tema="${t}" aria-pressed="${t === tema}">${{ auto: "Automático", claro: "Claro", oscuro: "Oscuro", negro: "Negro" }[t]}</button>`).join("")}</div>
+        <p class="ayuda">El estilo se comparte con tus otras apps; el modo es de este dispositivo.</p></div>
+
+      <div class="ajustes-seccion" id="ajustes-sync"><h3>Sincronización</h3>
+        ${c ? `<p class="info-sync">Conectada a <code>${escapar(c.proveedor === "github" ? "github.com" : c.servidor)}/${escapar(c.usuario)}/${escapar(c.repo)}</code>${sync.ultimaSincronizacion ? ` · última vez ${new Date(sync.ultimaSincronizacion).toLocaleString("es-CO")}` : ""}.</p>
+          <div class="botones-fila"><button type="button" class="boton" data-ajuste="sincronizar">Sincronizar ahora</button><button type="button" class="boton" data-ajuste="olvidar">Olvidar contraseña aquí</button><button type="button" class="boton peligro" data-ajuste="desconectar">Desconectar</button></div>`
+        : `<p class="info-sync">Tus datos viven en este dispositivo. Para tenerlos también en el PC y el celular, conecta un repositorio privado (cifrado de extremo a extremo).</p>
+          <div class="segmentado" id="proveedor"><button type="button" data-proveedor="github" aria-pressed="true">GitHub</button><button type="button" data-proveedor="forgejo" aria-pressed="false">Mi servidor (Forgejo)</button></div>
+          <div style="margin-top:10px"><label class="campo oculto" data-solo-forgejo><span>Dirección del servidor</span><input type="url" name="servidor" placeholder="https://forgejo.mi-casa.ts.net"></label>
+          <div class="fila-campos"><label class="campo"><span>Usuario</span><input type="text" name="usuario" value="airktcher27" autocomplete="off"></label>
+          <label class="campo"><span>Repositorio privado</span><input type="text" name="repo" value="paideia-datos" autocomplete="off"></label></div>
+          <label class="campo"><span>Token (Contents: Read and write, solo sobre ese repo)</span><input type="password" name="token" autocomplete="off"></label>
+          <button type="button" class="boton primario" data-ajuste="conectar">Conectar</button><p class="error-form" id="error-sync"></p></div>`}</div>
+
+      <div class="ajustes-seccion"><h3>Rutas</h3>
+        <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
+        <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
+
+      <div class="ajustes-seccion"><h3>Repaso</h3>
+        <div class="fila-campos"><label class="campo"><span>Tarjetas nuevas por día</span><input type="number" name="nuevasPorDia" min="0" max="100" value="${d.ajustes.nuevasPorDia ?? 15}"></label>
+        <label class="campo"><span>Cuánto quieres recordar</span><select name="retencion">${[[0.85, "85 % · menos repasos"], [0.9, "90 % · equilibrado"], [0.95, "95 % · más repasos"]].map(([v, t]) => `<option value="${v}" ${Number(d.ajustes.retencion || 0.9) === v ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
+        <p class="ayuda">El repaso usa FSRS: programa cada tarjeta para cuando estés a punto de olvidarla.</p></div>
+
+      <div class="ajustes-seccion"><h3>Avisos al celular</h3>
+        <label class="casilla"><input type="checkbox" name="avisoRepaso" ${d.ajustes.avisoRepaso ? "checked" : ""}> Avisarme una vez al día si hay tarjetas para repasar</label>
+        <label class="casilla"><input type="checkbox" name="avisoNovedades" ${d.ajustes.avisoNovedades ? "checked" : ""}> Avisarme los domingos cuántas novedades llegaron</label>
+        <div class="fila-campos"><label class="campo"><span>A partir de</span><select name="horaAviso">${Array.from({ length: 17 }, (_, i) => i + 6).map((h) => `<option value="${String(h).padStart(2, "0")}:00" ${(d.ajustes.horaAviso || "19:00") === `${String(h).padStart(2, "0")}:00` ? "selected" : ""}>${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}</option>`).join("")}</select></label>
+        <label class="campo"><span>Tema de ntfy</span><input type="text" name="ntfyTema" value="${escapar(d.ajustes.ntfyTema || "")}" placeholder="el mismo de Vigía o Viaje" autocomplete="off"></label></div>
+        <details><summary class="enlace" style="cursor:pointer">Servidor propio de ntfy</summary><div class="fila-campos" style="margin-top:8px">
+          <label class="campo"><span>Servidor</span><input type="url" name="ntfyServidor" value="${escapar(d.ajustes.ntfyServidor || "https://ntfy.sh")}"></label>
+          <label class="campo"><span>Token (si tu servidor lo pide)</span><input type="password" name="ntfyToken" value="${escapar(d.ajustes.ntfyToken || "")}" autocomplete="off"></label></div></details>
+        <p class="ayuda">El aviso solo dice cuántas tarjetas son. Lo manda GitHub Actions desde el repo de la app (secretos PAIDEIA_TOKEN y PAIDEIA_CLAVE; ver README).</p></div>
+
+      <div class="ajustes-seccion"><h3>Servicios (opcional)</h3>
+        <div class="fila-campos"><label class="campo"><span>Clave de OpenAlex</span><input type="password" name="openalex" value="${escapar(d.ajustes.claves.openalex || "")}" autocomplete="off"><p class="ayuda">Gratis en openalex.org; da más búsquedas de papers por día.</p></label>
+        <label class="campo"><span>Clave de YouTube Data API</span><input type="password" name="youtube" value="${escapar(d.ajustes.claves.youtube || "")}" autocomplete="off"><p class="ayuda">Opcional: trae la duración de los videos.</p></label></div>
+        <p class="ayuda">Las claves viajan cifradas con el resto de tus datos.</p></div>
+
+      <div class="ajustes-seccion"><h3>Respaldo</h3>
+        <div class="botones-fila"><button type="button" class="boton" data-ajuste="exportar-json">Descargar todo (JSON)</button><button type="button" class="boton" data-ajuste="exportar-cifrado">Respaldo cifrado</button>
+          <label class="boton">Restaurar respaldo cifrado<input type="file" name="respaldo" accept=".json,application/json" hidden></label></div></div>
+
+      <p class="ayuda">Paideia ${VERSION} · ${escapar(plataforma().nombre)}${enTauri() ? "" : " · también hay app nativa para Windows, Linux y Android"}</p></div>
+      <div class="dialogo-pie"><button class="boton" value="no">Cerrar</button><button class="boton primario" value="ok">Guardar</button></div>`,
+    alAbrir: (f, dlg) => {
+      let proveedor = "github";
+      if (enfocar === "sync") f.querySelector("#ajustes-sync").scrollIntoView();
+      f.addEventListener("click", async (e) => {
+        const est = e.target.closest("[data-estilo]");
+        if (est) { estado.datos.ajustes.estilo = est.dataset.estilo; aplicarApariencia(); guardar(); f.querySelectorAll("[data-estilo]").forEach((b) => b.setAttribute("aria-pressed", String(b === est))); return; }
+        const t = e.target.closest("[data-tema]");
+        if (t) { try { localStorage.setItem(K_TEMA, t.dataset.tema); } catch {} aplicarApariencia(); f.querySelectorAll("[data-tema]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); return; }
+        const pv = e.target.closest("[data-proveedor]");
+        if (pv) { proveedor = pv.dataset.proveedor; f.querySelectorAll("[data-proveedor]").forEach((b) => b.setAttribute("aria-pressed", String(b === pv))); f.querySelector("[data-solo-forgejo]").classList.toggle("oculto", proveedor !== "forgejo"); return; }
+        const a = e.target.closest("[data-ajuste]");
+        if (!a) return;
+        switch (a.dataset.ajuste) {
+          case "conectar":
+            a.disabled = true;
+            try {
+              await sync.configurar({ usuario: f.usuario.value, repo: f.repo.value, token: f.token.value, proveedor, servidor: f.servidor?.value || "" });
+              toast("Conectado");
+              abrirAjustes("sync");
+            } catch (err) { f.querySelector("#error-sync").textContent = err.message || String(err); }
+            finally { a.disabled = false; }
+            break;
+          case "sincronizar": sync.sincronizar({ interactivo: true }); break;
+          case "olvidar": await sync.olvidarContrasena(); toast("Contraseña olvidada en este dispositivo"); break;
+          case "desconectar":
+            if (await confirmar("¿Desconectar este dispositivo? Tus datos se quedan aquí y en el repositorio.", { si: "Desconectar" })) { await sync.desconectar(); abrirAjustes("sync"); }
+            break;
+          case "semillas": dlg.close(); abrirSemillas(); break;
+          case "importar": dlg.close(); abrirImportar(); break;
+          case "biblioteca": traerDeBiblioteca(); break;
+          case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
+          case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
+          case "exportar-cifrado": {
+            const p = await pedirContrasena({ isNew: true });
+            if (!p) return;
+            descargar(`paideia-respaldo-cifrado-${new Date().toISOString().slice(0, 10)}.json`, await exportEncrypted(sync.store, p), "application/json");
+            break;
+          }
+        }
+      });
+      f.respaldo.addEventListener("change", async () => {
+        const archivo = f.respaldo.files[0];
+        if (!archivo) return;
+        const p = await pedirContrasena({ isNew: false });
+        if (!p) return;
+        try {
+          const n = await importEncrypted(sync.store, await archivo.text(), p);
+          toast(`${n} registros restaurados; recargando…`);
+          setTimeout(() => location.reload(), 900);
+        } catch (err) { toast(err.message || "No pude abrir el respaldo."); }
+      });
+    },
+    alEnviar: (f) => {
+      const d = estado.datos;
+      d.ajustes.limiteActivas = Math.max(1, Number(f.limite.value) || 3);
+      d.ajustes.nuevasPorDia = Math.max(0, Math.min(100, Number(f.nuevasPorDia.value) || 0));
+      d.ajustes.retencion = Number(f.retencion.value) || 0.9;
+      Object.assign(d.ajustes, { avisoRepaso: f.avisoRepaso.checked, avisoNovedades: f.avisoNovedades.checked, horaAviso: f.horaAviso.value, ntfyTema: f.ntfyTema.value.trim(), ntfyServidor: f.ntfyServidor.value.trim() || "https://ntfy.sh", ntfyToken: f.ntfyToken.value.trim() });
+      if ((d.ajustes.avisoRepaso || d.ajustes.avisoNovedades) && !d.ajustes.ntfyTema) toast("Falta el tema de ntfy para los avisos.");
+      d.ajustes.claves = { ...d.ajustes.claves, openalex: f.openalex.value.trim(), youtube: f.youtube.value.trim() };
+      guardar(); pintar();
+    },
+  });
+}
+
+function descargar(nombre, texto, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  a.download = nombre;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// Rutas de Biblioteca: en la versión web (mismo origen que Biblioteca) se leen solas del dispositivo;
+// si no, se usa el respaldo JSON que descarga Biblioteca (Ajustes → Exportar).
+async function traerDeBiblioteca() {
+  let bib = await leerBibliotecaLocal().catch(() => null);
+  if (!bib) {
+    bib = await new Promise((resolve) => {
+      const i = document.createElement("input");
+      i.type = "file"; i.accept = ".json,application/json";
+      i.onchange = async () => { try { const j = JSON.parse(await i.files[0].text()); resolve(j.datos || j); } catch { resolve(null); } };
+      toast("Elige el respaldo JSON de Biblioteca (Biblioteca → Ajustes → Exportar).", { ms: 5000 });
+      i.click();
+    });
+  }
+  if (!bib?.rutas?.length) { toast("No encontré rutas de lectura en Biblioteca."); return; }
+  const n = importarDeBiblioteca(estado.datos, bib);
+  guardar(); pintar();
+  toast(n ? `${n} ${n === 1 ? "ruta traída" : "rutas traídas"} de Biblioteca` : "Esas rutas ya estaban en Paideia.");
+}
+
+function leerBibliotecaLocal() {
+  return new Promise((resolve, reject) => {
+    if (enTauri()) { resolve(null); return; }
+    let nueva = false;
+    const req = indexedDB.open("biblioteca");
+    req.onupgradeneeded = (e) => { if (e.oldVersion === 0) { nueva = true; req.transaction.abort(); } };
+    req.onerror = (e) => { if (nueva) { e.preventDefault(); resolve(null); } else reject(req.error); };
+    req.onsuccess = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("records")) { db.close(); resolve(null); return; }
+      const r = db.transaction("records", "readonly").objectStore("records").getAll();
+      r.onsuccess = () => {
+        const vivos = r.result.filter((x) => !x.deleted);
+        db.close();
+        resolve({ obras: vivos.filter((x) => x.col === "obras"), ediciones: vivos.filter((x) => x.col === "ediciones"), rutas: vivos.filter((x) => x.col === "rutas") });
+      };
+      r.onerror = () => { db.close(); reject(r.error); };
+    };
+  });
+}
+
+// ---------- Compartir desde otras apps (Android) ----------
+async function revisarCompartido() {
+  const p = new URLSearchParams(location.search);
+  if (!p.has("url") && !p.has("text") && !p.has("title")) return;
+  const datos = { url: p.get("url") || "", titulo: p.get("title") || "", texto: p.get("text") || "" };
+  history.replaceState(null, "", location.pathname + "#recursos/bandeja");
+  await guardarCompartido(datos);
+}
+
+// ---------- arranque ----------
+aplicarApariencia();
+listo = true;
+pintar();
+pintarEstadoSync();
+sync.iniciar();
+revisarCompartido();
+
+if ("serviceWorker" in navigator && !enTauri() && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

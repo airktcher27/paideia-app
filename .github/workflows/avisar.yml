@@ -1,0 +1,50 @@
+# Paideia · aviso de repaso al celular por ntfy. Corre cada hora; avisa una vez al día, a la hora que elijas en
+# Paideia (Ajustes → Avisos al celular), solo si hay tarjetas para repasar. El aviso dice cuántas, nunca cuáles.
+# Necesita dos secretos del repositorio (Settings → Secrets and variables → Actions):
+#   PAIDEIA_TOKEN  un token con Contents: Read and write sobre paideia-datos (puede ser el mismo de la app)
+#   PAIDEIA_CLAVE  tu contraseña de cifrado de Paideia
+name: Aviso de repaso
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            web/js
+            revisor
+            package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avisar si toca
+        run: node revisor/avisar.mjs
+        env:
+          TZ: America/Bogota
+          PAIDEIA_TOKEN: ${{ secrets.PAIDEIA_TOKEN }}
+          PAIDEIA_CLAVE: ${{ secrets.PAIDEIA_CLAVE }}
+          PAIDEIA_DATOS: ${{ github.repository_owner }}/paideia-datos
+      # GitHub apaga los horarios de los repos públicos tras 60 días sin actividad.
+      - name: Mantener el horario activo
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%H)" = "05" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/avisar.yml/enable" >/dev/null || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

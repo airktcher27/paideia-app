@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" data-estilo="sereno" data-modo="oscuro" data-tema="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paideia</title>
+  <meta name="theme-color" content="#1a1d18">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" id="fuentes-estilo" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <script>
+    // Aplica estilo y modo antes de pintar para que no parpadee. "negro" es el oscuro con fondo negro puro (OLED).
+    try {
+      const FUENTES = {
+        sereno: "family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700",
+        daylight: "family=Outfit:wght@300;400;500;600",
+        panel: "family=Space+Grotesk:wght@400;500;600;700&family=DotGothic16",
+        gatitos: "family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800",
+        tinta: "family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800",
+      };
+      const a = JSON.parse(localStorage.getItem("paideia:apariencia") || "{}");
+      const raiz = document.documentElement;
+      const pedido = a.estilo || localStorage.getItem("apps:estilo");
+      const estilo = FUENTES[pedido] ? pedido : "sereno";
+      const modo = a.tema === "claro" || a.tema === "oscuro" || a.tema === "negro" ? a.tema
+        : (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+      raiz.dataset.estilo = estilo;
+      raiz.dataset.modo = modo;
+      raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
+      document.getElementById("fuentes-estilo").href = "https://fonts.googleapis.com/css2?" + FUENTES[estilo] + "&display=swap";
+      if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/temas.css?v=0.3.0">
+  <link rel="stylesheet" href="css/estilos.css?v=0.3.0">
+  <link rel="stylesheet" href="css/gatitos.css?v=0.3.0">
+</head>
+<body data-panel="vista">
+  <header class="barra">
+    <button id="boton-menu" class="boton boton-icono fantasma solo-movil" aria-label="Menú" title="Menú">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="marca" href="#hoy">
+      <span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c4-1 6-5 9-5s5 4 9 5M12 13V4m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+      <span class="marca-texto">Paideia</span>
+    </a>
+    <label class="caja-buscar">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      <input type="search" id="campo-buscar" placeholder="Buscar rutas, pasos y recursos" autocomplete="off" aria-label="Buscar">
+    </label>
+    <div class="espaciador"></div>
+    <button id="boton-sync" class="boton fantasma estado-sync" data-estado="sin-configurar" title="Sincronización">
+      <span class="punto"></span><span class="texto">Sin conectar</span>
+    </button>
+    <button id="boton-ajustes" class="boton boton-icono" title="Ajustes" aria-label="Ajustes">⚙︎</button>
+  </header>
+
+  <div class="marco">
+    <aside id="lateral" class="lateral" aria-label="Secciones">
+      <nav class="vistas" id="nav-principal">
+        <a class="fila-lateral" href="#hoy" data-seccion="hoy"><span class="icono-nav">☀</span><span class="nombre">Hoy</span></a>
+        <a class="fila-lateral" href="#rutas" data-seccion="rutas"><span class="icono-nav">↗</span><span class="nombre">Rutas</span><span class="cuenta-lateral" id="cuenta-activas"></span></a>
+        <a class="fila-lateral" href="#recursos" data-seccion="recursos"><span class="icono-nav">▤</span><span class="nombre">Recursos</span><span class="insignia oculto" id="cuenta-bandeja" title="En la bandeja"></span></a>
+        <a class="fila-lateral" href="#repaso" data-seccion="repaso"><span class="icono-nav">↻</span><span class="nombre">Repaso</span><span class="insignia oculto" id="cuenta-repaso" title="Para hoy"></span></a>
+        <a class="fila-lateral" href="#glosario" data-seccion="glosario"><span class="icono-nav">Aa</span><span class="nombre">Glosario</span></a>
+        <a class="fila-lateral" href="#areas" data-seccion="areas"><span class="icono-nav">◈</span><span class="nombre">Áreas</span></a>
+        <a class="fila-lateral" href="#novedades" data-seccion="novedades"><span class="icono-nav">✧</span><span class="nombre">Novedades</span><span class="insignia oculto" id="cuenta-novedades" title="Por revisar"></span></a>
+        <a class="fila-lateral" href="#linea" data-seccion="linea"><span class="icono-nav">⟷</span><span class="nombre">Línea de tiempo</span></a>
+        <a class="fila-lateral" href="#progreso" data-seccion="progreso"><span class="icono-nav">∑</span><span class="nombre">Progreso</span></a>
+        <a class="fila-lateral" href="#bocetos" data-seccion="bocetos"><span class="icono-nav">✎</span><span class="nombre">Bocetos</span></a>
+      </nav>
+      <div class="lateral-titulo"><span>Áreas</span><button type="button" class="enlace" id="boton-nueva-area">+ Nueva</button></div>
+      <nav id="lista-areas" class="vistas"></nav>
+      <p class="pie-lateral" id="pie-lateral"></p>
+    </aside>
+
+    <main id="vista" class="vista" tabindex="-1"></main>
+  </div>
+
+  <nav class="pie-movil solo-movil" aria-label="Secciones">
+    <a href="#hoy" data-seccion="hoy"><span>☀</span>Hoy</a>
+    <a href="#rutas" data-seccion="rutas"><span>↗</span>Rutas</a>
+    <button type="button" id="boton-anadir-movil" aria-label="Añadir"><span>+</span></button>
+    <a href="#repaso" data-seccion="repaso"><span>↻</span>Repaso<i class="punto-aviso oculto" id="punto-repaso"></i></a>
+    <a href="#recursos" data-seccion="recursos"><span>▤</span>Recursos</a>
+  </nav>
+
+  <dialog id="dialogo"><form method="dialog" id="dialogo-form"></form></dialog>
+  <dialog id="dialogo-2"><form method="dialog" id="dialogo-form-2"></form></dialog>
+  <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js?v=0.3.0"></script>
+</body>
+</html>

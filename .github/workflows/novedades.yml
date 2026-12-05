@@ -1,0 +1,40 @@
+# Paideia · novedades de la semana. Cada domingo busca lo nuevo de lo que sigues en Paideia (Novedades):
+# papers en OpenAlex y videos de los canales de YouTube. Lo deja cifrado en paideia-datos y la app lo muestra.
+# Usa los mismos secretos que el aviso de repaso: PAIDEIA_TOKEN y PAIDEIA_CLAVE.
+# Para probarlo ya: pestaña Actions → «Novedades de la semana» → Run workflow.
+name: Novedades de la semana
+
+on:
+  schedule:
+    - cron: "41 11 * * 0" # domingos 6:41 a. m. en Bogotá
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            web/js
+            revisor
+            package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buscar novedades
+        run: node revisor/novedades.mjs
+        env:
+          TZ: America/Bogota
+          PAIDEIA_TOKEN: ${{ secrets.PAIDEIA_TOKEN }}
+          PAIDEIA_CLAVE: ${{ secrets.PAIDEIA_CLAVE }}
+          PAIDEIA_DATOS: ${{ github.repository_owner }}/paideia-datos
+          PAIDEIA_FORZAR: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

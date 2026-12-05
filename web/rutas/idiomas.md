@@ -1,0 +1,38 @@
+# Portugués brasileño desde el español
+área: Idiomas
+nivel: inicial
+objetivo: Aprovechar tu español para entender y hablar portugués brasileño, empezando por la pronunciación y los "falsos amigos".
+fuente: Paideia · armada por Claude (dic 2026)
+
+Tá Falado está hecho justo para hispanohablantes: compara cada frase en portugués con su versión en español. Su sitio quedó archivado en marzo de 2026, pero los audios y transcripciones siguen disponibles. La práctica diaria es corta: escuchar, repetir y escribir cinco líneas.
+
+## Módulo 1 · Pronunciación
+objetivo: Pronunciar las vocales abiertas y nasales y las consonantes que no existen en español.
+- [podcast] Tá Falado, lecciones de pronunciación — Universidad de Texas en Austin · 4 h · url:https://coerll.utexas.edu/brazilpod/tafalado/ · idioma: inglés y portugués
+- [actividad] Grábate leyendo un diálogo de cada lección y compáralo con el audio · 15 min
+- [repaso] vocales abiertas, nasales, "s" y "z", "lh" y "nh", "t" y "d" antes de "i"
+- [control] ¿Cómo suena la "d" de "dia" en el portugués de Río y en qué se diferencia del español?
+
+## Módulo 2 · Gramática para hispanohablantes
+objetivo: Concentrarte solo en lo que cambia respecto al español.
+- [podcast] Tá Falado, lecciones de gramática · 5 h · url:https://coerll.utexas.edu/brazilpod/tafalado/ · idioma: inglés y portugués
+- [repaso] falsos amigos, contracciones (no, na, do, da), "a gente", infinitivo personal, "ter" y "haver"
+- [ejercicio] Escribe cinco frases al día usando lo de la lección · 10 min
+- [control] ¿Qué es el infinitivo personal y cómo se dice esa idea en español?
+
+## Módulo 3 · Escuchar de verdad
+objetivo: Entender conversaciones reales a velocidad normal.
+- [podcast] Brasilpod, de la Universidad de Texas en Austin — otras series con transcripción · 4 h · url:https://coerll.utexas.edu/brazilpod/ · idioma: portugués
+- [actividad] Escucha un episodio sin texto, luego con texto, y anota cinco expresiones nuevas · 30 min
+
+## Módulo 4 · Leer cuentos
+objetivo: Leer literatura breve con ayuda del glosario.
+- [web] Machado de Assis, "A cartomante" y "Missa do galo" — dominio público, en el portal Domínio Público · 2 h · url:http://www.dominiopublico.gov.br · idioma: portugués
+- [repaso] cinco palabras nuevas por cuento, con su frase de ejemplo
+- [control] Resume "A cartomante" en portugués en cinco líneas.
+
+## Módulo 5 · Producir
+objetivo: Hablar y escribir sobre tu vida con soltura básica.
+- [actividad] Amplía tu presentación sobre tu rutina con adverbios de frecuencia: agrega fines de semana, estudio y planes · 1 h
+- [ejercicio] Diario en portugués: cinco líneas al día durante dos semanas · 10 min
+- [control] Grábate tres minutos hablando de tu semana sin leer y escucha qué errores se repiten.

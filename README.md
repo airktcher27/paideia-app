@@ -1,0 +1,200 @@
+# Paideia
+
+Tu centro de aprendizaje profundo: **áreas** (Filosofía, Psicología, Artes, Historia, Política, Programación, CBS, Idiomas, Literatura y las que crees), un **catálogo** de libros, papers, videos, cursos y obras, y **rutas** que te llevan paso a paso de lo básico a lo avanzado.
+Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **web**. Funciona sin internet y se sincroniza cifrada con un repo privado de GitHub, igual que tus otras apps.
+
+*Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
+
+**Versión 0.3.0** (fases 1, 2 y 3)
+
+## Qué hace
+
+- **Hoy:** el siguiente paso de tu ruta principal en grande, las demás rutas activas, una sugerencia corta («si tienes 15 minutos»), la bandeja de entrada y el **calendario de constancia** (sin metas ni rachas: solo los días en que estudiaste, más intensos cuanto más tiempo).
+- **Rutas** por módulos y pasos. Cada paso es un recurso del catálogo (libro, capítulo, paper, video, curso…) o una actividad (ejercicio, dibujo, proyecto, control de comprensión, repaso de términos). Ves el avance, las horas que faltan y una fecha estimada según tu ritmo real.
+  - Máximo **3 rutas activas** a la vez (se cambia en Ajustes); el resto queda *por empezar*, *en pausa*, *terminada* o *archivada*.
+  - **Modo edición** para mover, editar, añadir o quitar pasos y módulos.
+  - **Importar y exportar en Markdown:** escribe o pega una ruta en texto (formato abajo) y queda armada; cualquier ruta se descarga como `.md`.
+- **Estudiar un paso:** se abre la ficha con el recurso (abrir, buscar en Open Library o Buscalibre), un **cronómetro de sesión** que sigue corriendo aunque cierres la app, tus notas o la respuesta al control, y qué tanto lo entendiste (1–4). Al marcarlo hecho pasa al siguiente.
+- **Recursos:** el catálogo completo, por estado (por ver, en curso, hecho, abandonado), área y tipo. **Buscar datos** rellena título, autor, año, portada y duración a partir de un ISBN, DOI, enlace de YouTube o cualquier enlace. Al **abandonar** un recurso eliges el motivo (muy difícil, no era lo que buscaba, mala edición…). Estrellas y reseña.
+- **Bandeja:** lo que compartes desde el celular (en la versión web instalada aparece *Paideia* en el menú **Compartir**) o anotas rápido llega aquí hasta que le asignas un área.
+- **Áreas** con su color, sus rutas, recursos y horas dedicadas.
+- **Traer desde Biblioteca:** importa las obras y las rutas de lectura de tu app Biblioteca (en la web la lee directo del mismo navegador; en la app nativa, desde el JSON que exporta Biblioteca).
+- **Repaso espaciado (FSRS):** tarjetas que vuelven justo antes de que las olvides. Salen del glosario, de los pasos de *repaso* (escribes la definición de cada término), de los *controles* (tu respuesta pasa al reverso) y de tus subrayados. Sesión con teclado (espacio para ver la respuesta, 1–4 para calificar), pronóstico de los próximos 14 días, y en Ajustes cuántas nuevas por día y cuánto quieres recordar.
+- **Glosario** por área: cada concepto con tu definición, un ejemplo, sus fuentes del catálogo y conceptos relacionados (en los dos sentidos). Los que faltan por definir quedan arriba.
+- **Ficha de lectura** de cada recurso: resumen, ideas centrales y preguntas (se guardan solas), los subrayados y las notas del video; se copia en Markdown para Notas u Obsidian.
+- **Subrayados de KOReader:** importas el JSON o el Markdown que exporta (o pegas pasajes). Con tu código de colores, los **amarillos** se proponen para el glosario (intenta adivinar el término) y los **morados** y **rojos** para tarjetas; los cian y grises quedan en la ficha.
+- **Videos con notas por minuto:** en los pasos con un video de YouTube, lo ves dentro del paso y anotas con el minuto en que ibas; tocar el minuto salta a ese punto. Si YouTube no deja reproducirlo ahí, lo abres aparte y anotas el minuto a mano.
+- **Bocetos:** en los pasos de dibujo subes la foto (con la cámara en el celular); la galería los ordena por mes para ver tu avance. Las fotos quedan solo en ese dispositivo (son pesadas para la sincronización) y se descargan todas en un .zip.
+- **Progreso:** tiempo total, del mes y de la semana, minutos por semana, horas por área, avance y comprensión media de cada ruta con fecha estimada, recursos terminados por mes, abandonados por motivo, repasos y el calendario del año. Sin metas ni rachas.
+- **Aviso de repaso al celular** por ntfy, una vez al día a la hora que elijas, solo si hay tarjetas pendientes (dice cuántas, nunca cuáles).
+- **Línea de tiempo común:** un carril por área con personas (como barras de vida), obras, eventos y periodos en un solo eje, para ver que Freud, Dostoievski y Kropotkin fueron contemporáneos. Trae fechas verificadas de las rutas iniciales y suma lo que agregues y los recursos de tu catálogo con año.
+- **Novedades:** sigues temas («computational psychiatry»), autores (eliges a la persona correcta en OpenAlex, sin homónimos) o canales de YouTube. Cada domingo una revisión automática trae lo publicado en la semana y lo deja en *Novedades*; lo que te sirva pasa a la bandeja con su área y su resumen, lo demás se descarta. También hay un botón **Buscar ahora**. Si quieres, un aviso por ntfy dice cuántas llegaron.
+- **Cuadernos de Python** dentro de la app (Pyodide: Python 3.14 compilado para el navegador, sin instalar nada ni servidor). Los pasos prácticos de CBS y Programación traen su cuaderno armado (Rescorla-Wagner, ajuste de α por máxima verosimilitud, tiempos de reacción, detección de señales, dados con NumPy); numpy, pandas, matplotlib y scipy se cargan al importarlos y las gráficas salen debajo de la celda. Tu código se guarda y sincroniza con el paso; se descarga como `.py` (formato `# %%`, el de VS Code, Spyder y Jupytext). Desde el botón **+** también hay un cuaderno libre.
+- **Lecciones interactivas** de la ruta de CBS: un **simulador de Rescorla-Wagner** (adquisición y extinción, bloqueo de Kamin con su grupo control, sobreexpectativa e inhibición condicionada, con deslizadores para α, λ y ensayos) y **tu primer experimento con jsPsych**: una tarea de Stroop de 12 ensayos con teclado (o botones en el celular), tus tiempos por condición, el efecto Stroop y los datos en CSV.
+- Búsqueda en todo, los cinco estilos de tus apps (Sereno, Daylight, Panel, Gatitos y Tinta) en claro, oscuro o negro, exportar JSON y copia cifrada.
+
+## Rutas que trae
+
+Vienen nueve rutas armadas y con los recursos verificados (ediciones en español cuando existen). En **Rutas → Rutas sugeridas** eliges cuáles agregar; *CBS* y *Psicología* empiezan activas.
+
+| Ruta | Módulos | Pasos | Horas aprox. |
+|---|---|---|---|
+| Ciencia computacional del comportamiento: de Python a modelos de aprendizaje | 9 | 47 | 80 |
+| Formación psicoterapéutica: teoría, técnica y relación (Freud, Klein, Malan, Rogers, Maroda, McWilliams…) | 7 | 30 | 61 |
+| Dibujo desde cero, con historia del arte en paralelo (línea, anatomía, color, anime) | 7 | 38 | 55 |
+| Genealogía del poder: Nietzsche, Foucault y Han | 7 | 29 | 32 |
+| Hobsbawm: del largo siglo XIX al siglo XX | 6 | 22 | 54 |
+| Anarquismo clásico, leído en sus términos y con sus críticos | 7 | 26 | 42 |
+| Python para datos, con datos de OPAL | 7 | 24 | 69 |
+| Portugués brasileño desde el español | 5 | 16 | 17 |
+| La novela rusa: Dostoievski y Tolstói | 6 | 21 | 75 |
+
+Están en `web/rutas/*.md`: puedes corregirlas ahí mismo.
+
+## Escribir una ruta en texto
+
+```markdown
+# Nombre de la ruta
+área: Psicología, CBS
+nivel: intermedio
+objetivo: Qué vas a poder hacer al terminar.
+
+Descripción libre (opcional).
+
+## Módulo 1 · Fundamentos
+objetivo: Lo que cubre este módulo.
+- [libro] Título del libro — para qué sirve · 6 h · autor: Nombre · ed: Editorial · isbn: 9788400000000
+- [paper] Título del paper · 40 min · doi: 10.7554/eLife.49547
+- [video] Título · 25 min · url: https://www.youtube.com/watch?v=…
+- [ejercicio] Lo que hay que hacer · 30 min
+- [control] ¿Pregunta para comprobar que lo entendiste?
+- [repaso] Términos: refuerzo, extinción, generalización
+- [video] Algo que no es obligatorio · 15 min · opcional
+```
+
+Tipos de recurso: `libro`, `capítulo`, `artículo`, `paper`, `enciclopedia`, `video`, `curso`, `podcast`, `web`, `obra`, `notebook`. Actividades: `actividad`, `ejercicio`, `dibujo`, `proyecto`, `control`, `repaso`. La duración acepta `45 min`, `2 h`, `1 h 30 min`. Si un recurso ya está en tu catálogo (mismo ISBN, DOI o enlace), se reutiliza.
+
+En los pasos prácticos puedes agregar `cuaderno: rescorla-wagner` (abre `web/cuadernos/rescorla-wagner.py` como cuaderno de Python) o `lección: jspsych` / `lección: rescorla-wagner` (abre la lección interactiva). Un paso `[notebook]` sin plantilla abre un cuaderno en blanco.
+
+## Publicarla (una sola vez)
+
+### 1. Los repos y la web
+
+1. Crea en GitHub el repo **público** `paideia-app` y sube esta carpeta completa.
+2. En *Settings → Pages → Source* elige **GitHub Actions**. Cada cambio en `main` publica la web en `https://airktcher27.github.io/paideia-app/`.
+3. Crea el repo **privado** `paideia-datos` (vacío).
+4. Crea un token *fine-grained* con permiso **Contents: Read and write** solo sobre `paideia-datos`.
+5. Abre la web, entra a **Ajustes → Sincronización**, escribe usuario, repo y token, y crea la contraseña de cifrado (la misma en todos tus dispositivos).
+
+### 2. La llave para firmar el APK de Android (una vez, en tu PC)
+
+Android solo deja actualizar una app si la nueva versión viene firmada con la misma llave. Créala con `keytool` (viene con Java):
+
+```bash
+keytool -genkeypair -v -keystore paideia.jks -alias paideia -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 paideia.jks > paideia.jks.b64      # en Windows: certutil -encode paideia.jks paideia.jks.b64
+```
+
+En el repo `paideia-app` → *Settings → Secrets and variables → Actions* crea estos secretos:
+
+| Secreto | Valor |
+|---|---|
+| `ANDROID_KEYSTORE_B64` | el contenido de `paideia.jks.b64` |
+| `ANDROID_KEYSTORE_PASSWORD` | la contraseña del almacén que pusiste en keytool |
+| `ANDROID_KEY_ALIAS` | `paideia` |
+| `ANDROID_KEY_PASSWORD` | la contraseña de la llave (si no pusiste otra, la misma) |
+
+Guarda `paideia.jks` y las contraseñas en un lugar seguro (por ejemplo tu gestor de contraseñas). **Nunca la subas al repo**: el `.gitignore` ya la excluye. Si la pierdes, tendrás que desinstalar e instalar de nuevo en el celular (los datos vuelven con la sincronización).
+
+Si publicas una versión sin estos secretos, el APK sale con una firma temporal (archivo `…-firma-temporal.apk`): sirve para probar, pero la siguiente versión no se podrá instalar encima.
+
+### 3. El aviso de repaso y las novedades (opcional)
+
+En el repo `paideia-app` → *Settings → Secrets and variables → Actions* agrega:
+
+| Secreto | Valor |
+|---|---|
+| `PAIDEIA_TOKEN` | un token con **Contents: Read and write** sobre `paideia-datos` (puede ser el mismo de la app) |
+| `PAIDEIA_CLAVE` | tu contraseña de cifrado de Paideia |
+
+Luego, en Paideia → *Ajustes → Avisos al celular*, activa el aviso, elige la hora y escribe tu tema de ntfy (el mismo de Vigía o Viaje sirve). El flujo `avisar.yml` corre cada hora y avisa una vez al día. Para probarlo ya: *Actions → Aviso de repaso → Run workflow* (solo avisa si ya pasó la hora elegida).
+
+Los mismos dos secretos sirven para las **novedades**: el flujo `novedades.yml` corre los domingos a las 6:41 a. m., revisa lo que sigues en *Novedades* y deja lo nuevo cifrado en `paideia-datos`. Para la primera búsqueda: *Actions → Novedades de la semana → Run workflow*. El registro de cada ejecución es público, así que solo imprime números (cuántas fuentes, cuántas novedades), nunca qué sigues. Si en *Ajustes → Avisos* marcas «Avisarme los domingos», también te llega un aviso por ntfy.
+
+### 4. Sacar una versión
+
+```bash
+git tag v0.1.0
+git push --tags
+```
+
+GitHub Actions construye todo (unos 20–30 minutos la primera vez) y lo deja en **Releases**:
+
+- **Windows:** `Paideia_0.1.0_x64-setup.exe` (o el `.msi`). Windows SmartScreen puede advertir porque la app no está firmada con un certificado comercial: *Más información → Ejecutar de todas formas*.
+- **Linux:** `.AppImage` (cualquier distro, también CachyOS), `.deb` o `.rpm`.
+- **Android:** `Paideia-v0.1.0-android.apk`. Lo mejor es instalarla con **[Obtainium](https://obtainium.imranr.dev/)**: le das la dirección `https://github.com/airktcher27/paideia-app` y te avisa e instala cada versión nueva.
+
+Para la próxima versión: `npm run version 0.3.0` (cambia el número en todos lados y rehace la lista del service worker), sube los cambios y la etiqueta `v0.3.0`.
+
+### 5. La tarjeta en Inicio
+
+En `extras/inicio/` está Inicio 0.8.0 con la tarjeta de Paideia (siguiente paso de tus rutas, repaso de hoy y tiempo de la semana), como parche de git o como archivos para copiar encima. Las instrucciones están en `extras/inicio/LEEME.md`.
+
+## Cómo se guarda
+
+- Todo vive primero en el dispositivo (IndexedDB) y funciona sin internet.
+- Cada área, recurso, ruta, paso hecho y sesión es un registro aparte (módulo común `js/comun/`): si avanzas en el PC y en el celular sin sincronizar, se conservan las dos cosas. Si editas **lo mismo** en los dos, gana lo último.
+- En el repo privado solo hay datos cifrados (AES-GCM con una llave derivada de tu contraseña); ni GitHub puede leerlos.
+- La app nativa y la web de un mismo dispositivo tienen almacenes distintos: las une la sincronización.
+
+## Migrar a un NAS o una Raspberry Pi
+
+Nada de Paideia depende de GitHub salvo dos cosas, y las dos se cambian sin tocar el código:
+
+1. **Datos:** en *Ajustes → Sincronización* elige **Forgejo** y escribe la dirección de tu servidor (por ejemplo `https://pi.tu-tailnet.ts.net`). Forgejo es un GitHub casero que corre bien en una Raspberry Pi; con Tailscale lo alcanzas desde cualquier lado sin abrir puertos. Antes de cambiar, descarga la copia cifrada y restáurala después.
+2. **Web:** la carpeta `web/` es estática: sirve igual con Caddy o Nginx en el NAS.
+
+El aviso de repaso (`revisor/avisar.mjs`) y las novedades (`revisor/novedades.mjs`) son scripts de Node: en la Pi corren igual con `cron` (el aviso cada hora, las novedades los domingos), con las variables `PAIDEIA_SERVIDOR=https://tu-forgejo PAIDEIA_DATOS=usuario/paideia-datos PAIDEIA_TOKEN=… PAIDEIA_CLAVE=…`, o con Forgejo Actions; ntfy también se puede alojar en la misma Pi.
+
+Los cuadernos de Python bajan Pyodide de jsDelivr la primera vez. Para no depender de internet, copia la carpeta `full/` de la [versión 314.0.8 de Pyodide](https://github.com/pyodide/pyodide/releases) en el servidor y, en la consola del navegador de cada dispositivo, `localStorage.setItem("paideia:pyodide", "https://tu-servidor/pyodide/")`.
+
+## Desarrollo
+
+```bash
+npm install
+npm run web               # versión web en http://localhost:8080
+npm run tauri dev         # app de escritorio (necesita Rust y, en Linux, libwebkit2gtk-4.1-dev)
+npm run probar            # pruebas de rutas, modelo, repaso, línea, aviso, novedades, lecciones y cuadernos
+python3 pruebas/navegador_fase3.py   # (y navegador.py, navegador_fase2.py) pruebas en Chrome con Playwright
+```
+
+Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri android init` y `npx tauri android dev`.
+
+## Estructura
+
+| Archivo | Para qué |
+|---|---|
+| `web/index.html`, `web/css/estilos.css` | La interfaz (la misma en la web y en las apps nativas) |
+| `web/js/app.js` | Arranque, navegación, ajustes, sincronización |
+| `web/js/vistas/` | Hoy, rutas, estudiar un paso, recursos, áreas |
+| `web/js/modelo.js` | Rutas, avance, calendario, ritmo, importar de Biblioteca |
+| `web/js/estudio.js` | Repaso FSRS, glosario, fichas, subrayados y notas de video |
+| `web/js/vistas/repaso.js`, `glosario.js`, `ficha.js`, `bocetos.js`, `progreso.js` | Las vistas de la fase 2 |
+| `web/js/linea.js`, `web/js/vistas/linea.js` | Línea de tiempo común y sus fechas iniciales |
+| `web/js/novedades.js`, `web/js/vistas/novedades.js` | Novedades: OpenAlex, RSS de YouTube, bandeja |
+| `web/js/python.js`, `web/js/vistas/cuaderno.js`, `web/cuadernos/` | Cuadernos de Python con Pyodide y sus plantillas (`# %%`) |
+| `web/js/rescorla.js`, `web/js/vistas/leccion.js` | Simulador de Rescorla-Wagner y la tarea de Stroop |
+| `web/js/vendor/jspsych/` | [jsPsych](https://www.jspsych.org) 8.4.0 y dos plugins, licencia MIT |
+| `web/js/vendor/ts-fsrs.mjs` | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 5.4.2 (algoritmo FSRS-6), licencia MIT |
+| `web/js/zip.js` | Descargar los bocetos en .zip (el mismo de Notas) |
+| `web/js/rutas-md.js` | Leer y escribir rutas en Markdown |
+| `web/js/metadatos.js` | Open Library, Crossref, OpenAlex, YouTube |
+| `web/js/plataforma.js` | Diferencias entre app nativa y web |
+| `web/js/comun/` | Sincronización cifrada compartida con tus otras apps (+ cliente Forgejo) |
+| `web/rutas/` | Las nueve rutas en Markdown |
+| `src-tauri/` | El envoltorio nativo (Rust, Tauri 2): ventana, enlaces externos y peticiones sin CORS |
+| `.github/workflows/` | Publicar la web (`pages.yml`), construir las apps (`release.yml`), el aviso de repaso (`avisar.yml`) y las novedades (`novedades.yml`) |
+| `revisor/avisar.mjs`, `revisor/novedades.mjs` | El aviso de repaso por ntfy y la revisión semanal de novedades |
+| `scripts/version.mjs` | Subir el número de versión |
+| `extras/inicio/` | La tarjeta de Paideia para Inicio |
+| `pruebas/` | Pruebas de Node y pruebas en navegador con Playwright |
