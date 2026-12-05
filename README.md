@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.3.0** (fases 1, 2 y 3)
+**Versión 0.3.1** (fases 1, 2 y 3)
 
 ## Qué hace
 
