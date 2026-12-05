@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.4.0** (fases 1, 2 y 3, y rutas por niveles)
+**Versión 0.4.1** (fases 1, 2 y 3, y rutas por niveles)
 
 ## Qué hace
 
@@ -166,9 +166,31 @@ GitHub Actions construye todo (unos 20–30 minutos la primera vez) y lo deja en
 - **Linux:** `.AppImage` (cualquier distro, también CachyOS), `.deb` o `.rpm`.
 - **Android:** `Paideia-v0.1.0-android.apk`. Lo mejor es instalarla con **[Obtainium](https://obtainium.imranr.dev/)**: le das la dirección `https://github.com/airktcher27/paideia-app` y te avisa e instala cada versión nueva.
 
-Para la próxima versión: `npm run version 0.3.0` (cambia el número en todos lados y rehace la lista del service worker), sube los cambios y la etiqueta `v0.3.0`.
+Para la próxima versión: `npm run version 0.4.2` (cambia el número en todos lados y rehace la lista del service worker), sube los cambios y la etiqueta `v0.4.2`.
 
-### 5. La tarjeta en Inicio
+### 5. Actualizaciones automáticas en el PC (una vez)
+
+Con esto, la app de Windows y Linux revisa Releases al abrirse y te ofrece instalar la versión nueva con un botón (también en *Ajustes → Buscar actualizaciones*). Cada instalador va firmado con una llave tuya, para que la app solo acepte actualizaciones que vienen de ti.
+
+1. Instala Node.js si no lo tienes (en Windows: `winget install OpenJS.NodeJS.LTS`, y abre una terminal nueva).
+2. Crea la llave (te pide una contraseña dos veces):
+   ```
+   npx @tauri-apps/cli signer generate -w "%USERPROFILE%\.tauri\paideia.key"
+   ```
+   En Linux: `npx @tauri-apps/cli signer generate -w ~/.tauri/paideia.key`. Quedan dos archivos: `paideia.key` (privada) y `paideia.key.pub` (pública).
+3. En *Settings → Secrets and variables → Actions* crea:
+
+| Secreto | Valor |
+|---|---|
+| `TAURI_SIGNING_PRIVATE_KEY` | el contenido de `paideia.key` (ábrelo con el Bloc de notas y copia todo) |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | la contraseña que pusiste |
+| `TAURI_UPDATER_PUBKEY` | el contenido de `paideia.key.pub` |
+
+4. Saca una versión nueva (paso 4) e **instálala a mano una última vez**. Desde esa versión en adelante, las siguientes llegan solas.
+
+Guarda `paideia.key` y su contraseña con la llave de Android: si las pierdes, tendrías que crear otras e instalar a mano una vez más. Sin estos secretos todo sigue funcionando; solo que la app de escritorio no se actualiza sola.
+
+### 6. La tarjeta en Inicio
 
 En `extras/inicio/` está Inicio 0.8.0 con la tarjeta de Paideia (siguiente paso de tus rutas, repaso de hoy y tiempo de la semana), como parche de git o como archivos para copiar encima. Las instrucciones están en `extras/inicio/LEEME.md`.
 

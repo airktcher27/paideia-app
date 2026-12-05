@@ -6,7 +6,7 @@ import { aRegistros, desdeRegistros } from "./registros.js";
 import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
 import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, buscarRecurso } from "./modelo.js";
 import { abrirDialogo, toast, confirmar } from "./ui.js";
-import { plataforma, enTauri } from "./plataforma.js";
+import { plataforma, enTauri, puedeActualizarse, buscarActualizacion } from "./plataforma.js";
 import { pintarHoy } from "./vistas/hoy.js";
 import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
 import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, nuevoRecurso, guardarCompartido, buscarEnRecursos, filaRecurso } from "./vistas/recursos.js";
@@ -323,7 +323,8 @@ function abrirAjustes(enfocar) {
         <div class="botones-fila"><button type="button" class="boton" data-ajuste="exportar-json">Descargar todo (JSON)</button><button type="button" class="boton" data-ajuste="exportar-cifrado">Respaldo cifrado</button>
           <label class="boton">Restaurar respaldo cifrado<input type="file" name="respaldo" accept=".json,application/json" hidden></label></div></div>
 
-      <p class="ayuda">Paideia ${VERSION} · ${escapar(plataforma().nombre)}${enTauri() ? "" : " · también hay app nativa para Windows, Linux y Android"}</p></div>
+      <p class="ayuda">Paideia ${VERSION} · ${escapar(plataforma().nombre)}${enTauri() ? "" : " · también hay app nativa para Windows, Linux y Android"}</p>
+      ${puedeActualizarse() ? `<button type="button" class="boton" data-ajuste="actualizar">Buscar actualizaciones</button>` : ""}</div>
       <div class="dialogo-pie"><button class="boton" value="no">Cerrar</button><button class="boton primario" value="ok">Guardar</button></div>`,
     alAbrir: (f, dlg) => {
       let proveedor = "github";
@@ -357,6 +358,7 @@ function abrirAjustes(enfocar) {
           case "semillas": dlg.close(); abrirSemillas(); break;
           case "importar": dlg.close(); abrirImportar(); break;
           case "biblioteca": traerDeBiblioteca(); break;
+          case "actualizar": revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
           case "exportar-cifrado": {
@@ -455,6 +457,28 @@ function leerBibliotecaLocal() {
     };
   });
 }
+
+// ---------- Actualizaciones (app de escritorio) ----------
+let actualizando = false;
+async function revisarActualizacion({ avisarSiNoHay = false } = {}) {
+  if (!puedeActualizarse() || actualizando) return;
+  const u = await buscarActualizacion();
+  if (!u) { if (avisarSiNoHay) toast(`Tienes la última versión (${VERSION}).`); return; }
+  toast(`Paideia ${u.version} está disponible.`, {
+    accion: "Actualizar", ms: 15000,
+    alAccion: async () => {
+      actualizando = true;
+      toast("Descargando la actualización…", { ms: 60000 });
+      try {
+        await u.instalar((pct) => { if (pct !== null) toast(`Descargando la actualización… ${pct} %`, { ms: 60000 }); });
+      } catch {
+        actualizando = false;
+        toast("No se pudo instalar la actualización. Inténtalo de nuevo o descárgala de Releases.");
+      }
+    },
+  });
+}
+if (puedeActualizarse()) setTimeout(() => revisarActualizacion(), 6000);
 
 // ---------- Compartir desde otras apps (Android) ----------
 async function revisarCompartido() {

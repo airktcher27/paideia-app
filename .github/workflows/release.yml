@@ -52,9 +52,24 @@ jobs:
         with:
           workspaces: "./src-tauri -> target"
       - run: npm ci
+      # Actualizaciones automáticas: con la llave pública en el secreto TAURI_UPDATER_PUBKEY, se firma cada instalador
+      # y se publica latest.json en el release; la app lo consulta al abrirse. Sin la llave, todo funciona igual
+      # pero la app de escritorio no se actualiza sola.
+      - name: Llave de actualizaciones
+        shell: bash
+        env:
+          PUBKEY: ${{ secrets.TAURI_UPDATER_PUBKEY }}
+        run: |
+          if [ -z "$PUBKEY" ]; then echo "::warning::Falta el secreto TAURI_UPDATER_PUBKEY: la app de escritorio no se actualizará sola (ver README)."; exit 0; fi
+          node -e '
+            const fs = require("fs"); const p = "src-tauri/tauri.conf.json"; const c = JSON.parse(fs.readFileSync(p, "utf8"));
+            c.bundle.createUpdaterArtifacts = true; c.plugins.updater.pubkey = process.env.PUBKEY.trim();
+            fs.writeFileSync(p, JSON.stringify(c, null, 2));'
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           releaseId: ${{ needs.crear-release.outputs.id }}
 

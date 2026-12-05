@@ -32,3 +32,31 @@ export function abrirEnlace(url) {
   if (t?.opener?.openUrl) { t.opener.openUrl(url).catch(() => window.open(url, "_blank", "noopener")); return; }
   window.open(url, "_blank", "noopener");
 }
+
+// ---------- Actualizaciones de la app de escritorio (plugin updater de Tauri) ----------
+// En la web y en Android no hace nada: la web siempre está al día y Android se actualiza con Obtainium.
+export const puedeActualizarse = () => !!tauri()?.updater?.check;
+
+// Devuelve { version, notas, instalar(alProgreso) } si hay versión nueva; null si no la hay o si no se pudo revisar.
+export async function buscarActualizacion() {
+  const t = tauri();
+  if (!t?.updater?.check) return null;
+  try {
+    const u = await t.updater.check();
+    if (!u) return null;
+    return {
+      version: u.version,
+      notas: u.body || "",
+      async instalar(alProgreso = () => {}) {
+        let total = 0; let bajado = 0;
+        await u.downloadAndInstall((e) => {
+          if (e.event === "Started") total = e.data?.contentLength || 0;
+          else if (e.event === "Progress") { bajado += e.data?.chunkLength || 0; alProgreso(total ? Math.round((bajado / total) * 100) : null); }
+        });
+        await t.process?.relaunch?.();
+      },
+    };
+  } catch {
+    return null;
+  }
+}
