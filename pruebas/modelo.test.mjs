@@ -106,3 +106,50 @@ const rb = d.rutas.at(-1); assert.deepEqual(rb.areas, ['literatura']);
 assert.ok(M.pasoHecho(d, rb.modulos[0].pasos[0].id));
 console.log('Ana Karénina dedupe:', d.recursos.filter((x) => /Kar[ée]nina/.test(x.titulo)).length);
 console.log('OK');
+
+// Actualizar una ruta inicial a su versión nueva conserva el avance de los pasos que siguen.
+{
+  const v1 = `# Prueba 1 · Versiones
+área: CBS
+serie: Prueba
+parte: 1
+
+## Módulo 1 · Uno
+- [libro] Libro A — capítulos 1 a 3 · 2 h · autor: A
+- [libro] Libro B · 1 h · autor: B
+- [actividad] Ejercicio que se va · 30 min
+
+## Módulo 2 · Dos
+- [video] Video C · 1 h
+`;
+  const v2 = v1.replace('Libro A — capítulos 1 a 3 · 2 h', 'Libro A — capítulos 1 a 5 · 4 h')
+    .replace('- [actividad] Ejercicio que se va · 30 min\n', '- [libro] Libro nuevo · 3 h\n');
+  const dd = M.datosIniciales();
+  const l1 = leerRutaMarkdown(v1).ruta; const l2 = leerRutaMarkdown(v2).ruta;
+  const { ruta } = M.crearRutaDesde(dd, l1, { semilla: 'prueba-1' });
+  assert.equal(M.rutaDesactualizada(ruta, l1), false);
+  assert.equal(M.rutaDesactualizada(ruta, l2), true);
+  const [a, b, ej] = ruta.modulos[0].pasos; const c = ruta.modulos[1].pasos[0];
+  M.marcarPaso(dd, a.id, true); M.marcarPaso(dd, ej.id, true); M.marcarPaso(dd, c.id, true);
+  const idRuta = ruta.id; const idMod = ruta.modulos[0].id;
+  const x = M.actualizarRutaDesde(dd, ruta, l2);
+  assert.equal(ruta.id, idRuta); assert.equal(ruta.modulos[0].id, idMod);
+  const nuevos = ruta.modulos[0].pasos;
+  assert.equal(nuevos[0].id, a.id, 'mismo libro con otros capítulos conserva el id');
+  assert.equal(nuevos[0].nota, 'capítulos 1 a 5');
+  assert.ok(M.pasoHecho(dd, nuevos[0].id));
+  assert.equal(nuevos[1].id, b.id);
+  assert.equal(nuevos[2].titulo, 'Libro nuevo'); assert.ok(!M.pasoHecho(dd, nuevos[2].id));
+  assert.ok(M.pasoHecho(dd, ruta.modulos[1].pasos[0].id), 'el módulo 2 conserva su avance');
+  const ant = ruta.modulos.at(-1);
+  assert.equal(ant.nombre, 'De la versión anterior');
+  assert.deepEqual(ant.pasos.map((p) => p.id), [ej.id], 'el paso retirado con avance se guarda aparte');
+  assert.ok(ant.pasos[0].opcional);
+  assert.deepEqual([x.conservados, x.guardados], [3, 1]);
+  assert.equal(M.rutaDesactualizada(ruta, l2), false);
+  // Una segunda actualización no duplica el módulo de la versión anterior.
+  M.actualizarRutaDesde(dd, ruta, l2);
+  assert.equal(ruta.modulos.filter((m) => m.deVersionAnterior).length, 1);
+  assert.equal(ruta.modulos.at(-1).pasos.length, 1);
+}
+console.log('actualizar rutas: ok');

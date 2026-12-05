@@ -15,7 +15,7 @@ import { normalizarDatos } from "../web/js/modelo.js";
 import { colaRepaso } from "../web/js/estudio.js";
 import { pathToFileURL } from "node:url";
 
-export const VERSION = "0.4.1";
+export const VERSION = "0.4.2";
 const H = 3600e3;
 const MARGEN_HORAS = 3; // si GitHub se retrasa, todavía avisa hasta 3 horas después de la hora elegida
 

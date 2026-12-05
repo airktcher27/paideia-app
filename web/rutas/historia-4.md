@@ -34,8 +34,9 @@ objetivo: Conocer el estudio fundador y la historiografía posterior.
 objetivo: Leer los informes de memoria como fuentes y como historia.
 - [web] Comisión de la Verdad, informe final «Hay futuro si hay verdad» — volumen «Hallazgos y recomendaciones» · 8 h · url:https://www.comisiondelaverdad.co/hay-futuro-si-hay-verdad · idioma: español
 - [web] Centro Nacional de Memoria Histórica, ¡Basta ya! Colombia: memorias de guerra y dignidad (2013) — capítulos 1 y 2 · 6 h · url:https://centrodememoriahistorica.gov.co/ · idioma: español
+- [web] Comisión Histórica del Conflicto y sus Víctimas, Contribución al entendimiento del conflicto armado en Colombia (2015) — el informe de los relatores y dos ensayos de posiciones opuestas · 8 h · idioma: español
 - [repaso] memoria histórica, verdad judicial y verdad histórica, víctima, reparación, no repetición, testimonio
-- [control] ¿Qué diferencia hay entre la verdad que busca un juez y la que busca una comisión de la verdad?
+- [control] ¿Qué diferencia hay entre la verdad que busca un juez y la que busca una comisión de la verdad? ¿Y entre un informe institucional y el debate de la Comisión Histórica?
 
 ## Módulo 5 · Memoria y testimonio
 objetivo: Pensar el testimonio con herramientas de la historia y la psicología.
@@ -45,5 +46,7 @@ objetivo: Pensar el testimonio con herramientas de la historia y la psicología.
 
 ## Módulo 6 · Investigación propia
 objetivo: Hacer una pequeña investigación con fuentes primarias.
+- [capítulo] «Lo que hace diferente a la historia oral» · 1 h · autor: Alessandro Portelli
+- [actividad] Prepara una guía de entrevista y un consentimiento informado antes de entrevistar a nadie · 1 h
 - [proyecto] Investigación de 3000 palabras sobre un hecho local (tu barrio, tu municipio, la UNAL) con al menos tres fuentes primarias: prensa de la Biblioteca Nacional, entrevistas o archivo · 20 h
 - [actividad] Presenta la investigación en la Línea de tiempo de Paideia con fechas y fuentes · 1 h

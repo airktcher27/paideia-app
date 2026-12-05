@@ -11,7 +11,6 @@ La estilización funciona cuando hay construcción debajo: aquí se simplifica a
 
 ## Módulo 1 · Anatomía del estilo anime
 objetivo: Simplificar sin perder la construcción.
-- [libro] Mastering Manga with Mark Crilley · 4 h · autor: Mark Crilley · ed: IMPACT · idioma: inglés
 - [video] Mark Crilley, canal de YouTube — tutoriales de rostros, ojos y pelo · 2 h · idioma: inglés
 - [dibujo] Cabezas en tres vistas (frente, tres cuartos, perfil) con la misma construcción Loomis · 1 h
 - [repaso] simplificación, proporción de ojos, línea de contorno, peso de línea, forma del pelo
@@ -19,6 +18,7 @@ objetivo: Simplificar sin perder la construcción.
 
 ## Módulo 2 · Diseño de personajes
 objetivo: Diseñar personajes legibles por su silueta y su expresión.
+- [libro] El arte de hacer manga: teoría y práctica — de corrido: personajes, historia, mundo y dibujo según el autor de JoJo · 6 h · autor: Hirohiko Araki · ed: Ivrea
 - [dibujo] Tres personajes propios: silueta, hoja de modelo, cinco expresiones y pose de cuerpo entero · 6 h
 - [ejercicio] Estudia el diseño de personajes de una película de Studio Ghibli o de un anime que te guste: formas, paleta, silueta · 1 h
 - [repaso] silueta, hoja de modelo, formas base (círculo, cuadrado, triángulo), lenguaje de formas, paleta de personaje
@@ -28,6 +28,7 @@ objetivo: Diseñar personajes legibles por su silueta y su expresión.
 objetivo: Pensar en secuencia: tiempo, espacio y lo que pasa entre viñetas.
 - [libro] Entender el cómic: el arte invisible · 6 h · autor: Scott McCloud · ed: Astiberri
 - [libro] El cómic y el arte secuencial · 4 h · autor: Will Eisner · ed: Norma
+- [libro] Hacer cómics: secretos narrativos del cómic, el manga y la novela gráfica — la continuación práctica: guion, página, expresiones y rotulado · 6 h · autor: Scott McCloud · ed: Astiberri
 - [repaso] viñeta, calle (gutter), clausura, transición entre viñetas, tiempo, globo
 - [control] ¿Qué tipo de transición entre viñetas usa más el manga que el cómic occidental, según McCloud?
 
@@ -41,6 +42,7 @@ objetivo: Componer viñetas como un director de cine.
 ## Módulo 5 · Mirar: del arte moderno al contemporáneo
 objetivo: Cerrar la historia del arte y ubicar el manga en ella.
 - [libro] La historia del arte — capítulos 25 a 28 · 4 h · autor: E. H. Gombrich · ed: Phaidon
+- [web] Smarthistory — arte japonés del periodo Edo y el grabado ukiyo-e · 2 h · url:https://smarthistory.org · idioma: inglés
 - [ejercicio] Busca grabados ukiyo-e de Hokusai o Hiroshige en colecciones de dominio público y señala qué tomó de ellos el manga · 1 h
 - [control] ¿Qué influencia tuvo el grabado japonés en el arte europeo del siglo XIX y qué heredó el manga?
 

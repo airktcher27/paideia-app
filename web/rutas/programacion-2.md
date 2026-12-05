@@ -43,6 +43,14 @@ objetivo: Construir apps que funcionan sin internet.
 - [repaso] IndexedDB, transacción, service worker, caché, PWA, cifrado simétrico, derivación de llave
 - [control] Explica cómo cifra Paideia tus datos antes de subirlos a GitHub.
 
-## Módulo 6 · Proyecto
+## Módulo 6 · Accesibilidad y pruebas
+objetivo: Que tus apps funcionen para todos y que cambiarlas no dé miedo.
+- [web] MDN, Accesibilidad — HTML accesible, WAI-ARIA y buenas prácticas · 4 h · url:https://developer.mozilla.org/es/docs/Web/Accessibility · idioma: español
+- [web] Node.js, documentación de node:test — el ejecutor de pruebas que usa la carpeta pruebas/ de Paideia · 2 h · url:https://nodejs.org/api/test.html · idioma: inglés
+- [ejercicio] Recorre Paideia solo con el teclado y anota tres cosas que no se pueden hacer · 1 h
+- [repaso] HTML semántico, foco, contraste, etiqueta accesible, lector de pantalla, prueba unitaria, aserción
+- [control] ¿Por qué un botón hecho con un div es un problema de accesibilidad?
+
+## Módulo 7 · Proyecto
 objetivo: Una app propia, de cero, sin frameworks.
-- [proyecto] Una PWA pequeña e instalable con IndexedDB y modo sin internet (por ejemplo, un registro de lecturas o un contador de hábitos), publicada en GitHub Pages · 20 h
+- [proyecto] Una PWA pequeña e instalable con IndexedDB y modo sin internet (por ejemplo, un registro de lecturas o un contador de hábitos), publicada en GitHub Pages, con pruebas en node:test · 20 h

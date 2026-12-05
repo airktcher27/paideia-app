@@ -6,12 +6,12 @@ nivel: inicial
 objetivo: Leer con atención de escritor: narrador, punto de vista, estilo, estructura y detalle, en cuentos y novelas cortas de los grandes.
 fuente: Paideia · armada por Claude (dic 2026)
 
-Primera de cuatro partes. Varios de estos libros ya están en tu biblioteca (Kafka de Edhasa, Bartleby, La hojarasca, Leer es resistir). Cada lectura termina con una ficha en Paideia: personaje, tono, tema y una cita.
+Primera de cuatro partes. Varios de estos libros ya están en tu biblioteca (Kafka de Edhasa, Bartleby, La hojarasca). Cada lectura termina con una ficha en Paideia: personaje, tono, tema y una cita.
 
 ## Módulo 1 · Por qué leer y cómo
 objetivo: Tener las herramientas básicas del análisis literario.
-- [libro] Leer es resistir · 4 h · autor: Mario Mendoza · ed: Planeta · isbn:9786287611184
-- [libro] Los mecanismos de la ficción — capítulos sobre narración, detalle y personaje · 5 h · autor: James Wood · ed: Gredos
+- [libro] Cómo leer literatura — de corrido: tono, ritmo, narrador, personaje, interpretación y valor · 6 h · autor: Terry Eagleton · ed: Península
+- [libro] Los mecanismos de la ficción — capítulos sobre narración, detalle y personaje, como segundo paso · 5 h · autor: James Wood · ed: Gredos
 - [repaso] narrador, punto de vista, estilo indirecto libre, focalización, trama, tema, motivo
 - [control] ¿Qué es el estilo indirecto libre y por qué Wood le da tanta importancia?
 

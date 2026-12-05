@@ -6,12 +6,13 @@ nivel: inicial
 objetivo: Conocer las preguntas y los autores que fundan la filosofía occidental, leerlos en fuente primaria y saber argumentar por escrito.
 fuente: Paideia · armada por Claude (dic 2026)
 
-Primera de cuatro partes. Cada módulo combina una puerta de entrada (manual o enciclopedia) con el texto original. La Ética a Nicómaco va en tu edición de Alianza.
+Primera de cuatro partes. Cada módulo combina una puerta de entrada (el capítulo de Kenny o una enciclopedia) con el texto original. La Ética a Nicómaco va en tu edición de Alianza.
 
 ## Módulo 1 · Qué es filosofar
 objetivo: Tener un mapa general y aprender a reconstruir un argumento.
-- [libro] Una pequeña historia de la filosofía — de corrido, como mapa · 6 h · autor: Nigel Warburton · ed: Ariel
-- [web] Cómo reconstruir un argumento: premisas, conclusión, validez y solidez — cualquier manual de lógica informal; sugerido: «Introducción a la lógica» de Copi, capítulo 1 · 2 h
+- [libro] Breve historia de la filosofía occidental — introducción y capítulos de la Antigüedad; los demás capítulos se leen al llegar a cada autor · 5 h · autor: Anthony Kenny · ed: Paidós (trad. Miguel Candel)
+- [libro] Las claves de la argumentación — completo, con sus reglas como lista de chequeo · 3 h · autor: Anthony Weston · ed: Ariel · isbn:9786287591080
+- [libro] Una pequeña historia de la filosofía — si quieres un mapa más ligero · 6 h · autor: Nigel Warburton · ed: Ariel · opcional
 - [ejercicio] Reconstruye en premisas y conclusión tres argumentos de una columna de opinión · 1 h
 - [repaso] argumento, premisa, validez, solidez, falacia, a priori, a posteriori
 
@@ -37,20 +38,30 @@ objetivo: Conocer el estoicismo y el epicureísmo como artes de vivir.
 - [repaso] ataraxia, apatheia, lo que depende de nosotros, logos, tetrafármaco
 - [control] Compara la idea de felicidad de Epicuro con la de los estoicos
 
-## Módulo 5 · El giro moderno: Descartes y el racionalismo
-objetivo: Seguir la duda metódica y sus problemas.
+## Módulo 5 · Edad Media: fe y razón
+objetivo: Cubrir los mil años entre los helenísticos y Descartes con dos autores centrales.
+- [libro] Breve historia de la filosofía occidental — los capítulos medievales · 2 h · autor: Anthony Kenny · ed: Paidós
+- [libro] Confesiones — libros X (la memoria) y XI (el tiempo) · 5 h · autor: Agustín de Hipona · ed: Gredos o Alianza
+- [capítulo] Suma teológica — I, cuestión 2 (las cinco vías) y I-II, cuestiones 1 a 5 (la felicidad) · 3 h · autor: Tomás de Aquino · ed: BAC
+- [repaso] memoria, distensión del alma, analogía, causa primera, ley natural, felicidad
+- [control] ¿Qué tiene de psicológico la pregunta de Agustín por el tiempo?
+
+## Módulo 6 · El giro moderno: Descartes y Spinoza
+objetivo: Seguir la duda metódica, sus problemas y la respuesta de Spinoza.
 - [libro] Meditaciones metafísicas — meditaciones I a III y VI · 4 h · autor: René Descartes
 - [enciclopedia] Stanford Encyclopedia of Philosophy, "Descartes' Epistemology" · 1 h · url:https://plato.stanford.edu/entries/descartes-epistemology/ · idioma: inglés
 - [repaso] duda metódica, genio maligno, cogito, res cogitans, res extensa, dualismo
-- [control] ¿Qué problema deja abierto el dualismo cartesiano entre mente y cuerpo?
+- [libro] Ética demostrada según el orden geométrico — partes III (los afectos) y IV (la servidumbre humana) · 8 h · autor: Baruch Spinoza · ed: Trotta o Alianza
+- [repaso] sustancia, conato, afecto, alegría, tristeza, servidumbre, potencia de obrar
+- [control] ¿Qué problema deja abierto el dualismo cartesiano entre mente y cuerpo y cómo lo disuelve Spinoza?
 
-## Módulo 6 · Empirismo: Locke y Hume
+## Módulo 7 · Empirismo: Locke y Hume
 objetivo: Entender por qué Hume despierta a Kant de su «sueño dogmático».
 - [libro] Investigación sobre el entendimiento humano — secciones II a VII · 5 h · autor: David Hume · ed: Alianza
 - [repaso] impresión, idea, causalidad, hábito, problema de la inducción, escepticismo
 - [control] ¿Por qué, según Hume, no podemos justificar racionalmente la inducción?
 
-## Módulo 7 · Kant: los límites de la razón
+## Módulo 8 · Kant: los límites de la razón
 objetivo: Captar el giro copernicano y el imperativo categórico.
 - [artículo] ¿Qué es la Ilustración? (1784) · 30 min · autor: Immanuel Kant
 - [libro] Fundamentación de la metafísica de las costumbres — capítulos I y II · 4 h · autor: Immanuel Kant

@@ -2,6 +2,7 @@
 import { estado, escapar, guardar, pintar, nuevoId, normalizar, duracion, fechaCorta, ESTADOS_RUTA, NIVELES, TIPOS_INFO, preferencia, guardarPreferencia } from "../nucleo.js";
 import {
   resumenRuta, buscarRuta, buscarRecurso, pasoHecho, marcarPaso, crearRutaDesde, fechaEstimada, rutasActivas, areaPorNombre, agregarRecurso, todosLosPasos,
+  rutaDesactualizada, actualizarRutaDesde, firmaRuta,
 } from "../modelo.js";
 import { leerRutaMarkdown, escribirRutaMarkdown, TIPOS, esTipoRecurso } from "../rutas-md.js";
 import { SEMILLAS, SEMILLAS_ANTIGUAS, semillaPorId, siguienteSemilla } from "../semillas.js";
@@ -47,6 +48,7 @@ export function pintarRuta(raiz, id) {
   const fin = r.estado === "activa" ? fechaEstimada(d, r) : null;
   const sig = res.siguiente?.paso.id;
   raiz.innerHTML = `<a class="enlace volver" href="#rutas">← Rutas</a>
+    <div data-aviso-version="${r.id}"></div>
     ${bloqueSerie(r)}
     <div class="cabeza-vista"><div class="titulos"><div class="meta">${insigniaRuta(r.estado)}${chipsAreas(r.areas)}${r.nivel ? `<span>Nivel ${escapar(r.nivel)}</span>` : ""}</div>
       <h1 style="margin-top:6px">${escapar(r.nombre)}</h1>${r.objetivo ? `<p class="bajada">${escapar(r.objetivo)}</p>` : ""}</div>
@@ -65,6 +67,7 @@ export function pintarRuta(raiz, id) {
     <div class="botones-fila" style="margin-top:18px"><button type="button" class="boton" data-accion="nuevo-modulo" data-ruta="${r.id}">+ Módulo</button>
       <button type="button" class="boton fantasma peligro" data-accion="borrar-ruta" data-ruta="${r.id}">Borrar ruta</button></div>
     ${r.fuente ? `<p class="ayuda" style="margin-top:14px">${escapar(r.fuente)}</p>` : ""}`;
+  if (r.semilla && semillaPorId(r.semilla)) comprobarVersion(r);
 }
 
 function moduloHTML(r, m, mi, sig) {
@@ -156,6 +159,7 @@ export const accionesRutas = {
   importar: () => abrirImportar(),
   semillas: () => abrirSemillas(),
   "agregar-siguiente": (b) => agregarSiguiente(buscarRuta(estado.datos, b.dataset.ruta)),
+  "actualizar-ruta": (b) => actualizarDesdeSemilla(buscarRuta(estado.datos, b.dataset.ruta)),
   "editar-ruta": (b) => editarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
   "exportar-ruta": (b) => exportarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
   "terminar-ruta": (b) => cambiarEstado(buscarRuta(estado.datos, b.dataset.ruta), "terminada"),
@@ -230,14 +234,57 @@ objetivo: Saber qué busca una genealogía.
 - [control] ¿Por qué "bueno" no significa lo mismo para el noble que para el esclavo?
 `;
 
+const cacheSemillas = new Map();
 async function leerSemillas(lista) {
   return Promise.all(lista.map(async (s) => {
-    const md = await (await fetch(s.archivo, { cache: "no-cache" })).text();
-    const { ruta } = leerRutaMarkdown(md);
+    if (!cacheSemillas.has(s.id)) {
+      const resp = await fetch(s.archivo, { cache: "no-cache" });
+      if (!resp.ok) throw new Error(`No pude leer ${s.archivo}`);
+      cacheSemillas.set(s.id, leerRutaMarkdown(await resp.text()).ruta);
+    }
+    const ruta = cacheSemillas.get(s.id);
     const pasos = ruta.modulos.reduce((n, m) => n + m.pasos.length, 0);
     const horas = Math.round(ruta.modulos.flatMap((m) => m.pasos).filter((p) => !p.opcional).reduce((n, p) => n + (p.minutos || 0), 0) / 60);
     return { s, ruta, pasos, horas };
   }));
+}
+
+// ---------- versiones nuevas de las rutas iniciales ----------
+async function comprobarVersion(r) {
+  let leida;
+  try { [{ ruta: leida }] = await leerSemillas([semillaPorId(r.semilla)]); } catch { return; }
+  if (!rutaDesactualizada(r, leida)) return;
+  // Rutas importadas antes de que existiera la huella: si el contenido es igual, solo se anota la huella.
+  if (!r.semillaFirma && mismosPasos(r, leida)) { r.semillaFirma = firmaRuta(leida); guardar(); return; }
+  const caja = document.querySelector(`[data-aviso-version="${r.id}"]`);
+  if (!caja) return;
+  caja.innerHTML = `<div class="aviso" style="margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span style="flex:1;min-width:200px"><b>Hay una versión nueva de esta ruta.</b> Tu avance se conserva en los pasos que siguen igual.</span>
+    <button type="button" class="boton chico primario" data-accion="actualizar-ruta" data-ruta="${r.id}">Actualizar</button></div>`;
+}
+
+const mismosPasos = (r, leida) => JSON.stringify(r.modulos.map((m) => m.pasos.map((p) => [p.tipo, p.titulo, p.minutos || null])))
+  === JSON.stringify(leida.modulos.map((m) => m.pasos.map((p) => [p.tipo, p.titulo, p.minutos || null])));
+
+async function actualizarDesdeSemilla(r) {
+  if (!r) return;
+  let leida;
+  try { [{ ruta: leida }] = await leerSemillas([semillaPorId(r.semilla)]); } catch { toast("No pude leer la versión nueva. ¿Hay internet?"); return; }
+  const ok = await confirmar("¿Actualizar a la versión nueva? Los pasos que siguen igual conservan tu avance, tus notas y tus tarjetas. Los que tenían avance y ya no están se guardan en un módulo «De la versión anterior». Los pasos que agregaste tú sin avance se quitan.", { si: "Actualizar" });
+  if (!ok) return;
+  const x = actualizarRutaDesde(estado.datos, r, leida);
+  guardar(); pintar();
+  toast(`Ruta actualizada · ${x.conservados} pasos conservados, ${x.nuevos} nuevos${x.guardados ? ` · ${x.guardados} guardados aparte` : ""}`, { ms: 5000 });
+}
+
+// Actualiza varias rutas a la vez (desde el diálogo de rutas iniciales).
+function actualizarVarias(filas, ids) {
+  let n = 0;
+  for (const x of filas.filter((y) => ids.includes(y.s.id))) {
+    const r = estado.datos.rutas.find((y) => y.semilla === x.s.id);
+    if (r && rutaDesactualizada(r, x.ruta)) { actualizarRutaDesde(estado.datos, r, x.ruta); n++; }
+  }
+  return n;
 }
 
 // Importa una semilla (si no está ya). Devuelve la ruta creada o la que ya existía.
@@ -278,10 +325,12 @@ export async function abrirSemillas() {
   const tiene = (id) => d.rutas.some((r) => r.semilla === id);
   const fila = ({ s, ruta, pasos, horas }) => {
     const ya = tiene(s.id);
+    const vieja = ya && d.rutas.find((r) => r.semilla === s.id);
+    const desact = vieja && rutaDesactualizada(vieja, ruta) && !(!vieja.semillaFirma && mismosPasos(vieja, ruta));
     const marcada = !ya && (s.parte === 1 || tiene(SEMILLAS.find((x) => x.area === s.area && x.parte === s.parte - 1)?.id));
     return `<label class="semilla semilla-parte"><input type="checkbox" name="semilla" value="${s.id}" ${ya ? "disabled checked" : marcada ? "checked" : ""}>
       <span class="numero-parte">${s.parte}</span>
-      <span style="flex:1;min-width:0"><b>${escapar(ruta.nombre.replace(/^[^·]+·\s*/, ""))}</b><br><span class="ayuda">${escapar(ruta.nivel)} · ${ruta.modulos.length} módulos · ${pasos} pasos · ~${horas} h${ya ? " · ya la tienes" : ""}</span></span>
+      <span style="flex:1;min-width:0"><b>${escapar(ruta.nombre.replace(/^[^·]+·\s*/, ""))}</b><br><span class="ayuda">${escapar(ruta.nivel)} · ${ruta.modulos.length} módulos · ${pasos} pasos · ~${horas} h${ya ? " · ya la tienes" : ""}</span>${desact ? `<br><label class="casilla" style="margin:4px 0 0"><input type="checkbox" name="actualizar" value="${s.id}" checked> Hay versión nueva: actualizarla conservando tu avance</label>` : ""}</span>
       ${ya ? "" : `<select class="selector" name="estado-${s.id}" aria-label="Cómo empieza"><option value="activa" ${s.activa ? "selected" : ""}>Activa</option><option value="por-empezar" ${s.activa ? "" : "selected"}>Por empezar</option></select>`}</label>`;
   };
   abrirDialogo({
@@ -300,6 +349,7 @@ export async function abrirSemillas() {
     alEnviar: (f) => {
       const elegidas = [...f.querySelectorAll('input[name="semilla"]:checked:not(:disabled)')].map((x) => x.value);
       const quitadas = f.reemplazar?.checked ? reemplazarAntiguas() : null;
+      const actualizadas = actualizarVarias(filas, [...f.querySelectorAll('input[name="actualizar"]:checked')].map((x) => x.value));
       let rutas = 0; let recursos = 0;
       for (const x of filas.filter((y) => elegidas.includes(y.s.id))) {
         const r = importarSemilla(x, f[`estado-${x.s.id}`]?.value || "por-empezar");
@@ -308,7 +358,7 @@ export async function abrirSemillas() {
       guardar();
       location.hash = "#rutas";
       pintar();
-      toast(`${rutas} ${rutas === 1 ? "ruta importada" : "rutas importadas"} · ${recursos} recursos en el catálogo${quitadas ? ` · ${quitadas.borradas + quitadas.archivadas} anteriores reemplazadas` : ""}`, { ms: 5000 });
+      toast(`${rutas} ${rutas === 1 ? "ruta importada" : "rutas importadas"} · ${recursos} recursos en el catálogo${actualizadas ? ` · ${actualizadas} actualizadas` : ""}${quitadas ? ` · ${quitadas.borradas + quitadas.archivadas} anteriores reemplazadas` : ""}`, { ms: 5000 });
     },
   });
 }

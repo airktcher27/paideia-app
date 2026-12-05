@@ -12,14 +12,16 @@ Casi todo este nivel está en tu biblioteca (Schopenhauer y Nietzsche de Alianza
 ## Módulo 1 · Hegel: el espíritu y la dialéctica
 objetivo: Entender la idea de dialéctica y la figura del señor y el siervo.
 - [enciclopedia] Stanford Encyclopedia of Philosophy, "Hegel" · 1 h · url:https://plato.stanford.edu/entries/hegel/ · idioma: inglés
+- [actividad] Revisa tu edición de Tecnos: si no trae completos el prólogo, la introducción y el capítulo IV, usa la traducción de Antonio Gómez Ramos (Abada) o la de Wenceslao Roces (FCE) · 15 min
 - [libro] Fenomenología del espíritu — prólogo, introducción y el capítulo IV (autoconciencia: señorío y servidumbre) · 8 h · autor: Georg Wilhelm Friedrich Hegel · ed: Tecnos · isbn:9788430983162
 - [repaso] dialéctica, superación (Aufhebung), autoconciencia, reconocimiento, señor y siervo, espíritu
 - [control] ¿Por qué el siervo, y no el señor, termina accediendo a la verdad de la autoconciencia?
 
 ## Módulo 2 · Schopenhauer: la voluntad
 objetivo: Ver el mundo como representación y como voluntad, y la salida estética y ética.
-- [libro] El mundo como voluntad y representación 1 — libros I y II · 8 h · autor: Arthur Schopenhauer · ed: Alianza (trad. Roberto Rodríguez Aramayo) · isbn:9788420674070
-- [libro] El mundo como voluntad y representación 1 — libros III y IV (arte, compasión, negación de la voluntad) · 8 h · autor: Arthur Schopenhauer · ed: Alianza · isbn:9788420674070
+- [libro] El mundo como voluntad y representación 1 — libro I (el mundo como representación) · 4 h · autor: Arthur Schopenhauer · ed: Alianza (trad. Roberto Rodríguez Aramayo) · isbn:9788420674070
+- [libro] El mundo como voluntad y representación 1 — libro IV (compasión y negación de la voluntad) · 5 h · autor: Arthur Schopenhauer · ed: Alianza · isbn:9788420674070
+- [libro] El mundo como voluntad y representación 1 — libros II y III (la voluntad en la naturaleza, el arte) · 7 h · autor: Arthur Schopenhauer · ed: Alianza · isbn:9788420674070 · opcional
 - [libro] El mundo como voluntad y representación 2 — complementos que te llamen la atención (p. ej. «Metafísica del amor sexual») · 4 h · autor: Arthur Schopenhauer · ed: Alianza · isbn:9788420674087 · opcional
 - [repaso] representación, voluntad, principio de razón suficiente, contemplación estética, compasión, ascetismo
 - [control] ¿Por qué el arte ofrece, para Schopenhauer, un alivio del sufrimiento?

@@ -38,8 +38,9 @@ objetivo: Entender el imperialismo y el camino a la Primera Guerra Mundial.
 ## Módulo 5 · El siglo XIX desde América Latina
 objetivo: Ver el mismo siglo desde la periferia que Hobsbawm mira de lejos.
 - [libro] Historia contemporánea de América Latina — capítulos sobre 1850-1930 (el orden neocolonial) · 6 h · autor: Tulio Halperin Donghi · ed: Alianza
+- [libro] Las revoluciones hispanoamericanas, 1808-1826 — introducción, el capítulo sobre la Nueva Granada y la conclusión · 6 h · autor: John Lynch · ed: Ariel
 - [libro] Comunidades imaginadas — capítulo 4 («Pioneros criollos») · 2 h · autor: Benedict Anderson · ed: FCE
-- [repaso] orden neocolonial, economía exportadora, liberales y conservadores, nación, comunidad imaginada
+- [repaso] independencias, Bolívar, guerra a muerte, orden neocolonial, economía exportadora, liberales y conservadores, nación, comunidad imaginada
 - [control] ¿Por qué Anderson dice que los criollos americanos fueron pioneros del nacionalismo?
 
 ## Módulo 6 · Cierre

@@ -98,13 +98,78 @@ export const buscarRuta = (d, id) => d.rutas.find((r) => r.id === id) || null;
 // Convierte una ruta leída del Markdown en una ruta guardable: ids, áreas y pasos vinculados al catálogo.
 export function crearRutaDesde(d, leida, { estado = "por-empezar", semilla = null } = {}) {
   const areas = (leida.areas || []).map((n) => areaPorNombre(d, n)).filter(Boolean);
-  let nuevos = 0;
   const ahora = Date.now();
+  const { modulos, nuevos } = construirModulos(d, leida, areas);
   const ruta = {
     id: nuevoId(), nombre: leida.nombre || "Ruta sin nombre", areas, nivel: leida.nivel || "", objetivo: leida.objetivo || "",
     descripcion: leida.descripcion || "", fuente: leida.fuente || "", estado, semilla, creada: ahora, editada: ahora,
-    serie: leida.serie || "", parte: leida.parte || null, requiere: leida.requiere || [],
-    modulos: (leida.modulos || []).map((m) => ({
+    serie: leida.serie || "", parte: leida.parte || null, requiere: leida.requiere || [], modulos,
+  };
+  if (semilla) ruta.semillaFirma = firmaRuta(leida);
+  d.rutas.push(ruta);
+  marcarLeidosPrevios(d, ruta);
+  return { ruta, recursosNuevos: nuevos };
+}
+
+// ---------- rutas iniciales que cambian de versión ----------
+const normalizarTexto = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const clavePaso = (p) => `${p.tipo}|${normalizarTexto(p.titulo)}`;
+const raizTitulo = (p) => `${p.tipo}|${normalizarTexto(String(p.titulo).split(/\s[—–-]\s/)[0])}`;
+
+// Huella del contenido de una ruta leída de Markdown: cambia si cambia cualquier módulo, paso, hora o nota.
+export function firmaRuta(leida) {
+  const texto = JSON.stringify([leida.nombre, leida.nivel, leida.objetivo, leida.descripcion, leida.requiere,
+    (leida.modulos || []).map((m) => [m.nombre, m.objetivo, m.pasos.map((p) => [p.tipo, p.titulo, p.nota, p.minutos, !!p.opcional, p.terminos, p.recurso])])]);
+  let h = 2166136261;
+  for (let i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+
+export const rutaDesactualizada = (ruta, leida) => !!ruta.semilla && ruta.semillaFirma !== firmaRuta(leida);
+
+// Reemplaza el contenido de una ruta por su versión nueva. Los pasos que siguen (mismo tipo y título, o el mismo
+// título antes de « — ») conservan su id, y con él su avance, notas y tarjetas. Los pasos retirados que tenían avance
+// se guardan en un módulo final «De la versión anterior» para no perder nada.
+export function actualizarRutaDesde(d, ruta, leida) {
+  const areas = (leida.areas || []).map((n) => areaPorNombre(d, n)).filter(Boolean);
+  const viejos = todosLosPasos(ruta).map((x) => x.paso).filter((p) => !p.deVersionAnterior);
+  const porClave = new Map(); const porRaiz = new Map();
+  for (const p of viejos) {
+    if (!porClave.has(clavePaso(p))) porClave.set(clavePaso(p), p);
+    const r = raizTitulo(p);
+    porRaiz.set(r, porRaiz.has(r) ? null : p); // solo si es única
+  }
+  const usados = new Set();
+  const { modulos, nuevos } = construirModulos(d, leida, areas);
+  let conservados = 0;
+  const modulosViejos = new Map(ruta.modulos.map((m) => [normalizarTexto(m.nombre), m]));
+  for (const m of modulos) {
+    const mv = modulosViejos.get(normalizarTexto(m.nombre));
+    if (mv) m.id = mv.id;
+    for (const p of m.pasos) {
+      let v = porClave.get(clavePaso(p));
+      if (!v || usados.has(v.id)) v = porRaiz.get(raizTitulo(p));
+      if (v && !usados.has(v.id)) { p.id = v.id; usados.add(v.id); conservados++; }
+    }
+  }
+  const retiradosConAvance = viejos.filter((p) => !usados.has(p.id) && d.progreso[p.id]);
+  const anteriores = ruta.modulos.find((m) => m.deVersionAnterior);
+  const guardar = [...(anteriores?.pasos || []), ...retiradosConAvance.map((p) => ({ ...p, opcional: true, deVersionAnterior: true }))];
+  if (guardar.length) {
+    modulos.push({ id: anteriores?.id || nuevoId(), nombre: "De la versión anterior", objetivo: "Pasos que ya no están en la ruta nueva pero tenían tu avance o tus notas.", deVersionAnterior: true, pasos: guardar });
+  }
+  Object.assign(ruta, {
+    nombre: leida.nombre || ruta.nombre, areas: areas.length ? areas : ruta.areas, nivel: leida.nivel || "", objetivo: leida.objetivo || "",
+    descripcion: leida.descripcion || "", fuente: leida.fuente || ruta.fuente, serie: leida.serie || "", parte: leida.parte || null,
+    requiere: leida.requiere || [], modulos, editada: Date.now(), semillaFirma: firmaRuta(leida),
+  });
+  marcarLeidosPrevios(d, ruta);
+  return { conservados, nuevos: todosLosPasos(ruta).length - conservados - guardar.length, retirados: viejos.length - conservados, guardados: retiradosConAvance.length, recursosNuevos: nuevos };
+}
+
+function construirModulos(d, leida, areas) {
+  let nuevos = 0;
+  const modulos = (leida.modulos || []).map((m) => ({
       id: nuevoId(), nombre: m.nombre, objetivo: m.objetivo || "",
       pasos: m.pasos.map((p) => {
         const paso = { id: nuevoId(), tipo: p.tipo, titulo: p.titulo, nota: p.nota || "", minutos: p.minutos || null, opcional: !!p.opcional };
@@ -122,11 +187,8 @@ export function crearRutaDesde(d, leida, { estado = "por-empezar", semilla = nul
         }
         return paso;
       }),
-    })),
-  };
-  d.rutas.push(ruta);
-  marcarLeidosPrevios(d, ruta);
-  return { ruta, recursosNuevos: nuevos };
+    }));
+  return { modulos, nuevos };
 }
 
 export const todosLosPasos = (ruta) => ruta.modulos.flatMap((m, mi) => m.pasos.map((p, pi) => ({ paso: p, modulo: m, mi, pi })));

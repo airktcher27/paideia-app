@@ -40,7 +40,14 @@ objetivo: Pasar del poder sobre los cuerpos al poder sobre la vida de la poblaci
 - [repaso] estado de excepción, nuda vida, homo sacer, campo
 - [control] ¿Por qué Foucault rechaza la hipótesis represiva y qué le añade Agamben al biopoder?
 
-## Módulo 5 · Deseo y producción: Deleuze y Guattari
+## Módulo 5 · Lacan: el sujeto del inconsciente
+objetivo: Conocer el psicoanálisis que Deleuze y Guattari critican, para que la crítica tenga contra quién discutir.
+- [libro] El sujeto lacaniano: entre el lenguaje y el goce — capítulos 1 a 6 · 6 h · autor: Bruce Fink · ed: Manantial
+- [capítulo] «El estadio del espejo como formador de la función del yo» — en Escritos 1 · 1 h · autor: Jacques Lacan · ed: Siglo XXI
+- [repaso] estadio del espejo, imaginario, simbólico, real, gran Otro, significante, deseo, falta
+- [control] ¿Por qué para Lacan el deseo es carencia y para Deleuze y Guattari es producción?
+
+## Módulo 6 · Deseo y producción: Deleuze y Guattari
 objetivo: Entender la crítica del Edipo y la teoría del deseo como producción.
 - [enciclopedia] Stanford Encyclopedia of Philosophy, "Gilles Deleuze" · 1 h · url:https://plato.stanford.edu/entries/deleuze/ · idioma: inglés
 - [libro] El Anti-Edipo. Capitalismo y esquizofrenia — capítulos 1 («Las máquinas deseantes») y 2 · 12 h · autor: Gilles Deleuze y Félix Guattari · ed: Paidós
@@ -48,13 +55,13 @@ objetivo: Entender la crítica del Edipo y la teoría del deseo como producción
 - [repaso] máquina deseante, cuerpo sin órganos, territorialización, desterritorialización, rizoma, esquizoanálisis
 - [control] ¿Qué le reprochan Deleuze y Guattari al psicoanálisis con el Edipo?
 
-## Módulo 6 · Género y performatividad
+## Módulo 7 · Género y performatividad
 objetivo: Ver cómo Butler usa a Foucault para pensar el género.
 - [libro] El género en disputa — capítulos 1 y 3 · 8 h · autor: Judith Butler · ed: Paidós
 - [repaso] performatividad, matriz heterosexual, sujeto, norma, subversión paródica
 - [control] ¿Qué significa que el género sea performativo y no expresivo?
 
-## Módulo 7 · De la disciplina al control, la psicopolítica y el realismo capitalista
+## Módulo 8 · De la disciplina al control, la psicopolítica y el realismo capitalista
 objetivo: Ver cómo Deleuze, Han y Fisher actualizan el diagnóstico.
 - [capítulo] "Post-scriptum sobre las sociedades de control" — en Conversaciones · 30 min · autor: Gilles Deleuze · ed: Pre-Textos
 - [libro] La sociedad del cansancio — relectura después de Foucault · 2 h · autor: Byung-Chul Han · ed: Herder · isbn:9788425451447
@@ -63,14 +70,14 @@ objetivo: Ver cómo Deleuze, Han y Fisher actualizan el diagnóstico.
 - [repaso] sociedad de control, sujeto de rendimiento, autoexplotación, psicopolítica, realismo capitalista, hauntología
 - [control] ¿En qué se separa Han de Foucault cuando habla de psicopolítica en lugar de biopolítica?
 
-## Módulo 8 · Aceleracionismo y su crítica
+## Módulo 9 · Aceleracionismo y su crítica
 objetivo: Entender la neorreacción desde dentro y la respuesta ilustrada.
 - [libro] La ilustración oscura — relee el ensayo central · 2 h · autor: Nick Land · ed: Materia Oscura · isbn:9788412377521
 - [libro] Contra la Ilustración oscura · 3 h · autor: Carlos Fernández Liria · ed: Arpa · isbn:9791387833367
 - [repaso] aceleracionismo, neorreacción, salida (exit), voz, Ilustración
 - [control] ¿Qué entiende Land por «salida» y por qué Fernández Liria lo considera un abandono de la Ilustración?
 
-## Módulo 9 · Los críticos más fuertes
+## Módulo 10 · Los críticos más fuertes
 objetivo: Formular la mejor objeción a esta tradición y responderla.
 - [libro] El discurso filosófico de la modernidad — lecciones IX y X, sobre Foucault · 3 h · autor: Jürgen Habermas · ed: Katz
 - [artículo] Fraser (1981), Foucault on Modern Power: Empirical Insights and Normative Confusions — Praxis International · 1 h · idioma: inglés

@@ -27,27 +27,36 @@ objetivo: Saber qué hace frágil un recuerdo y cómo se entrevista sin contamin
 
 ## Módulo 3 · Credibilidad y detección del engaño
 objetivo: Conocer qué funciona y qué no para evaluar la credibilidad.
-- [libro] Detecting Lies and Deceit: Pitfalls and Opportunities — 2.ª ed. · 10 h · autor: Aldert Vrij · ed: Wiley · idioma: inglés
-- [web] Análisis de contenido basado en criterios (CBCA) y Statement Validity Assessment — revisión de la evidencia · 2 h
+- [libro] Detecting Lies and Deceit: Pitfalls and Opportunities — 2.ª ed. (2008) · 10 h · autor: Aldert Vrij · ed: Wiley · idioma: inglés
+- [artículo] Vrij, Fisher y Blank (2017), A cognitive approach to lie detection: a meta-analysis — Legal and Criminological Psychology; la evidencia posterior al libro · 2 h · idioma: inglés
+- [artículo] Amado, Arce y Fariña (2015), Undeutsch hypothesis and Criteria Based Content Analysis: a meta-analytic review — European Journal of Psychology Applied to Legal Context (CBCA en menores, acceso abierto) · 2 h · idioma: inglés
+- [artículo] Amado, Arce, Fariña y Vilariño (2016), Criteria-Based Content Analysis (CBCA) reality criteria in adults: a meta-analytic review — International Journal of Clinical and Health Psychology (acceso abierto) · 2 h · idioma: inglés
 - [repaso] CBCA, SVA, sesgo de veracidad, carga cognitiva, indicadores no verbales, polígrafo
 - [control] ¿Por qué los indicadores no verbales son malos predictores del engaño?
 
-## Módulo 4 · Psicopatía y personalidad
+## Módulo 4 · Simulación y validez de síntomas
+objetivo: Saber detectar cuándo una persona exagera o inventa síntomas, una tarea diaria del peritaje.
+- [libro] Clinical Assessment of Malingering and Deception — 4.ª ed., capítulos introductorios y los de simulación de trastornos mentales · 8 h · autor: Richard Rogers y Scott D. Bender (eds.) · ed: Guilford · idioma: inglés
+- [repaso] simulación, disimulación, prueba de validez de síntomas, prueba de validez de desempeño, ganancia secundaria
+- [control] ¿Por qué no basta la impresión clínica para afirmar que alguien simula?
+
+## Módulo 5 · Psicopatía y personalidad
 objetivo: Entender el constructo de psicopatía y su medición.
 - [libro] Sin conciencia: el inquietante mundo de los psicópatas que nos rodean · 5 h · autor: Robert D. Hare · ed: Paidós
 - [repaso] psicopatía, PCL-R, faceta interpersonal, faceta afectiva, estilo de vida, antisocialidad, trastorno antisocial
 - [control] ¿Por qué psicopatía y trastorno antisocial de la personalidad no son lo mismo?
 
-## Módulo 5 · Riesgo de violencia y reincidencia
+## Módulo 6 · Riesgo de violencia y reincidencia
 objetivo: Comparar el juicio clínico, los instrumentos actuariales y el juicio profesional estructurado.
 - [libro] HCR-20 V3: valoración del riesgo de violencia — manual de la versión en español · 6 h · autor: Kevin S. Douglas y otros · ed: Edicions de la Universitat de Barcelona
 - [artículo] Dressel y Farid (2018), The accuracy, fairness, and limits of predicting recidivism — Science Advances · 1 h · doi:10.1126/sciadv.aao5580 · idioma: inglés
 - [repaso] riesgo estático, riesgo dinámico, juicio profesional estructurado, instrumento actuarial, tasa base, falso positivo
 - [control] ¿Qué mostraron Dressel y Farid sobre COMPAS frente a personas sin formación?
 
-## Módulo 6 · El peritaje: informe y juicio oral
+## Módulo 7 · El peritaje: informe y juicio oral
 objetivo: Escribir un informe pericial y defenderlo en un contrainterrogatorio.
 - [libro] Manual de psicología jurídica — capítulos sobre el informe pericial · 5 h · autor: Eugenio Garrido, Jaume Masip y María Carmen Herrero (coords.) · ed: Pearson
+- [libro] Psicología forense: casos y modelos de pericias para América Central y del Sur — pericias modelo en homicidio, agresores sexuales y acusados · 6 h · autor: Ángela Tapias (coord.) · ed: Asociación Latinoamericana de Psicología Jurídica y Forense
 - [proyecto] Informe pericial completo sobre un caso simulado: pregunta del juez, métodos, resultados, conclusiones y límites · 8 h
 - [ejercicio] Simulación de contrainterrogatorio con un compañero de derecho: 30 minutos defendiendo tu informe · 2 h
 - [control] ¿Qué hace que una conclusión pericial sea defendible y no una opinión personal?

@@ -35,46 +35,46 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 ## Rutas que trae
 
-Nueve áreas, cada una en **cuatro partes encadenadas**: 1 inicial, 2 intermedio, 3 avanzado y 4 muy avanzado (36 rutas, unos 800 pasos). Usan tus ediciones de Biblioteca cuando las tienes. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente.
+Nueve áreas, cada una en **cuatro partes encadenadas**: 1 inicial, 2 intermedio, 3 avanzado y 4 muy avanzado (36 rutas, unos 950 pasos). Usan tus ediciones de Biblioteca cuando son la mejor opción para ese paso; en diciembre de 2026 se revisaron una por una y se cambiaron los recursos donde había uno mejor. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente. Cuando una ruta inicial cambia en una versión nueva de Paideia, la ruta que ya agregaste muestra un aviso **Actualizar**: los pasos que siguen igual conservan tu avance, tus notas y tus tarjetas, y los que tenían avance y ya no están se guardan en un módulo «De la versión anterior».
 
 | Serie | Parte | Nivel | Pasos | Horas |
 |---|---|---|---|---|
 | **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 43 |
-|  | 2 · Modelos de aprendizaje y decisión | intermedio | 23 | 59 |
-|  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 14 | 66 |
-|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 24 | 61 |
-| **Psicología** | 1 · Fundamentos de la clínica | inicial | 21 | 43 |
-|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 27 | 67 |
-|  | 3 · Técnica psicodinámica y psicoanálisis contemporáneo | avanzado | 28 | 68 |
-|  | 4 · Psicología forense | muy avanzado | 25 | 62 |
-| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 29 | 47 |
-|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 25 | 70 |
-|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 27 | 85 |
-|  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 41 | 72 |
-| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 20 | 40 |
-|  | 2 · Anarquismo clásico, leído en sus términos y con sus críticos | intermedio | 26 | 49 |
-|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 23 | 53 |
-|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 66 |
-| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 19 | 46 |
-|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 19 | 46 |
-|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 23 | 98 |
-|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 21 | 71 |
-| **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 19 | 43 |
-|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 22 | 111 |
-|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 23 | 88 |
-|  | 4 · Latinoamérica, lo contemporáneo y la teoría literaria | muy avanzado | 20 | 131 |
-| **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 25 | 42 |
-|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 27 | 56 |
-|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 21 | 45 |
-|  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 22 | 63 |
-| **Programación** | 1 · Fundamentos de computación | inicial | 19 | 97 |
-|  | 2 · La web: HTML, CSS y JavaScript | intermedio | 20 | 84 |
-|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 19 | 123 |
-|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 23 | 111 |
-| **Portugués** | 1 · A1-A2 desde el español | inicial | 19 | 30 |
-|  | 2 · B1: gramática completa y escucha diaria | intermedio | 18 | 63 |
-|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 15 | 61 |
-|  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 13 | 56 |
+|  | 2 · Modelos de aprendizaje y decisión | intermedio | 29 | 70 |
+|  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 22 | 78 |
+|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 31 | 79 |
+| **Psicología** | 1 · Fundamentos de la clínica | inicial | 23 | 35 |
+|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 28 | 70 |
+|  | 3 · Técnica psicodinámica y psicoanálisis contemporáneo | avanzado | 33 | 84 |
+|  | 4 · Psicología forense | muy avanzado | 31 | 80 |
+| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 37 | 65 |
+|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 27 | 63 |
+|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 41 | 93 |
+|  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 45 | 79 |
+| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 25 | 44 |
+|  | 2 · Ideologías modernas: liberalismo, conservadurismo, socialismo y anarquismo | intermedio | 39 | 54 |
+|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 31 | 65 |
+|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 69 |
+| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 20 | 38 |
+|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 20 | 52 |
+|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 24 | 72 |
+|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 24 | 81 |
+| **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 19 | 45 |
+|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 23 | 66 |
+|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 26 | 87 |
+|  | 4 · Latinoamérica, Colombia hoy y la teoría literaria | muy avanzado | 27 | 91 |
+| **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 30 | 66 |
+|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 30 | 52 |
+|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 24 | 59 |
+|  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 24 | 73 |
+| **Programación** | 1 · Fundamentos de computación | inicial | 23 | 82 |
+|  | 2 · La web: HTML, CSS y JavaScript | intermedio | 25 | 91 |
+|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 20 | 99 |
+|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 30 | 110 |
+| **Portugués** | 1 · A1-A2 desde el español | inicial | 22 | 59 |
+|  | 2 · B1: gramática completa y escucha diaria | intermedio | 20 | 66 |
+|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 18 | 77 |
+|  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 18 | 64 |
 
 Están en `web/rutas/*.md`: puedes corregirlas ahí mismo. Programación es ingeniería de software (CS50, la web, algoritmos, Rust y Tauri); el análisis de datos y los modelos están en CBS.
 

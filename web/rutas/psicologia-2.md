@@ -12,6 +12,7 @@ Freud va en la edición de Amorrortu (trad. José Luis Etcheverry), la de refere
 ## Módulo 1 · Un mapa antes de entrar
 objetivo: Tener los conceptos centrales y una biografía de referencia.
 - [libro] Diccionario de psicoanálisis — consulta las entradas a medida que lees · 2 h · autor: Jean Laplanche y Jean-Bertrand Pontalis · ed: Paidós
+- [libro] Leer a Freud — guía de lectura: lee el capítulo de cada obra antes y después de leerla en Amorrortu · 3 h · autor: Jean-Michel Quinodoz · ed: Biblioteca Nueva
 - [libro] Conferencias de introducción al psicoanálisis — conferencias 1 a 4 (los actos fallidos) · 4 h · autor: Sigmund Freud · ed: Amorrortu, Obras completas t. 15
 - [repaso] inconsciente, represión, acto fallido, formación de compromiso, sobredeterminación
 

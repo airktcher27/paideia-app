@@ -7,7 +7,7 @@ objetivo: Recorrer la gran novela europea del siglo XX, del modernismo a Kundera
 requiere: Literatura 2 · La novela rusa: Dostoievski y Tolstói
 fuente: Paideia · armada por Claude (dic 2026)
 
-Casi todo está en tu biblioteca: Hesse, Mann, Camus, Sartre, Kundera, Orwell y Bradbury. Si vas en paralelo con Filosofía 3, lee El extranjero y La náusea junto con El mito de Sísifo.
+Casi todo está en tu biblioteca: Hesse, Mann, Camus, Sartre, Kundera y Orwell. Joyce y Natalia Ginzburg completan el mapa: el modernismo en inglés y una de las grandes prosistas europeas del siglo. Si vas en paralelo con Filosofía 3, lee El extranjero y La náusea junto con El mito de Sísifo.
 
 ## Módulo 1 · Hesse: el yo dividido
 objetivo: Leer las novelas de formación de Hesse.
@@ -18,10 +18,11 @@ objetivo: Leer las novelas de formación de Hesse.
 
 ## Módulo 2 · Modernismo: el tiempo y la conciencia
 objetivo: Ver cómo la novela se mete dentro de la mente.
+- [libro] Dublineses — «Arabia», «Eveline» y «Los muertos» · 4 h · autor: James Joyce · ed: Lumen o Alianza
 - [libro] La señora Dalloway · 6 h · autor: Virginia Woolf · ed: Lumen
 - [libro] Por el camino de Swann — «Combray» · 8 h · autor: Marcel Proust · ed: Alianza · opcional
 - [repaso] flujo de conciencia, memoria involuntaria, tiempo subjetivo, monólogo interior
-- [control] ¿Cómo maneja Woolf el tiempo en un solo día de junio?
+- [control] ¿Qué es la epifanía de Joyce y cómo maneja Woolf el tiempo en un solo día de junio?
 
 ## Módulo 3 · La montaña mágica
 objetivo: Leer la gran novela de ideas.
@@ -31,17 +32,19 @@ objetivo: Leer la gran novela de ideas.
 
 ## Módulo 4 · El absurdo y la náusea
 objetivo: Leer la novela existencialista.
-- [libro] El proceso · 6 h · autor: Franz Kafka
+- [libro] El proceso · 6 h · autor: Franz Kafka · opcional
 - [libro] El extranjero · 3 h · autor: Albert Camus · ed: Penguin Random House · isbn:9788466388153
 - [libro] La náusea · 6 h · autor: Jean-Paul Sartre · ed: Alianza (trad. María Teresa Gallego Urrutia) · isbn:9791370090791
 - [control] ¿Por qué condenan realmente a Meursault?
 
-## Módulo 5 · Distopías
-objetivo: Leer las grandes advertencias sobre el poder.
+## Módulo 5 · Totalitarismo y vida privada
+objetivo: Leer el poder total desde la distopía y desde la memoria de una familia.
 - [libro] 1984 · 8 h · autor: George Orwell · ed: Austral · isbn:9786287624115
-- [libro] Fahrenheit 451 · 4 h · autor: Ray Bradbury · ed: Plaza & Janés
-- [repaso] Gran Hermano, neolengua, doblepensar, policía del pensamiento, censura
-- [control] Compara el control por la vigilancia (Orwell) con el control por el entretenimiento (Bradbury): ¿cuál se parece más a hoy?
+- [libro] Léxico familiar · 5 h · autor: Natalia Ginzburg · ed: Acantilado
+- [libro] Memorias de Adriano · 8 h · autor: Marguerite Yourcenar · ed: Edhasa · opcional
+- [libro] Fahrenheit 451 — no es europea, pero dialoga con Orwell · 4 h · autor: Ray Bradbury · ed: Plaza & Janés · opcional
+- [repaso] Gran Hermano, neolengua, doblepensar, policía del pensamiento, fascismo cotidiano, memoria familiar
+- [control] Orwell imagina el totalitarismo desde arriba y Ginzburg lo cuenta desde una mesa familiar: ¿qué ve cada uno que el otro no?
 
 ## Módulo 6 · Kundera: la novela que piensa
 objetivo: Ver cómo Kundera convierte la novela en ensayo.

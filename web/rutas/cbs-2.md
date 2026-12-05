@@ -14,8 +14,10 @@ objetivo: Implementar un modelo de aprendizaje asociativo, simularlo y ajustarlo
 - [libro] Computational Modeling of Cognition and Behavior — capítulos 1 a 3 · 5 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
 - [curso] Neuromatch Academy, Model Types (W1D1) — tutoriales 1 a 3: modelos "qué", "cómo" y "por qué" · 3 h · url:https://compneuro.neuromatch.io/tutorials/W1D1_ModelTypes/student/W1D1_Tutorial1.html · idioma: inglés
 - [actividad] Juega con el simulador de Rescorla-Wagner antes de programarlo: adquisición, bloqueo, sobreexpectativa e inhibición · 30 min · lección: rescorla-wagner
+- [paper] Daw (2011), Trial-by-trial data analysis using computational models — en Decision Making, Affect, and Learning (Oxford University Press); el tutorial que casi todos los laboratorios dan primero · 3 h · idioma: inglés
 - [notebook] Implementa Rescorla-Wagner en Python: simula adquisición, extinción y bloqueo de Kamin · 3 h · cuaderno: rescorla-wagner
 - [ejercicio] Ajusta la tasa de aprendizaje (alfa) a datos simulados por máxima verosimilitud y comprueba que la recuperas · 3 h · cuaderno: ajuste-alfa
+- [libro] Computational Modeling of Cognition and Behavior — capítulos sobre estimación por máxima verosimilitud · 5 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
 - [repaso] error de predicción, tasa de aprendizaje, bloqueo, extinción, recuperación de parámetros
 - [control] ¿Por qué el modelo predice el bloqueo de Kamin y qué no puede explicar?
 
@@ -34,13 +36,20 @@ objetivo: Modelar a la vez tiempos de reacción y aciertos.
 - [repaso] tasa de deriva, umbral, tiempo no decisional, intercambio velocidad-precisión
 - [control] ¿Qué parámetro cambiarías para modelar a alguien que prioriza la precisión sobre la velocidad?
 
-## Módulo 4 · Decisión bajo riesgo
-objetivo: Conocer la teoría prospectiva y sus parámetros.
-- [paper] Kahneman y Tversky (1979), Prospect theory: an analysis of decision under risk — Econometrica · 3 h · doi:10.2307/1914185 · idioma: inglés
-- [libro] Pensar rápido, pensar despacio — partes III y IV · 8 h · autor: Daniel Kahneman · ed: Debate · opcional
-- [repaso] aversión a la pérdida, punto de referencia, ponderación de probabilidades, efecto marco
-- [control] ¿Por qué la teoría prospectiva predice que la gente rechaza apuestas justas?
+## Módulo 4 · Comparar y falsar modelos
+objetivo: Saber cuándo un modelo gana de verdad y cuándo solo ajusta mejor.
+- [paper] Palminteri, Wyart y Koechlin (2017), The importance of falsification in computational cognitive modeling — Trends in Cognitive Sciences · 2 h · doi:10.1016/j.tics.2017.03.011 · idioma: inglés
+- [libro] Computational Modeling of Cognition and Behavior — capítulos sobre comparación de modelos · 4 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
+- [repaso] AIC, BIC, recuperación de modelos, matriz de confusión de modelos, falsación, simulación posterior
+- [control] ¿Por qué un modelo con mejor BIC puede seguir siendo falso según Palminteri y colegas?
 
 ## Módulo 5 · Proyecto
 objetivo: Comparar modelos con datos simulados.
 - [proyecto] Simula datos de un bandido con dos modelos distintos (Q-learning con y sin perseveración), ajústalos y compáralos con AIC o BIC: ¿recuperas el modelo verdadero? · 10 h
+
+## Módulo 6 · Decisión bajo riesgo (opcional)
+objetivo: Conocer la teoría prospectiva y sus parámetros.
+- [libro] Pensar rápido, pensar despacio — partes III y IV, primero, como entrada · 8 h · autor: Daniel Kahneman · ed: Debate · opcional
+- [paper] Kahneman y Tversky (1979), Prospect theory: an analysis of decision under risk — Econometrica · 3 h · doi:10.2307/1914185 · opcional · idioma: inglés
+- [repaso] aversión a la pérdida, punto de referencia, ponderación de probabilidades, efecto marco
+- [control] ¿Por qué la teoría prospectiva predice que la gente rechaza apuestas justas?

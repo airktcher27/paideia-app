@@ -25,7 +25,7 @@ objetivo: Conocer al hombre del subsuelo y la polifonía.
 
 ## Módulo 3 · Crimen y castigo y la casa muerta
 objetivo: Seguir la caída y la posible redención de Raskólnikov, y ver de dónde salió: el presidio.
-- [libro] Crimen y castigo — ya la leíste; relee el epílogo · 20 h · autor: Fiódor Dostoievski · ed: Alianza (trad. Juan López-Morillas) · isbn:9788420665658
+- [libro] Crimen y castigo — ya la leíste; relee el epílogo · 2 h · autor: Fiódor Dostoievski · ed: Alianza (trad. Juan López-Morillas) · isbn:9788420665658
 - [libro] Memorias de la casa muerta · 10 h · autor: Fiódor Dostoievski · ed: Alba · isbn:9788490652763
 - [actividad] Ficha literaria con la teoría del "hombre extraordinario" de Raskólnikov · 1 h
 - [control] ¿Qué papel cumple Sonia en la transformación de Raskólnikov?
@@ -44,7 +44,8 @@ objetivo: Leer la gran novela de Tolstói con calma.
 
 ## Módulo 6 · Cierre y comparación
 objetivo: Comparar a los dos autores con un argumento propio.
-- [libro] Los hermanos Karamázov — completa · 30 h · autor: Fiódor Dostoievski
+- [capítulo] Los hermanos Karamázov — libro V, «Pro y contra», con «La rebelión» y «El Gran Inquisidor», en traducción directa del ruso (la de Augusto Vidal en Cátedra es la más usada) · 3 h · autor: Fiódor Dostoievski
+- [libro] Los hermanos Karamázov — completa, en la misma traducción · 30 h · autor: Fiódor Dostoievski · opcional
 - [libro] Tolstói o Dostoievski · 6 h · autor: George Steiner · ed: Siruela · opcional
 - [proyecto] Ensayo de 1000 palabras: ¿qué ve Dostoievski que Tolstói no, y al revés? · 4 h
 - [control] ¿Qué le reprocha el Gran Inquisidor a Cristo sobre la libertad humana?

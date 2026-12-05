@@ -11,16 +11,16 @@ La columna es tu Historia del siglo XX de Hobsbawm (Crítica). Cada módulo la p
 
 ## Módulo 1 · 1914: cómo empezó todo
 objetivo: Entender el estallido de la Gran Guerra sin culpables fáciles.
-- [libro] Sonámbulos: cómo Europa fue a la guerra en 1914 · 14 h · autor: Christopher Clark · ed: Galaxia Gutenberg
+- [libro] Sonámbulos: cómo Europa fue a la guerra en 1914 — parte III, la crisis de julio; el resto si te engancha · 7 h · autor: Christopher Clark · ed: Galaxia Gutenberg
 - [repaso] crisis de julio, sistema de alianzas, guerra de trincheras, Versalles
 - [control] ¿En qué difiere la explicación de Clark sobre 1914 de las que culpan a un solo país?
 
 ## Módulo 2 · La era de las catástrofes, 1914-1945
 objetivo: Leer la primera parte de Hobsbawm.
 - [libro] Historia del siglo XX — parte primera, «La era de las catástrofes» · 8 h · autor: Eric Hobsbawm · ed: Crítica · isbn:9786079377458
-- [libro] La Alemania de Weimar: promesa y tragedia · 8 h · autor: Eric D. Weitz · ed: Turner
+- [libro] La Alemania de Weimar: promesa y tragedia · 8 h · autor: Eric D. Weitz · ed: Turner · opcional
 - [repaso] Revolución rusa, Gran Depresión, fascismo, República de Weimar, Frente Popular, guerra total
-- [control] ¿Por qué cayó la República de Weimar según Weitz?
+- [control] ¿Qué condiciones de la «era de las catástrofes» explican el ascenso del fascismo según Hobsbawm?
 
 ## Módulo 3 · Totalitarismos y violencia de masas
 objetivo: Mirar de frente los crímenes del siglo.
@@ -32,14 +32,15 @@ objetivo: Mirar de frente los crímenes del siglo.
 ## Módulo 4 · Edad de oro y Guerra Fría
 objetivo: Leer la segunda parte de Hobsbawm y el bloque del Este.
 - [libro] Historia del siglo XX — parte segunda, «La edad de oro» · 6 h · autor: Eric Hobsbawm · ed: Crítica · isbn:9786079377458
-- [libro] El telón de acero: la destrucción de Europa del Este, 1944-1956 · 12 h · autor: Anne Applebaum · ed: Debate
+- [libro] La Guerra Fría: una historia mundial — capítulos sobre América Latina, Asia y África · 8 h · autor: Odd Arne Westad · ed: Galaxia Gutenberg
+- [libro] El telón de acero: la destrucción de Europa del Este, 1944-1956 · 12 h · autor: Anne Applebaum · ed: Debate · opcional
 - [repaso] Estado de bienestar, descolonización, Guerra Fría, sovietización, 1968
-- [control] ¿Cómo describe Applebaum la toma del poder comunista en Europa del Este?
+- [control] ¿Por qué dice Westad que la Guerra Fría fue «fría» en Europa pero caliente en el Tercer Mundo?
 
 ## Módulo 5 · Posguerra y derrumbe
 objetivo: Cerrar el siglo con Hobsbawm y Judt.
 - [libro] Historia del siglo XX — parte tercera, «El derrumbamiento» · 6 h · autor: Eric Hobsbawm · ed: Crítica · isbn:9786079377458
-- [libro] Postguerra: una historia de Europa desde 1945 — partes I y IV · 14 h · autor: Tony Judt · ed: Taurus
+- [libro] Postguerra: una historia de Europa desde 1945 — parte IV y el epílogo · 7 h · autor: Tony Judt · ed: Taurus
 - [libro] Sobre el olvidado siglo XX — el ensayo sobre Hobsbawm · 1 h · autor: Tony Judt · ed: Taurus
 - [repaso] siglo XX corto, crisis del petróleo, neoliberalismo, 1989, caída de la URSS
 - [control] ¿Qué le critica Judt a Hobsbawm y qué le reconoce?

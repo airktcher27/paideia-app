@@ -25,7 +25,7 @@ objetivo: Entender la estadística básica sin recetas.
 
 ## Módulo 3 · Estadística como modelado
 objetivo: Pensar en modelos generativos antes que en pruebas sueltas.
-- [video] Statistical Rethinking 2023 — clases 1 a 4 (The Golem of Prague a Categories & Curves) · 6 h · autor: Richard McElreath · idioma: inglés
+- [video] Statistical Rethinking 2025 — clases 1 a 4, con el material del curso en GitHub · 6 h · autor: Richard McElreath · url:https://github.com/rmcelreath/stat_rethinking_2025 · idioma: inglés
 - [libro] Statistical Rethinking, 2.ª ed. — capítulos 1 a 4, si quieres profundizar · 6 h · autor: Richard McElreath · opcional · idioma: inglés
 - [ejercicio] Simula datos de un experimento de dos condiciones con un efecto conocido y comprueba si tu análisis lo recupera · 2 h
 - [repaso] modelo generativo, distribución posterior, verosimilitud, confusor, DAG

@@ -10,7 +10,8 @@ Primera de cuatro partes. El hilo es el problema de la legitimidad: por qué obe
 
 ## Módulo 1 · Mapa
 objetivo: Tener los conceptos básicos antes de los clásicos.
-- [libro] Political Philosophy: A Very Short Introduction · 3 h · autor: David Miller · ed: Oxford University Press · idioma: inglés
+- [libro] Filosofía política contemporánea: una introducción — capítulo 1, como mapa en español; el resto se lee en la parte 3 · 2 h · autor: Will Kymlicka · ed: Ariel
+- [libro] Political Philosophy: A Very Short Introduction · 3 h · autor: David Miller · ed: Oxford University Press · idioma: inglés · opcional
 - [repaso] poder, autoridad, legitimidad, Estado, soberanía, justicia, libertad negativa, libertad positiva
 - [control] ¿Qué diferencia hay entre poder y autoridad?
 
@@ -42,6 +43,13 @@ objetivo: Ver los argumentos clásicos a favor de la libertad individual y sus l
 - [repaso] principio del daño, tiranía de la mayoría, individualismo, asociaciones civiles
 - [control] ¿Qué entiende Mill por principio del daño y qué problemas tiene?
 
-## Módulo 6 · Cierre
+## Módulo 6 · Legitimidad y libertad en el siglo XX
+objetivo: Leer los dos textos que fijaron cómo hablamos hoy de Estado y de libertad.
+- [libro] El político y el científico — «La política como vocación» · 3 h · autor: Max Weber · ed: Alianza
+- [capítulo] «Dos conceptos de libertad» — en Cuatro ensayos sobre la libertad · 2 h · autor: Isaiah Berlin · ed: Alianza
+- [repaso] monopolio de la violencia legítima, dominación tradicional, carismática y legal-racional, ética de la convicción, ética de la responsabilidad, libertad negativa, libertad positiva
+- [control] ¿Por qué Berlin desconfía de la libertad positiva aunque suene mejor?
+
+## Módulo 7 · Cierre
 objetivo: Tomar posición.
-- [proyecto] Ensayo de 800 palabras: ¿por qué deberíamos obedecer al Estado colombiano? Usa a dos autores de esta ruta · 4 h
+- [proyecto] Ensayo de 800 palabras: ¿por qué deberíamos obedecer al Estado colombiano? Usa a Weber y a otro autor de esta ruta · 4 h

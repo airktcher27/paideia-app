@@ -20,7 +20,7 @@ objetivo: Aprender a dibujar lo que ves y no lo que sabes.
 ## Módulo 2 · Líneas, elipses y cajas
 objetivo: Controlar el trazo y entender la construcción básica.
 - [curso] Drawabox, lección 1 — líneas, elipses, cajas · 6 h · url:https://drawabox.com · idioma: inglés
-- [dibujo] Reto de las 250 cajas, repartido en varias semanas · 10 h
+- [dibujo] Reto de las 250 cajas, repartido en varias semanas · 20 h
 - [repaso] fantasmeado, línea con confianza, elipse, eje menor, caja en perspectiva
 - [control] ¿Por qué el eje menor de una elipse coincide con el eje del cilindro?
 
@@ -43,10 +43,18 @@ objetivo: Sombrear formas básicas para que se lean como sólidos.
 objetivo: Empezar a leer la historia del arte como una historia de cómo se representa.
 - [libro] La historia del arte — capítulos 1 a 5 · 5 h · autor: E. H. Gombrich · ed: Phaidon
 - [libro] Modos de ver — ensayo 1 · 1 h · autor: John Berger · ed: Gustavo Gili
+- [web] Smarthistory — «The basics of art history» y el arte precolombino de los Andes, para no mirar solo a Europa · 2 h · url:https://smarthistory.org · idioma: inglés
 - [actividad] Mirada lenta: 10 minutos frente a una obra de The Met (Open Access) con notas, y solo después lee su contexto · 20 min · url:https://www.metmuseum.org/art/collection
+- [actividad] Visita un museo (en Bogotá, el Museo del Oro o la colección del Banco de la República) y dibuja tres piezas en 10 minutos cada una · 2 h
 - [control] ¿Por qué Gombrich dice que los egipcios dibujaban lo que sabían y no lo que veían?
 
-## Módulo 6 · Proyecto
+## Módulo 6 · Formas orgánicas y contornos
+objetivo: Llevar la construcción de cajas a formas blandas que se leen en tres dimensiones.
+- [curso] Drawabox, lección 2 — flechas, formas orgánicas con contornos, texturas y disecciones · 10 h · url:https://drawabox.com/lesson/2 · idioma: inglés
+- [repaso] línea de contorno, forma orgánica, intersección de formas, textura implícita, sombra proyectada
+- [control] ¿Por qué una línea de contorno mal curvada aplana la forma en lugar de darle volumen?
+
+## Módulo 7 · Proyecto
 objetivo: Juntar línea, perspectiva y volumen en una pieza.
 - [proyecto] Interior completo de un lugar que conozcas (tu cuarto, la biblioteca de la UNAL): perspectiva de dos puntos, objetos construidos y luz de una ventana · 4 h
 - [actividad] Compara tu primer dibujo de contorno con este: escribe tres cosas que ves distinto · 20 min

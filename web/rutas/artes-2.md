@@ -20,7 +20,8 @@ objetivo: Capturar el movimiento de un cuerpo en segundos.
 ## Módulo 2 · Proporción y maniquí
 objetivo: Construir una figura con volúmenes simples sobre el gesto.
 - [libro] Figure Drawing for All It's Worth — capítulos sobre proporciones y el maniquí · 6 h · autor: Andrew Loomis · ed: Titan Books · idioma: inglés
-- [curso] Drawabox, lecciones 2 y 3 — formas orgánicas y construcción · 8 h · url:https://drawabox.com · idioma: inglés
+- [libro] Figure Drawing: Design and Invention — como alternativa más moderna a Loomis para el maniquí y el ritmo · 6 h · autor: Michael Hampton · idioma: inglés · opcional
+- [actividad] Una sesión al mes de dibujo del natural con modelo en vivo (pregunta en la facultad de Artes o en un taller de croquis) · 2 h
 - [dibujo] Figura de 10 minutos con proporciones a partir de una foto · 10 min
 - [repaso] canon de cabezas, maniquí, caja torácica, pelvis, escorzo
 - [control] ¿Cuántas cabezas mide una figura adulta en el canon clásico y cuándo conviene romperlo?
@@ -50,9 +51,14 @@ objetivo: Dejar de esconder las manos.
 ## Módulo 6 · Mirar: de la Edad Media al Renacimiento
 objetivo: Ver cómo el Renacimiento conquista el cuerpo y el espacio.
 - [libro] La historia del arte — capítulos 6 a 15 · 8 h · autor: E. H. Gombrich · ed: Phaidon
+- [web] Smarthistory — el arte colonial de los virreinatos andinos: la otra cara del mismo periodo · 2 h · url:https://smarthistory.org · idioma: inglés
 - [ejercicio] Copia de un dibujo de Leonardo o Miguel Ángel de una colección de dominio público · 1 h
 - [control] ¿Qué aprendiste copiando que no habrías visto solo mirando?
 
-## Módulo 7 · Proyecto
+## Módulo 7 · Primer contacto con la estilización (opcional)
+objetivo: Ver desde temprano cómo se simplifica lo que estás aprendiendo a construir.
+- [libro] Mastering Manga with Mark Crilley · 4 h · autor: Mark Crilley · ed: IMPACT · idioma: inglés · opcional
+
+## Módulo 8 · Proyecto
 objetivo: Juntar gesto, anatomía y cabeza en una figura terminada.
 - [proyecto] Tres figuras de cuerpo entero en poses distintas, con cabeza y manos resueltas, a partir de referencias · 5 h

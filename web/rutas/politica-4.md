@@ -3,11 +3,11 @@
 serie: Política
 parte: 4
 nivel: muy avanzado
-objetivo: Combinar antropología, economía política y teoría crítica para pensar el Estado, la burocracia, los comunes y la autonomía, y sostener una posición propia frente a la neorreacción y el realismo capitalista.
+objetivo: Combinar antropología, economía política y teoría crítica para pensar el Estado, la burocracia, los comunes y la autonomía, contrastarlas con el liberalismo de mercado y el conservadurismo actual, y sostener una posición propia.
 requiere: Política 3 · Teoría política contemporánea: justicia, hegemonía y lo político
 fuente: Paideia · armada por Claude (dic 2026)
 
-Muchos de estos libros ya están en tu biblioteca (Graeber, Fisher, Land, Fernández Liria). La ruta los pone a conversar con Scott, Ostrom, Bourdieu y Federici.
+Graeber está en tu biblioteca; Fisher, Land y Fernández Liria se leen en Filosofía 4. Aquí Scott, Ostrom, Bourdieu y Federici conversan con sus críticos más fuertes: Hayek y el conservadurismo contemporáneo.
 
 ## Módulo 1 · Ver como un Estado
 objetivo: Entender cómo el Estado simplifica la realidad para gobernarla.
@@ -35,13 +35,13 @@ objetivo: Ver la otra cara de la acumulación originaria.
 - [repaso] acumulación primitiva, cercamientos, caza de brujas, trabajo reproductivo
 - [control] ¿Qué agrega Federici a la explicación de Marx sobre la acumulación originaria?
 
-## Módulo 5 · Realismo capitalista y salida
-objetivo: Poner a dialogar a Fisher, Land y Fernández Liria.
-- [libro] Realismo capitalista — relectura política · 2 h · autor: Mark Fisher · ed: Caja Negra · isbn:9789586657297
-- [libro] La ilustración oscura · 3 h · autor: Nick Land · ed: Materia Oscura · isbn:9788412377521
-- [libro] Contra la Ilustración oscura · 3 h · autor: Carlos Fernández Liria · ed: Arpa · isbn:9791387833367
-- [repaso] realismo capitalista, leninismo de think tanks, neorreacción, salida, voz
-- [control] ¿Por qué Fisher pensaría que la «salida» de Land confirma el realismo capitalista?
+## Módulo 5 · El contrapeso: mercado y tradición
+objetivo: Leer las críticas más fuertes al Estado planificador y al liberalismo progresista desde la otra vereda.
+- [artículo] Hayek (1945), «El uso del conocimiento en la sociedad» — American Economic Review; el argumento del conocimiento disperso · 1 h · autor: Friedrich A. Hayek
+- [libro] Camino de servidumbre — capítulos sobre planificación y Estado de derecho · 4 h · autor: Friedrich A. Hayek · ed: Alianza
+- [libro] ¿Por qué ha fracasado el liberalismo? · 6 h · autor: Patrick J. Deneen · ed: Rialp
+- [repaso] conocimiento disperso, sistema de precios, orden espontáneo, Estado de derecho, posliberalismo, comunidad
+- [control] Scott y Hayek desconfían de la planificación desde lados opuestos: ¿en qué coinciden y en qué no?
 
 ## Módulo 6 · Municipalismo y autonomía
 objetivo: Conocer propuestas concretas de autonomía política.

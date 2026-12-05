@@ -21,14 +21,17 @@ objetivo: Leer y discutir textos de opinión.
 - [control] Escribe 200 palabras respondiendo a una columna de opinión.
 
 ## Módulo 3 · El Celpe-Bras
-objetivo: Conocer el examen oficial y su formato.
+objetivo: Conocer el examen oficial y su formato, y practicar con un libro pensado para él.
+- [libro] Estação Brasil: português para estrangeiros — unidades a elección, con sus tareas al estilo del examen · 10 h · autor: Ana Cecília Cossi Bizon y Elizabeth Fontão · idioma: portugués
+- [web] Acervo Celpe-Bras de la UFRGS — pruebas anteriores, elementos provocadores de la parte oral y documentos públicos del examen · 1 h · url:https://www.ufrgs.br/acervocelpebras/ · idioma: portugués
 - [web] Celpe-Bras, página oficial del Inep — formato, niveles y pruebas anteriores · 3 h · url:https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras · idioma: portugués
-- [ejercicio] Resuelve dos pruebas escritas anteriores del Celpe-Bras y pide a un nativo que las corrija · 6 h
-- [ejercicio] Simula la parte oral: 20 minutos de conversación sobre un elemento provocador (imagen o texto) · 1 h
+- [ejercicio] Resuelve dos pruebas escritas anteriores del Acervo y pide a un nativo que las corrija · 6 h
+- [ejercicio] Simula la parte oral: 20 minutos de conversación sobre un elemento provocador real del Acervo · 1 h
 - [control] ¿Qué evalúa el Celpe-Bras en la producción escrita además de la gramática?
 
 ## Módulo 4 · Literatura moderna
 objetivo: Leer a los grandes del siglo XX.
+- [libro] A hora da estrela — ahora sí, con el oído y el vocabulario de un B2 · 5 h · autor: Clarice Lispector · ed: Rocco · idioma: portugués
 - [libro] Capitães da Areia · 8 h · autor: Jorge Amado · ed: Companhia das Letras · idioma: portugués
 - [libro] A paixão segundo G.H. · 6 h · autor: Clarice Lispector · ed: Rocco · idioma: portugués
 - [libro] Grande sertão: veredas — las primeras 100 páginas, como desafío · 6 h · autor: João Guimarães Rosa · ed: Companhia das Letras · opcional · idioma: portugués

@@ -30,11 +30,13 @@ objetivo: Entender el habla coloquial y la variación regional.
 - [repaso] gírias: cara, mano, beleza, valeu, trampo, rolê, tipo assim
 - [control] ¿Qué diferencias de habla notaste entre personajes de distintas regiones o clases?
 
-## Módulo 4 · Leer novelas cortas
-objetivo: Leer una novela completa en portugués.
-- [libro] A hora da estrela · 5 h · autor: Clarice Lispector · ed: Rocco · idioma: portugués
+## Módulo 4 · Leer crônicas y una novela corta
+objetivo: Leer textos breves y coloquiales y luego una novela completa en portugués.
+- [libro] Crônicas de Luis Fernando Verissimo (por ejemplo, Comédias para se ler na escola): una por día durante tres semanas · 5 h · autor: Luis Fernando Verissimo · ed: Objetiva · idioma: portugués
+- [libro] Crônicas de Fernando Sabino o de Rubem Braga — cinco a elección · 3 h · idioma: portugués
 - [libro] Vidas secas · 5 h · autor: Graciliano Ramos · ed: Record · idioma: portugués
-- [control] ¿Cómo cambia la narración de A hora da estrela por la presencia del narrador Rodrigo S. M.?
+- [repaso] crônica, registro coloquial, ironía, discurso indirecto libre
+- [control] Resume en portugués una crônica de Verissimo y explica dónde está el chiste.
 
 ## Módulo 5 · Hablar
 objetivo: Conversar 20 minutos sin pasarte al español.

@@ -16,7 +16,7 @@ objetivo: Saber que la historia es una interpretación de fuentes, no una lista 
 
 ## Módulo 2 · Historia universal en grande
 objetivo: Recorrer la historia del mundo de una vez para tener el mapa.
-- [libro] Breve historia del mundo · 6 h · autor: Ernst H. Gombrich · ed: Península
+- [libro] Breve historia del mundo — escrita para jóvenes; útil solo si quieres un repaso ligero · 6 h · autor: Ernst H. Gombrich · ed: Península · opcional
 - [video] Crash Course World History — temporada 1 completa · 10 h · autor: John Green · idioma: inglés
 - [libro] Armas, gérmenes y acero — prólogo y parte I · 5 h · autor: Jared Diamond · ed: Debate · opcional
 - [actividad] En la Línea de tiempo de Paideia, marca 25 hechos que te parezcan clave entre el Neolítico y 1945 · 1 h
@@ -31,10 +31,11 @@ objetivo: Entender la conquista, la colonia y las independencias.
 
 ## Módulo 4 · Colombia
 objetivo: Tener una historia de Colombia de la colonia al siglo XXI.
-- [libro] Colombia, una nación a pesar de sí misma · 10 h · autor: David Bushnell · ed: Planeta
+- [libro] Historia mínima de Colombia — de corrido; es la columna de este módulo · 8 h · autor: Jorge Orlando Melo · ed: El Colegio de México y Turner
+- [libro] Colombia, una nación a pesar de sí misma — para contrastar con una mirada de fuera · 10 h · autor: David Bushnell · ed: Planeta · opcional
 - [libro] Colombia: país fragmentado, sociedad dividida — para profundizar en el siglo XX · 12 h · autor: Marco Palacios y Frank Safford · ed: Norma · opcional
 - [repaso] Nueva Granada, federalismo, Regeneración, Guerra de los Mil Días, hegemonía conservadora, Bogotazo, Frente Nacional, Constitución de 1991
-- [control] ¿Por qué Bushnell titula su libro «una nación a pesar de sí misma»?
+- [control] ¿Por qué dice Melo que solo a finales del siglo XX el territorio colombiano quedó cubierto por una ley, un mercado y un sistema político?
 
 ## Módulo 5 · Trabajar con fuentes
 objetivo: Leer un documento como lo haría un historiador.

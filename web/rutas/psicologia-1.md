@@ -23,7 +23,8 @@ objetivo: Conocer el debate entre factores comunes y tratamientos específicos.
 
 ## Módulo 3 · La entrevista clínica
 objetivo: Saber conducir una primera entrevista: escuchar, preguntar y cerrar.
-- [libro] La entrevista psiquiátrica en la práctica clínica — capítulos sobre la primera entrevista y la alianza · 6 h · autor: Roger MacKinnon, Robert Michels y Peter Buckley · ed: Ars Medica
+- [capítulo] «La entrevista psicológica» — en Temas de psicología: entrevista y grupos; el texto breve clásico de la entrevista con mirada psicodinámica · 3 h · autor: José Bleger · ed: Nueva Visión
+- [libro] La entrevista psiquiátrica en la práctica clínica — como consulta, los capítulos sobre la primera entrevista y la alianza · 6 h · autor: Roger MacKinnon, Robert Michels y Peter Buckley · ed: Ars Medica · opcional
 - [ejercicio] Juego de roles con un compañero: primera entrevista de 40 minutos con un caso inventado; graba solo tu voz y escúchala · 2 h
 - [repaso] encuadre, motivo de consulta, pregunta abierta, reflejo, clarificación, confrontación, cierre
 - [control] ¿Qué diferencia hay entre clarificar y confrontar en una entrevista?
@@ -43,6 +44,7 @@ objetivo: Conocer las reglas del ejercicio de la psicología en Colombia.
 
 ## Módulo 6 · Mapa de los enfoques
 objetivo: Conocer los grandes modelos para luego elegir con criterio.
-- [libro] Teorías de la personalidad o un manual equivalente — capítulos de psicoanálisis, humanismo y cognitivo-conductual · 6 h · autor: Jess Feist y Gregory J. Feist · ed: McGraw-Hill
+- [artículo] Shedler (2010), The efficacy of psychodynamic psychotherapy — American Psychologist; sobre todo los siete rasgos que distinguen la técnica psicodinámica · 1 h · doi:10.1037/a0018378 · idioma: inglés
+- [libro] Teorías de la personalidad — como consulta para los enfoques humanista y cognitivo-conductual · 4 h · autor: Jess Feist y Gregory J. Feist · ed: McGraw-Hill · opcional
 - [proyecto] Tabla comparativa de tres enfoques (psicodinámico, humanista, cognitivo-conductual): concepto de malestar, papel del terapeuta, técnicas y evidencia · 3 h
 - [control] ¿Qué es lo que más te atrae del enfoque psicodinámico y qué te genera dudas?
