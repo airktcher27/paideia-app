@@ -18,7 +18,7 @@ jobs:
     outputs:
       id: ${{ steps.release.outputs.id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,13 +37,13 @@ jobs:
         plataforma: [ubuntu-22.04, windows-latest]
     runs-on: ${{ matrix.plataforma }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Librerías de Linux
         if: startsWith(matrix.plataforma, 'ubuntu')
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: lts/*
           cache: npm
@@ -65,15 +65,19 @@ jobs:
       NDK_VERSION: "27.0.11902837"
       BUILD_TOOLS: "35.0.0"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
+      # El SDK de Android ya viene en el runner de GitHub ($ANDROID_HOME); solo se agregan NDK y build-tools.
       - name: NDK y build-tools
-        run: sdkmanager "ndk;${NDK_VERSION}" "build-tools;${BUILD_TOOLS}" "platforms;android-35"
-      - uses: actions/setup-node@v4
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;${NDK_VERSION}" "build-tools;${BUILD_TOOLS}" "platforms;android-35" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v5
         with:
           node-version: lts/*
           cache: npm
@@ -85,14 +89,10 @@ jobs:
           workspaces: "./src-tauri -> target"
       - run: npm ci
       - name: Proyecto Android
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.NDK_VERSION }}
         run: |
           npx tauri android init --ci
           npx tauri icon web/img/icono-1024.png
       - name: Compilar APK
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.NDK_VERSION }}
         run: npx tauri android build --apk --ci
       - name: Firmar y subir
         env:
