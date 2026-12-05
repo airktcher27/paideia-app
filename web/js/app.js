@@ -327,11 +327,13 @@ function abrirAjustes(enfocar) {
       <div class="dialogo-pie"><button class="boton" value="no">Cerrar</button><button class="boton primario" value="ok">Guardar</button></div>`,
     alAbrir: (f, dlg) => {
       let proveedor = "github";
+      f._proveedor = () => proveedor;
       if (enfocar === "sync") f.querySelector("#ajustes-sync").scrollIntoView();
       f.addEventListener("click", async (e) => {
-        const est = e.target.closest("[data-estilo]");
+        // Ojo: <html> también lleva data-estilo y data-tema; por eso se buscan solo dentro de sus botones.
+        const est = e.target.closest("button[data-estilo]");
         if (est) { estado.datos.ajustes.estilo = est.dataset.estilo; aplicarApariencia(); guardar(); f.querySelectorAll("[data-estilo]").forEach((b) => b.setAttribute("aria-pressed", String(b === est))); return; }
-        const t = e.target.closest("[data-tema]");
+        const t = e.target.closest("button[data-tema]");
         if (t) { try { localStorage.setItem(K_TEMA, t.dataset.tema); } catch {} aplicarApariencia(); f.querySelectorAll("[data-tema]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); return; }
         const pv = e.target.closest("[data-proveedor]");
         if (pv) { proveedor = pv.dataset.proveedor; f.querySelectorAll("[data-proveedor]").forEach((b) => b.setAttribute("aria-pressed", String(b === pv))); f.querySelector("[data-solo-forgejo]").classList.toggle("oculto", proveedor !== "forgejo"); return; }
@@ -377,8 +379,19 @@ function abrirAjustes(enfocar) {
         } catch (err) { toast(err.message || "No pude abrir el respaldo."); }
       });
     },
-    alEnviar: (f) => {
+    alEnviar: async (f) => {
       const d = estado.datos;
+      // Si escribió el token y tocó Guardar en vez de Conectar, también se conecta.
+      if (!sync.config && f.token?.value.trim()) {
+        try {
+          await sync.configurar({ usuario: f.usuario.value, repo: f.repo.value, token: f.token.value, proveedor: f._proveedor(), servidor: f.servidor?.value || "" });
+          toast("Conectado");
+        } catch (err) {
+          f.querySelector("#error-sync").textContent = err.message || String(err);
+          f.querySelector("#ajustes-sync").scrollIntoView({ block: "center" });
+          return false;
+        }
+      }
       d.ajustes.limiteActivas = Math.max(1, Number(f.limite.value) || 3);
       d.ajustes.nuevasPorDia = Math.max(0, Math.min(100, Number(f.nuevasPorDia.value) || 0));
       d.ajustes.retencion = Number(f.retencion.value) || 0.9;
