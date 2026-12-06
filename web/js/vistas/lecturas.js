@@ -3,7 +3,7 @@
 import { estado, escapar, guardar, pintar, preferencia, guardarPreferencia } from "../nucleo.js";
 import { abrirDialogo, toast } from "../ui.js";
 import { puedeAbrirArchivos, listarLecturas, abrirLectura, enAndroid, elegirCarpetaLecturas } from "../plataforma.js";
-import { emparejar, vincular, partesDeArchivo } from "../archivos.js";
+import { emparejar, vincular, partesDeArchivo, nfc, enEstructura } from "../archivos.js";
 
 export const carpetaLecturas = () => preferencia("carpetaLecturas", "");
 export const nombreCarpetaLecturas = () => preferencia("carpetaLecturasNombre", "") || carpetaLecturas();
@@ -49,7 +49,7 @@ export function abrirDialogoLecturas() {
         const q = e.target.closest("[data-desvincular]");
         if (!q) return;
         const r = d.recursos.find((x) => x.id === q.dataset.recurso);
-        if (r) { r.archivos = (r.archivos || []).filter((a) => a !== q.dataset.desvincular); r.editado = Date.now(); guardar(); }
+        if (r) { r.archivos = (r.archivos || []).filter((a) => nfc(a) !== nfc(q.dataset.desvincular)); r.editado = Date.now(); guardar(); }
         q.closest("li").remove();
         toast("Vínculo quitado. Vuelve a buscar para elegirle otro recurso.");
       });
@@ -80,14 +80,21 @@ export function abrirDialogoLecturas() {
       try { archivos = await listarLecturas(raiz); }
       catch (err) { caja.innerHTML = `<p class="error-form">${escapar(String(err?.message || err))}</p>`; return false; }
       if (!enAndroid()) guardarPreferencia("carpetaLecturas", raiz);
+      archivos = archivos.map(nfc);
+      for (const r of d.recursos) if (r.archivos?.length) { const u = [...new Set(r.archivos.map(nfc))]; if (u.length !== r.archivos.length || u.some((a, i) => a !== r.archivos[i])) r.archivos = u; }
       const res = emparejar(d, archivos);
       for (const x of res.nuevos) vincular(x.recurso, x.rel);
       guardar();
       const presentes = new Set(archivos);
-      const perdidos = d.recursos.flatMap((r) => (r.archivos || []).filter((a) => !presentes.has(a)));
+      const perdidos = d.recursos.flatMap((r) => (r.archivos || []).filter((a) => !presentes.has(a)).map((a) => [a, r]));
+      const fueraDeEstructura = archivos.length && !archivos.some(enEstructura);
       dudosos = res.dudosos;
       const vinculos = d.recursos.flatMap((r) => (r.archivos || []).filter((a) => presentes.has(a)).map((a) => [a, r])).sort((x, y) => x[0].localeCompare(y[0]));
-      caja.innerHTML = `<div class="aviso" style="margin-top:12px"><b>${archivos.length} archivos</b> en la carpeta · <b>${vinculos.length}</b> vinculados (${res.nuevos.length} ahora)${dudosos.length ? ` · <b>${dudosos.length}</b> para elegir a mano` : ""}${res.esperan.length ? ` · ${res.esperan.length} son de partes que aún no agregas: se vinculan cuando las agregues y vuelvas a buscar aquí` : ""}${perdidos.length ? ` · ${perdidos.length} vínculos apuntan a archivos que ya no están (¿los moviste o renombraste?)` : ""}.</div>
+      caja.innerHTML = `<div class="aviso" style="margin-top:12px"><b>${archivos.length} archivos</b> en la carpeta · <b>${vinculos.length}</b> vinculados (${res.nuevos.length} ahora)${dudosos.length ? ` · <b>${dudosos.length}</b> para elegir a mano` : ""}${res.esperan.length ? ` · ${res.esperan.length} son de partes que aún no agregas: se vinculan cuando las agregues y vuelvas a buscar aquí` : ""}.</div>
+        ${fueraDeEstructura ? `<p class="error-form" style="margin-top:10px">Esta carpeta no tiene subcarpetas «Área/Parte N». ¿Es la carpeta <b>Paideia</b>? Si elegiste otra (por ejemplo Lecturas), elige la de Paideia.</p>` : ""}
+        ${perdidos.length ? `<details open style="margin-top:10px"><summary class="enlace" style="cursor:pointer">${perdidos.length} vínculos apuntan a archivos que no están en esta carpeta</summary>
+          <p class="ayuda" style="margin:6px 0">Pasa si moviste o renombraste un archivo, o si en otro equipo elegiste otra carpeta. Quita los que no reconozcas.</p>
+          <ul class="ayuda" style="margin:0;padding-left:18px">${perdidos.map(([a, r]) => `<li>${escapar(a)} → <b>${escapar(r.titulo)}</b> <button type="button" class="enlace" data-desvincular="${escapar(a)}" data-recurso="${r.id}">quitar</button></li>`).join("")}</ul></details>` : ""}
         <details style="margin-top:10px"><summary class="enlace" style="cursor:pointer">Ver los ${vinculos.length} archivos vinculados y a qué recurso va cada uno</summary>
           <ul class="ayuda" style="margin:8px 0 0;padding-left:18px">${vinculos.map(([a, r]) => `<li>${escapar(a.split("/").pop())} → <b>${escapar(r.titulo)}</b> <button type="button" class="enlace" data-desvincular="${escapar(a)}" data-recurso="${r.id}">quitar</button></li>`).join("")}</ul></details>
         ${dudosos.length ? `<p class="ayuda" style="margin-top:12px">No supe con seguridad a qué recurso va cada uno de estos (suele pasar con traducciones). Elige el recurso o déjalo sin vincular:</p>

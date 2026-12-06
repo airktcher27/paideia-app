@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.webkit.MimeTypeMap
+import java.text.Normalizer
 import androidx.activity.result.ActivityResult
 import androidx.documentfile.provider.DocumentFile
 import app.tauri.annotation.ActivityCallback
@@ -34,6 +35,12 @@ class LecturasPlugin(private val activity: Activity) : Plugin(activity) {
     private val extensiones = setOf("pdf", "epub", "djvu", "mobi", "azw3", "cbz", "cbr", "fb2", "docx", "txt", "md", "html")
 
     private fun extension(nombre: String) = nombre.substringAfterLast('.', "").lowercase()
+
+    private fun nfc(s: String) = Normalizer.normalize(s, Normalizer.Form.NFC)
+
+    // Busca un hijo por nombre sin importar en qué forma Unicode vienen las tildes.
+    private fun hijo(dir: DocumentFile, nombre: String): DocumentFile? =
+        dir.findFile(nombre) ?: dir.listFiles().firstOrNull { nfc(it.name ?: "") == nfc(nombre) }
 
     private fun carpeta(raiz: String): DocumentFile? = DocumentFile.fromTreeUri(activity, Uri.parse(raiz))
 
@@ -102,7 +109,7 @@ class LecturasPlugin(private val activity: Activity) : Plugin(activity) {
         try {
             var f: DocumentFile = carpeta(args.raiz) ?: throw Exception("No tengo permiso para la carpeta de lecturas; elígela de nuevo")
             for (parte in args.relativa.split("/")) {
-                f = f.findFile(parte) ?: throw Exception("No encuentro el archivo; quizá lo moviste o le cambiaste el nombre")
+                f = hijo(f, parte) ?: throw Exception("No encuentro el archivo; quizá lo moviste o le cambiaste el nombre")
             }
             val nombre = f.name ?: ""
             if (!f.isFile || extension(nombre) !in extensiones) throw Exception("Ese archivo no se puede abrir desde Paideia")

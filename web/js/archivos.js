@@ -48,13 +48,16 @@ function recursosDeCarpeta(d, carpeta) {
   return d.recursos.filter((r) => ids.has(r.id));
 }
 
-export const yaVinculados = (d) => new Set(d.recursos.flatMap((r) => r.archivos || []));
+// Los nombres pueden venir con las tildes en dos formas Unicode (según el sistema): se comparan siempre en NFC.
+export const nfc = (s) => String(s || "").normalize("NFC");
+export const yaVinculados = (d) => new Set(d.recursos.flatMap((r) => (r.archivos || []).map(nfc)));
+export const enEstructura = (rel) => /^[^/]+\/Parte \d+\//.test(rel);
 
 // Vincula solo lo que es seguro y propone candidatos para el resto. No toca vínculos que ya existen.
 export function emparejar(d, archivos) {
   const tomados = yaVinculados(d);
   const nuevos = []; const dudosos = []; const esperan = [];
-  for (const rel of archivos) {
+  for (const rel of archivos.map(nfc)) {
     if (tomados.has(rel)) continue;
     const a = partesDeArchivo(rel);
     const cerca = recursosDeCarpeta(d, a.carpeta);
@@ -67,7 +70,8 @@ export function emparejar(d, archivos) {
       const delAutor = lista.filter((x) => x.autor);
       if (delAutor.length === 1) elegido = delAutor[0].r;
     }
-    if (elegido) { nuevos.push({ rel, recurso: elegido }); continue; }
+    // Fuera de la estructura Área/Parte N nada se vincula solo: puede ser otra lectura con un título parecido.
+    if (elegido && cerca.length) { nuevos.push({ rel, recurso: elegido }); continue; }
     const candidatos = lista.filter((x) => x.s > 0 || x.autor).sort((x, y) => (y.autor - x.autor) || (y.s - x.s)).map((x) => x.r);
     dudosos.push({ rel, candidatos, cerca });
   }
@@ -75,6 +79,6 @@ export function emparejar(d, archivos) {
 }
 
 export function vincular(r, rel) {
-  r.archivos = [...new Set([...(r.archivos || []), rel])];
+  r.archivos = [...new Set([...(r.archivos || []), rel].map(nfc))];
   r.editado = Date.now();
 }
