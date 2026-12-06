@@ -65,7 +65,7 @@ export function abrirDialogoLecturas() {
       const presentes = new Set(archivos);
       const perdidos = d.recursos.flatMap((r) => (r.archivos || []).filter((a) => !presentes.has(a)));
       dudosos = res.dudosos;
-      caja.innerHTML = `<div class="aviso" style="margin-top:12px"><b>${archivos.length} archivos</b> en la carpeta · <b>${res.nuevos.length}</b> vinculados ahora${dudosos.length ? ` · <b>${dudosos.length}</b> para elegir a mano` : ""}${perdidos.length ? ` · ${perdidos.length} vínculos apuntan a archivos que ya no están (¿los moviste o renombraste?)` : ""}.</div>
+      caja.innerHTML = `<div class="aviso" style="margin-top:12px"><b>${archivos.length} archivos</b> en la carpeta · <b>${res.nuevos.length}</b> vinculados ahora${dudosos.length ? ` · <b>${dudosos.length}</b> para elegir a mano` : ""}${res.esperan.length ? ` · ${res.esperan.length} son de partes que aún no agregas: se vinculan cuando las agregues y vuelvas a buscar aquí` : ""}${perdidos.length ? ` · ${perdidos.length} vínculos apuntan a archivos que ya no están (¿los moviste o renombraste?)` : ""}.</div>
         ${dudosos.length ? `<p class="ayuda" style="margin-top:12px">No supe con seguridad a qué recurso va cada uno de estos (suele pasar con traducciones). Elige el recurso o déjalo sin vincular:</p>
         <div class="lista-lecturas" style="display:grid;gap:10px;margin-top:8px">${dudosos.map((x) => {
           const a = partesDeArchivo(x.rel);

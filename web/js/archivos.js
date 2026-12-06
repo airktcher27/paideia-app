@@ -53,11 +53,13 @@ export const yaVinculados = (d) => new Set(d.recursos.flatMap((r) => r.archivos 
 // Vincula solo lo que es seguro y propone candidatos para el resto. No toca vínculos que ya existen.
 export function emparejar(d, archivos) {
   const tomados = yaVinculados(d);
-  const nuevos = []; const dudosos = [];
+  const nuevos = []; const dudosos = []; const esperan = [];
   for (const rel of archivos) {
     if (tomados.has(rel)) continue;
     const a = partesDeArchivo(rel);
     const cerca = recursosDeCarpeta(d, a.carpeta);
+    // Carpeta de una parte que todavía no agregaste: se vincula cuando la agregues y vuelvas a buscar.
+    if (!cerca.length && /\/Parte \d+$/.test(a.carpeta)) { esperan.push(rel); continue; }
     const lista = (cerca.length ? cerca : d.recursos).map((r) => ({ r, ...parecido(a, r) }));
     const buenos = lista.filter((x) => x.s >= 0.7 && (x.autor || !x.r.autor)).sort((x, y) => y.s - x.s);
     let elegido = buenos.length && (buenos.length === 1 || buenos[0].s > buenos[1].s) ? buenos[0].r : null;
@@ -69,7 +71,7 @@ export function emparejar(d, archivos) {
     const candidatos = lista.filter((x) => x.s > 0 || x.autor).sort((x, y) => (y.autor - x.autor) || (y.s - x.s)).map((x) => x.r);
     dudosos.push({ rel, candidatos, cerca });
   }
-  return { nuevos, dudosos };
+  return { nuevos, dudosos, esperan };
 }
 
 export function vincular(r, rel) {

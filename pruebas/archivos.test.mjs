@@ -30,4 +30,8 @@ assert.deepEqual(dudosos.map((x) => x.rel.split('/').pop()), ['Melanie Klein - N
 assert.match(dudosos[0].candidatos[0].autor, /Klein/);
 for (const x of nuevos) vincular(x.recurso, x.rel);
 assert.equal(emparejar(d, archivos).nuevos.length, 0, 'no vuelve a vincular lo ya vinculado');
+const d2 = M.datosIniciales();
+M.crearRutaDesde(d2, leerRutaMarkdown(readFileSync(new URL('../web/rutas/cbs-1.md', import.meta.url), 'utf8')).ruta, { semilla: 'cbs-1' });
+const r2 = emparejar(d2, ['CBS/Parte 1/Wes McKinney - Python for Data Analysis 3.ª ed..pdf', 'CBS/Parte 2/Daw 2011 Trial-by-trial data analysis using computational models.pdf']);
+assert.equal(r2.nuevos.length, 1); assert.equal(r2.dudosos.length, 0); assert.equal(r2.esperan.length, 1, 'la parte 2 aún no está');
 console.log('archivos: ok');
