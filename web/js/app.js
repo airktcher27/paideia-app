@@ -299,7 +299,7 @@ function abrirAjustes(enfocar) {
       <div class="ajustes-seccion"><h3>Rutas</h3>
         <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer libros y rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
         ${puedeAbrirArchivos() ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="lecturas">Archivos de lectura en este equipo</button></div>
-        <p class="ayuda">${carpetaLecturas() ? `Carpeta: ${escapar(nombreCarpetaLecturas())} · ${d.recursos.filter((r) => r.archivos?.length).length} recursos con archivo.` : "Elige la carpeta donde guardas los PDF y Paideia los abre desde cada recurso."}</p>` : ""}
+        <p class="ayuda">${carpetaLecturas() ? `Carpeta: ${escapar(nombreCarpetaLecturas())} · ${new Set(d.recursos.flatMap((r) => r.archivos || [])).size} archivos vinculados a ${d.recursos.filter((r) => r.archivos?.length).length} recursos.` : "Elige la carpeta donde guardas los PDF y Paideia los abre desde cada recurso."}</p>` : ""}
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
       <div class="ajustes-seccion"><h3>Repaso</h3>
