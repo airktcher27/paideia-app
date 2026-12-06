@@ -1,11 +1,12 @@
 // Archivos de lectura en el computador: elegir la carpeta, vincular cada archivo con su recurso y abrirlo.
-// Solo en la app de escritorio (Windows y Linux). La carpeta se guarda en cada equipo; los vínculos se sincronizan.
+// En la app nativa: escritorio (ruta escrita) y Android (carpeta elegida con el selector). La carpeta se guarda en cada equipo; los vínculos se sincronizan.
 import { estado, escapar, guardar, pintar, preferencia, guardarPreferencia } from "../nucleo.js";
 import { abrirDialogo, toast } from "../ui.js";
-import { puedeAbrirArchivos, listarLecturas, abrirLectura } from "../plataforma.js";
+import { puedeAbrirArchivos, listarLecturas, abrirLectura, enAndroid, elegirCarpetaLecturas } from "../plataforma.js";
 import { emparejar, vincular, partesDeArchivo } from "../archivos.js";
 
 export const carpetaLecturas = () => preferencia("carpetaLecturas", "");
+export const nombreCarpetaLecturas = () => preferencia("carpetaLecturasNombre", "") || carpetaLecturas();
 
 // Botones «Abrir archivo» para un recurso (vacío si no hay archivos o no estamos en el escritorio).
 export function botonesArchivo(r, { primario = true } = {}) {
@@ -29,18 +30,29 @@ document.addEventListener("click", async (e) => {
 }, true);
 
 export function abrirDialogoLecturas() {
-  if (!puedeAbrirArchivos()) { toast("Abrir archivos funciona en la app de escritorio (Windows y Linux)."); return; }
+  if (!puedeAbrirArchivos()) { toast("Abrir archivos funciona en la app nativa (Windows, Linux y Android)."); return; }
   const d = estado.datos;
   let dudosos = null; let raiz = carpetaLecturas();
   const titulo = (r) => `${r.titulo}${r.autor ? ` — ${r.autor}` : ""}`;
   abrirDialogo({
     ancho: true,
     html: `<div class="dialogo-cuerpo"><h2>Archivos de lectura</h2>
-      <p class="ayuda">Pega la ruta de la carpeta donde guardas los archivos de Paideia (por ejemplo <code>C:\\Users\\tu-usuario\\OneDrive\\Escritorio\\Lecturas\\Paideia</code>). Paideia vincula cada archivo con su recurso y desde la ruta, el paso o la ficha lo abres con tu lector de PDF. La carpeta se recuerda en este equipo; los vínculos llegan a tus otros equipos con la sincronización.</p>
-      <label class="campo"><span>Carpeta</span><input name="carpeta" value="${escapar(raiz)}" placeholder="C:\\…\\Lecturas\\Paideia" required></label>
+      ${enAndroid() ? `<p class="ayuda">Elige la carpeta donde están los archivos de Paideia en este celular (la misma <b>Paideia</b> que sincronizas con Syncthing, con sus subcarpetas Área/Parte N). Android te pedirá permiso una sola vez. Los vínculos llegan de tus otros equipos con la sincronización.</p>
+      <div class="botones-fila"><button type="button" class="boton" data-elegir-carpeta>Elegir carpeta</button><span class="ayuda" data-carpeta-elegida>${escapar(preferencia("carpetaLecturasNombre", "") || (raiz ? "Carpeta elegida" : "Ninguna todavía"))}</span></div>`
+      : `<p class="ayuda">Pega la ruta de la carpeta donde guardas los archivos de Paideia (por ejemplo <code>C:\\Users\\tu-usuario\\OneDrive\\Escritorio\\Lecturas\\Paideia</code>). Paideia vincula cada archivo con su recurso y desde la ruta, el paso o la ficha lo abres con tu lector de PDF. La carpeta se recuerda en este equipo; los vínculos llegan a tus otros equipos con la sincronización.</p>
+      <label class="campo"><span>Carpeta</span><input name="carpeta" value="${escapar(raiz)}" placeholder="C:\\…\\Lecturas\\Paideia" required></label>`}
       <div data-resultado></div></div>
       <div class="dialogo-pie"><button type="button" class="boton fantasma" value="cancelar" onclick="this.closest('dialog').close()">Cerrar</button>
         <button type="submit" class="boton primario" value="ok" data-boton-lecturas>Buscar archivos</button></div>`,
+    alAbrir: (form) => {
+      form.querySelector("[data-elegir-carpeta]")?.addEventListener("click", async () => {
+        try {
+          const r = await elegirCarpetaLecturas();
+          raiz = r.raiz; guardarPreferencia("carpetaLecturas", r.raiz); guardarPreferencia("carpetaLecturasNombre", r.nombre || "");
+          form.querySelector("[data-carpeta-elegida]").textContent = r.nombre || "Carpeta elegida";
+        } catch (err) { toast(String(err?.message || err)); }
+      });
+    },
     alEnviar: async (form) => {
       const caja = form.querySelector("[data-resultado]");
       const boton = form.querySelector("[data-boton-lecturas]");
@@ -54,11 +66,12 @@ export function abrirDialogoLecturas() {
         toast(n ? `${n} archivos vinculados a mano.` : "Listo.");
         return true;
       }
-      raiz = form.carpeta.value.trim().replace(/[\\/]+$/, "");
+      if (!enAndroid()) raiz = form.carpeta.value.trim().replace(/[\\/]+$/, "");
+      if (!raiz) { caja.innerHTML = `<p class="error-form">Primero elige la carpeta.</p>`; return false; }
       let archivos;
       try { archivos = await listarLecturas(raiz); }
       catch (err) { caja.innerHTML = `<p class="error-form">${escapar(String(err?.message || err))}</p>`; return false; }
-      guardarPreferencia("carpetaLecturas", raiz);
+      if (!enAndroid()) guardarPreferencia("carpetaLecturas", raiz);
       const res = emparejar(d, archivos);
       for (const x of res.nuevos) vincular(x.recurso, x.rel);
       guardar();

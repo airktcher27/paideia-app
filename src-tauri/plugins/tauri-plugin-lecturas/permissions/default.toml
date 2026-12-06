@@ -1,0 +1,3 @@
+[default]
+description = "Elegir la carpeta de lecturas, listar sus archivos y abrirlos."
+permissions = ["allow-elegir-carpeta", "allow-listar", "allow-abrir"]

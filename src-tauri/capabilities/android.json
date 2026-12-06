@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "android",
+  "description": "Archivos de lectura en Android: elegir la carpeta, listarla y abrir sus archivos",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": ["lecturas:default"]
+}

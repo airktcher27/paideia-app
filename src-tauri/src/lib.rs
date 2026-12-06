@@ -67,6 +67,10 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_http::init())
         .invoke_handler(tauri::generate_handler![listar_lecturas, abrir_lectura]);
+    #[cfg(target_os = "android")]
+    {
+        app = app.plugin(tauri_plugin_lecturas::init());
+    }
     #[cfg(desktop)]
     {
         app = app.plugin(tauri_plugin_updater::Builder::new().build()).plugin(tauri_plugin_process::init());

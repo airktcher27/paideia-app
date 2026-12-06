@@ -61,9 +61,16 @@ export async function buscarActualizacion() {
   }
 }
 
-// ---------- Archivos de lectura en el computador (solo app de escritorio) ----------
-// Comandos propios de Paideia en src-tauri/src/lib.rs: listar_lecturas y abrir_lectura.
+// ---------- Archivos de lectura (app nativa) ----------
+// Escritorio: comandos propios de Paideia en src-tauri/src/lib.rs (listar_lecturas, abrir_lectura), con la ruta de la carpeta.
+// Android: plugin «lecturas» (src-tauri/plugins/tauri-plugin-lecturas): la carpeta se elige con el selector del sistema
+// y se guarda como un permiso (una dirección content://), no como una ruta escrita.
 const invocar = (cmd, args) => tauri().core.invoke(cmd, args);
-export const puedeAbrirArchivos = () => !!tauri()?.core?.invoke && plataforma().so !== "Android";
-export const listarLecturas = (raiz) => invocar("listar_lecturas", { raiz });
-export const abrirLectura = (raiz, relativa) => invocar("abrir_lectura", { raiz, relativa });
+export const enAndroid = () => enTauri() && plataforma().so === "Android";
+export const puedeAbrirArchivos = () => !!tauri()?.core?.invoke;
+export const elegirCarpetaLecturas = () => invocar("plugin:lecturas|elegir_carpeta"); // → { raiz, nombre }
+export async function listarLecturas(raiz) {
+  if (enAndroid()) return (await invocar("plugin:lecturas|listar", { raiz })).archivos || [];
+  return invocar("listar_lecturas", { raiz });
+}
+export const abrirLectura = (raiz, relativa) => enAndroid() ? invocar("plugin:lecturas|abrir", { raiz, relativa }) : invocar("abrir_lectura", { raiz, relativa });
