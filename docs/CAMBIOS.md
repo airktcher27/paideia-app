@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.5.0 · 6 dic 2026
+- Psicología pasa de 4 a 10 partes: 3 relaciones objetales (Fairbairn, Winnicott, Balint, Bion, Bowlby, Kernberg, Ogden), 4 self, intersubjetividad y giro relacional (Kohut, Stolorow, Mitchell, Benjamin, Stern y el Grupo de Boston, mentalización, Wachtel), 5 el proceso psicoterapéutico psicodinámico, 6 modelos breves y para la personalidad (TLDP, ISTDP, TFP, MBT), 7 humanista, existencial y experiencial, 8 pareja, familia y grupos, 9 otros enfoques (breve) y 10 forense. Las partes 1 y 2 suman Hill, Norcross y Alexander, Anna Freud y Mitchell y Black.
+- Cada serie declara cuántas partes tiene; la vista de series muestra «parte n de N».
+- F11 alterna la pantalla completa en la app de escritorio (Esc la quita).
+
 ## 0.4.7 · 5 dic 2026
 - Archivos de lectura: lista de vínculos que apuntan a archivos que no están en la carpeta, con opción de quitarlos; aviso si la carpeta elegida no es la de Paideia; fuera de `Área/Parte N` nada se vincula solo; nombres comparados en NFC (también en Android al abrir).
 

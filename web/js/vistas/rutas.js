@@ -336,13 +336,13 @@ export async function abrirSemillas() {
   abrirDialogo({
     ancho: true,
     html: `<div class="dialogo-cuerpo"><h2>Rutas iniciales</h2>
-      <p class="ayuda" style="margin:0 0 12px">Nueve áreas, cada una en cuatro partes encadenadas: de principiante (1) a muy avanzado (4). Vienen marcadas las primeras partes; las demás puedes agregarlas ahora o cuando termines la anterior.</p>
+      <p class="ayuda" style="margin:0 0 12px">Nueve áreas, cada una en partes encadenadas de principiante a muy avanzado (cuatro por área; Psicología tiene diez). Vienen marcadas las primeras partes; las demás puedes agregarlas ahora o cuando termines la anterior.</p>
       ${antiguas.length ? `<div class="aviso" style="margin-bottom:12px"><label class="casilla" style="margin:0"><input type="checkbox" name="reemplazar" checked>
         Reemplazar ${antiguas.length === 1 ? "tu ruta" : `tus ${antiguas.length} rutas`} de la versión anterior (las que no tienen avance se borran; las que tienen avance se archivan con sus notas)</label></div>` : ""}
       ${series.map((area) => {
         const del = filas.filter((x) => x.s.area === area);
         const horas = del.reduce((n, x) => n + x.horas, 0);
-        return `<details class="serie-semillas" ${del.some((x) => !tiene(x.s.id)) ? "open" : ""}><summary><b>${escapar(del[0].s.serie)}</b> <span class="ayuda">· 4 partes · ~${horas} h</span></summary>
+        return `<details class="serie-semillas" ${del.some((x) => !tiene(x.s.id)) ? "open" : ""}><summary><b>${escapar(del[0].s.serie)}</b> <span class="ayuda">· ${del.length} partes · ~${horas} h</span></summary>
           <div class="lista-semillas">${del.map(fila).join("")}</div></details>`;
       }).join("")}</div>
       <div class="dialogo-pie"><button class="boton" value="no">Cancelar</button><button class="boton primario" value="ok">Importar</button></div>`,
@@ -375,7 +375,7 @@ export async function agregarSiguiente(r, estadoInicial = "por-empezar") {
   return ruta;
 }
 
-// Tarjeta «parte n de 4» con enlaces a la anterior y la siguiente.
+// Tarjeta «parte n de N» con enlaces a la anterior y la siguiente.
 function bloqueSerie(r) {
   const s = semillaPorId(r.semilla);
   if (!s) return "";
@@ -384,8 +384,8 @@ function bloqueSerie(r) {
   const sig = siguienteSemilla(s.id);
   const rAnt = ant && d.rutas.find((x) => x.semilla === ant.id);
   const rSig = sig && d.rutas.find((x) => x.semilla === sig.id);
-  return `<div class="serie-ruta"><span class="etiqueta">${escapar(s.serie)} · parte ${s.parte} de 4</span>
-    <div class="partes">${[1, 2, 3, 4].map((n) => {
+  return `<div class="serie-ruta"><span class="etiqueta">${escapar(s.serie)} · parte ${s.parte} de ${s.partes}</span>
+    <div class="partes">${Array.from({ length: s.partes }, (_, i) => i + 1).map((n) => {
       const x = d.rutas.find((y) => y.semilla === `${s.area}-${n}`);
       return `<${x ? `a href="#ruta/${x.id}"` : "span"} class="parte ${n === s.parte ? "actual" : ""} ${x?.estado === "terminada" ? "terminada" : ""} ${x ? "" : "falta"}" title="${x ? escapar(x.nombre) : "Todavía no la agregas"}">${n}</${x ? "a" : "span"}>`;
     }).join("")}</div>

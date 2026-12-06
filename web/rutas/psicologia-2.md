@@ -3,11 +3,11 @@
 serie: Psicología
 parte: 2
 nivel: intermedio
-objetivo: Leer a Freud a fondo, de los sueños a la segunda tópica y los escritos técnicos, y entrar a Melanie Klein y la teoría de las relaciones de objeto.
+objetivo: Leer a Freud a fondo, de los sueños a la segunda tópica y los escritos técnicos, ver la línea de Anna Freud y la psicología del yo, y entrar a Melanie Klein, la puerta de las relaciones objetales.
 requiere: Psicología 1 · Fundamentos de la clínica
 fuente: Paideia · armada por Claude (dic 2026)
 
-Freud va en la edición de Amorrortu (trad. José Luis Etcheverry), la de referencia en Latinoamérica. Ve en orden cronológico: así se ve cómo cambia la teoría.
+Freud va en la edición de Amorrortu (trad. José Luis Etcheverry), la de referencia en Latinoamérica. Ve en orden cronológico: así se ve cómo cambia la teoría. La parte 3 sigue con la escuela británica de relaciones objetales.
 
 ## Módulo 1 · Un mapa antes de entrar
 objetivo: Tener los conceptos centrales y una biografía de referencia.
@@ -46,7 +46,14 @@ objetivo: Ver cómo trabajaba Freud en el consultorio.
 - [repaso] transferencia, resistencia, reelaboración, atención parejamente flotante, abstinencia, neutralidad
 - [control] ¿Qué diferencia hay entre recordar y repetir en el tratamiento?
 
-## Módulo 6 · Melanie Klein y las relaciones de objeto
+## Módulo 6 · Anna Freud y la psicología del yo
+objetivo: Conocer la línea que sigue a Freud por el lado del yo y las defensas, y la polémica con Klein que dividió a la escuela británica.
+- [libro] El yo y los mecanismos de defensa — capítulos 1 a 5 y el de la identificación con el agresor · 5 h · autor: Anna Freud · ed: Paidós
+- [libro] Más allá de Freud: una historia del pensamiento psicoanalítico moderno — capítulos sobre la psicología del yo y sobre Klein; el mapa que acompaña también las partes 3 y 4 · 4 h · autor: Stephen A. Mitchell y Margaret J. Black · ed: Herder
+- [repaso] mecanismos de defensa, identificación con el agresor, psicología del yo, funciones autónomas del yo, controversias Freud-Klein, grupo independiente
+- [control] ¿En qué se diferenciaban Anna Freud y Melanie Klein sobre el análisis de niños y la transferencia?
+
+## Módulo 7 · Melanie Klein y las relaciones de objeto
 objetivo: Entender las posiciones y la identificación proyectiva.
 - [libro] Introducción a la obra de Melanie Klein — como mapa antes de los textos originales · 3 h · autor: Hanna Segal · ed: Paidós
 - [capítulo] «Notas sobre algunos mecanismos esquizoides» (1946) · 2 h · autor: Melanie Klein · ed: Paidós, Obras completas t. 3

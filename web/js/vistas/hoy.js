@@ -20,8 +20,8 @@ export function pintarHoy(raiz) {
 
   if (!d.rutas.length) {
     html += `<div class="tarjeta tarjeta-destacada"><p class="etiqueta">Para empezar</p>
-      <p class="titulo-paso">Paideia trae 36 rutas armadas para ti</p>
-      <p class="meta">Nueve áreas (CBS, psicología, filosofía, política, historia, literatura, artes, programación y portugués), cada una en cuatro partes de principiante a muy avanzado.</p>
+      <p class="titulo-paso">Paideia trae 42 rutas armadas para ti</p>
+      <p class="meta">Nueve áreas (CBS, psicología, filosofía, política, historia, literatura, artes, programación y portugués), cada una en partes de principiante a muy avanzado: cuatro por área y diez en psicología.</p>
       <div class="botones-fila" style="margin-top:14px"><button type="button" class="boton" data-accion="semillas">Ver e importar las rutas</button>
       <button type="button" class="boton fantasma" data-accion="importar">Importar una ruta en texto</button></div></div>`;
   } else if (primera) {

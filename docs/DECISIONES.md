@@ -2,6 +2,12 @@
 
 Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las más nuevas arriba.
 
+## Psicología en diez partes (dic 2026, v0.5.0)
+
+- **Psicología tiene 10 partes; las demás series siguen con 4.** Cuatro partes no alcanzaban para cubrir a fondo la clínica psicodinámica (Freud, Klein, relaciones objetales, self, intersubjetividad, Grupo de Boston, técnica, modelos breves y para la personalidad), la humanista y existencial, y la terapia de pareja, familia y grupos, más un panorama breve de otros enfoques y la especialización forense. Por eso cada serie declara cuántas partes tiene en `semillas.js`.
+- **Las partes 1 y 2 conservan su número** (el usuario ya las tenía agregadas y con archivos); la antigua parte 3 (técnica) pasa a ser la 5 y la forense, de la 4 a la 10. Los archivos de lectura de la antigua Parte 3 se mueven a su parte nueva.
+- **La parte 5 sigue el arco de un proceso real** (primeras entrevistas, formulación, alianza y rupturas, interpretación y transferencia, lenguaje terapéutico, contratransferencia, terminación y riesgos del oficio), el mismo orden de un curso universitario de procesos psicoterapéuticos.
+
 ## Archivos de lectura (dic 2026, v0.4.3 a 0.4.7)
 
 - **Los vínculos se guardan en el recurso como rutas relativas**, no absolutas: la carpeta está en otro lugar en cada equipo (Windows, Linux, Android), pero dentro se ve igual porque se sincroniza.
@@ -13,7 +19,7 @@ Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las m�
 
 ## Rutas (dic 2026, v0.4.0 a 0.4.2)
 
-- **Varias rutas encadenadas por área (4 partes)** en vez de una ruta larga: cada parte se termina en semanas y la siguiente se ofrece al terminar.
+- **Varias rutas encadenadas por área (4 partes; Psicología 10 desde la 0.5)** en vez de una ruta larga: cada parte se termina en semanas y la siguiente se ofrece al terminar.
 - **Programación es ingeniería de software y va separada de CBS**; CBS usa Python para hacer ciencia.
 - **Los libros de la Biblioteca del usuario entran donde son la mejor opción, no por estar en el estante.** Un análisis de calidad (doc «Paideia · Análisis de calidad de las 36 rutas») cambió los recursos donde había uno mejor.
 - **Las rutas iniciales se pueden actualizar sin perder avance**: se emparejan pasos por tipo y título; los retirados con avance van a «De la versión anterior».

@@ -33,6 +33,18 @@ export function abrirEnlace(url) {
   window.open(url, "_blank", "noopener");
 }
 
+// ---------- Pantalla completa en el escritorio (F11) ----------
+// La ventana de Tauri no trae F11 como un navegador: hay que pedírselo a la ventana. En la web F11 ya lo hace el navegador.
+export const puedePantallaCompleta = () => !!tauri()?.window?.getCurrentWindow && plataforma().so !== "Android";
+export async function pantallaCompleta(activar) {
+  const w = tauri()?.window?.getCurrentWindow?.();
+  if (!w) return false;
+  const ya = await w.isFullscreen();
+  const nuevo = activar === undefined ? !ya : !!activar;
+  if (nuevo !== ya) await w.setFullscreen(nuevo);
+  return nuevo;
+}
+
 // ---------- Actualizaciones de la app de escritorio (plugin updater de Tauri) ----------
 // En la web y en Android no hace nada: la web siempre está al día y Android se actualiza con Obtainium.
 export const puedeActualizarse = () => !!tauri()?.updater?.check;

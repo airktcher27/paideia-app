@@ -6,7 +6,7 @@ import { aRegistros, desdeRegistros } from "./registros.js";
 import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
 import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, buscarRecurso } from "./modelo.js";
 import { abrirDialogo, toast, confirmar } from "./ui.js";
-import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos } from "./plataforma.js";
+import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos, puedePantallaCompleta, pantallaCompleta } from "./plataforma.js";
 import { abrirDialogoLecturas, carpetaLecturas, nombreCarpetaLecturas } from "./vistas/lecturas.js";
 import { pintarHoy } from "./vistas/hoy.js";
 import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
@@ -228,6 +228,9 @@ $("#campo-buscar").addEventListener("input", (e) => {
   }, 250);
 });
 document.addEventListener("keydown", (e) => {
+  // F11 alterna la pantalla completa en la app de escritorio; Esc la quita si no hay un diálogo abierto.
+  if (e.key === "F11" && puedePantallaCompleta()) { e.preventDefault(); pantallaCompleta().catch(() => {}); return; }
+  if (e.key === "Escape" && puedePantallaCompleta() && !document.querySelector("dialog[open]")) { pantallaCompleta(false).catch(() => {}); }
   if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]") && !document.querySelector("dialog[open]")) { e.preventDefault(); $("#campo-buscar").focus(); }
 });
 
