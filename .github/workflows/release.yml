@@ -19,6 +19,15 @@ jobs:
       id: ${{ steps.release.outputs.id }}
     steps:
       - uses: actions/checkout@v5
+      - name: La etiqueta coincide con la versión del código
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$V" ]; then
+            echo "::error::La etiqueta es $TAG pero el código dice $V. Crea la etiqueta $V (o pide subir la versión a ${TAG#v} antes de etiquetar)."
+            exit 1
+          fi
       - id: release
         env:
           GH_TOKEN: ${{ github.token }}

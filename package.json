@@ -1,7 +1,7 @@
 {
   "name": "paideia",
   "private": true,
-  "version": "0.4.4",
+  "version": "0.4.6",
   "type": "module",
   "description": "Paideia: centro de aprendizaje profundo (app nativa con Tauri y versión web)",
   "scripts": {
