@@ -37,6 +37,8 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 Nueve áreas, cada una en **cuatro partes encadenadas**: 1 inicial, 2 intermedio, 3 avanzado y 4 muy avanzado (36 rutas, unos 950 pasos). Usan tus ediciones de Biblioteca cuando son la mejor opción para ese paso; en diciembre de 2026 se revisaron una por una y se cambiaron los recursos donde había uno mejor. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente. Cuando una ruta inicial cambia en una versión nueva de Paideia, la ruta que ya agregaste muestra un aviso **Actualizar**: los pasos que siguen igual conservan tu avance, tus notas y tus tarjetas, y los que tenían avance y ya no están se guardan en un módulo «De la versión anterior».
 
+**Archivos de lectura (app de escritorio).** En Ajustes → *Archivos de lectura en este computador* pegas la carpeta donde guardas los PDF y EPUB de Paideia (por ejemplo `Lecturas\Paideia`, con subcarpetas `Área\Parte N`). Paideia vincula cada archivo con su recurso por el nombre (`Autor - Título.pdf`) y te pide elegir a mano solo los dudosos, como las traducciones. Desde ese momento el paso y la ficha de lectura muestran **Abrir PDF**, que lo abre con el lector del sistema. La carpeta se recuerda en cada equipo; los vínculos se guardan como rutas relativas y llegan a tus otros equipos con la sincronización. Solo se abren archivos de lectura (PDF, EPUB, DjVu, MOBI…) dentro de esa carpeta.
+
 | Serie | Parte | Nivel | Pasos | Horas |
 |---|---|---|---|---|
 | **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 43 |

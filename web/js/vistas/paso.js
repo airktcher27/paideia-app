@@ -3,6 +3,7 @@ import { estado, escapar, guardar, pintar, duracion, tipoInfo, COMPRENSION } fro
 import { buscarPaso, buscarRecurso, marcarPaso, avance, registrarSesion, todosLosPasos } from "../modelo.js";
 import { abrirDialogo, toast, portadaHTML, textoDuracion } from "../ui.js";
 import { abrirEnlace } from "../plataforma.js";
+import { botonesArchivo } from "./lecturas.js";
 import { abrirRecurso } from "./recursos.js";
 import { terminosDePaso, guardarConcepto, nuevaTarjeta, fichaDe, agregarMarca, textoMinuto, leerMinuto, idYoutube } from "../estudio.js";
 import { subir, miniaturasPaso } from "./bocetos.js";
@@ -18,7 +19,9 @@ let reloj = null;
 function enlacesRecurso(r) {
   if (!r) return "";
   const enlaces = [];
-  if (r.url) enlaces.push(`<button type="button" class="boton chico primario" data-abrir="${escapar(r.url)}">Abrir</button>`);
+  const archivo = botonesArchivo(r);
+  if (archivo) enlaces.push(archivo);
+  if (r.url) enlaces.push(`<button type="button" class="boton chico${archivo ? "" : " primario"}" data-abrir="${escapar(r.url)}">${archivo ? "Abrir en la web" : "Abrir"}</button>`);
   if (r.doi && !r.url) enlaces.push(`<button type="button" class="boton chico" data-abrir="https://doi.org/${escapar(r.doi)}">Abrir DOI</button>`);
   if (!r.url && ["libro", "capítulo"].includes(r.tipo)) {
     const q = encodeURIComponent([r.titulo, r.autor].filter(Boolean).join(" "));

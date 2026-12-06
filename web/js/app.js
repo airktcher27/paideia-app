@@ -6,7 +6,8 @@ import { aRegistros, desdeRegistros } from "./registros.js";
 import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
 import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, buscarRecurso } from "./modelo.js";
 import { abrirDialogo, toast, confirmar } from "./ui.js";
-import { plataforma, enTauri, puedeActualizarse, buscarActualizacion } from "./plataforma.js";
+import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos } from "./plataforma.js";
+import { abrirDialogoLecturas, carpetaLecturas } from "./vistas/lecturas.js";
 import { pintarHoy } from "./vistas/hoy.js";
 import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
 import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, nuevoRecurso, guardarCompartido, buscarEnRecursos, filaRecurso } from "./vistas/recursos.js";
@@ -297,6 +298,8 @@ function abrirAjustes(enfocar) {
 
       <div class="ajustes-seccion"><h3>Rutas</h3>
         <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer libros y rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
+        ${puedeAbrirArchivos() ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="lecturas">Archivos de lectura en este computador</button></div>
+        <p class="ayuda">${carpetaLecturas() ? `Carpeta: ${escapar(carpetaLecturas())} · ${d.recursos.filter((r) => r.archivos?.length).length} recursos con archivo.` : "Elige la carpeta donde guardas los PDF y Paideia los abre desde cada recurso."}</p>` : ""}
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
       <div class="ajustes-seccion"><h3>Repaso</h3>
@@ -358,6 +361,7 @@ function abrirAjustes(enfocar) {
           case "semillas": dlg.close(); abrirSemillas(); break;
           case "importar": dlg.close(); abrirImportar(); break;
           case "biblioteca": traerDeBiblioteca(); break;
+          case "lecturas": abrirDialogoLecturas(); break;
           case "actualizar": revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;

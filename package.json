@@ -1,13 +1,13 @@
 {
   "name": "paideia",
   "private": true,
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "description": "Paideia: centro de aprendizaje profundo (app nativa con Tauri y versión web)",
   "scripts": {
     "tauri": "tauri",
     "web": "python -m http.server 8080 -d web",
-    "probar": "node pruebas/rutas.test.mjs && node pruebas/modelo.test.mjs && node pruebas/estudio.test.mjs && node pruebas/linea.test.mjs && node pruebas/revisor.test.mjs && node pruebas/novedades.test.mjs && node pruebas/lecciones.test.mjs",
+    "probar": "node pruebas/rutas.test.mjs && node pruebas/modelo.test.mjs && node pruebas/estudio.test.mjs && node pruebas/linea.test.mjs && node pruebas/revisor.test.mjs && node pruebas/novedades.test.mjs && node pruebas/lecciones.test.mjs && node pruebas/archivos.test.mjs",
     "version": "node scripts/version.mjs"
   },
   "devDependencies": {

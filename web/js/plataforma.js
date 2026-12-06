@@ -60,3 +60,10 @@ export async function buscarActualizacion() {
     return null;
   }
 }
+
+// ---------- Archivos de lectura en el computador (solo app de escritorio) ----------
+// Comandos propios de Paideia en src-tauri/src/lib.rs: listar_lecturas y abrir_lectura.
+const invocar = (cmd, args) => tauri().core.invoke(cmd, args);
+export const puedeAbrirArchivos = () => !!tauri()?.core?.invoke && plataforma().so !== "Android";
+export const listarLecturas = (raiz) => invocar("listar_lecturas", { raiz });
+export const abrirLectura = (raiz, relativa) => invocar("abrir_lectura", { raiz, relativa });
