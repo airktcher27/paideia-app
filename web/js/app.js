@@ -362,7 +362,7 @@ function abrirAjustes(enfocar) {
           case "importar": dlg.close(); abrirImportar(); break;
           case "biblioteca": traerDeBiblioteca(); break;
           case "lecturas": abrirDialogoLecturas(); break;
-          case "actualizar": revisarActualizacion({ avisarSiNoHay: true }); break;
+          case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
           case "exportar-cifrado": {
@@ -466,7 +466,9 @@ function leerBibliotecaLocal() {
 let actualizando = false;
 async function revisarActualizacion({ avisarSiNoHay = false } = {}) {
   if (!puedeActualizarse() || actualizando) return;
-  const u = await buscarActualizacion();
+  let u;
+  try { u = await buscarActualizacion(); }
+  catch (e) { if (avisarSiNoHay) toast(`No pude revisar actualizaciones: ${e?.message || e}`, { ms: 8000 }); return; }
   if (!u) { if (avisarSiNoHay) toast(`Tienes la última versión (${VERSION}).`); return; }
   toast(`Paideia ${u.version} está disponible.`, {
     accion: "Actualizar", ms: 15000,

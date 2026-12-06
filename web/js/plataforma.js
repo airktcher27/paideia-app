@@ -56,8 +56,8 @@ export async function buscarActualizacion() {
         await t.process?.relaunch?.();
       },
     };
-  } catch {
-    return null;
+  } catch (e) {
+    throw new Error(String(e?.message || e));
   }
 }
 
