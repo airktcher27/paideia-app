@@ -53,7 +53,7 @@ Archivos de lectura: cada recurso puede tener `archivos`, rutas relativas a la c
 4. Crear la etiqueta `vX.Y.Z` en GitHub (la crea Mateo; desde los chats no se pueden empujar etiquetas). `release.yml` se detiene si la etiqueta no coincide con la versión del código.
 5. El flujo arma Windows (.exe, .msi), Linux (.AppImage, .deb, .rpm), Android (.apk) y `latest.json` firmado.
 
-Secretos del repo: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `TAURI_UPDATER_PUBKEY`, `ANDROID_KEY_BASE64` y sus claves, `PAIDEIA_TOKEN`, `PAIDEIA_CLAVE`. Nunca se suben llaves ni keystores al repo.
+Secretos del repo: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `TAURI_UPDATER_PUBKEY`, `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PAIDEIA_TOKEN`, `PAIDEIA_CLAVE`. Nunca se suben llaves ni keystores al repo.
 
 ## Cómo trabajar desde un chat
 
