@@ -7,6 +7,8 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 **Versión 0.4.1** (fases 1, 2 y 3, y rutas por niveles)
 
+> Para retomar el proyecto (arquitectura, decisiones, historial y pendientes) ver [docs/PROYECTO.md](docs/PROYECTO.md).
+
 ## Qué hace
 
 - **Hoy:** el siguiente paso de tu ruta principal en grande, las demás rutas activas, una sugerencia corta («si tienes 15 minutos»), la bandeja de entrada y el **calendario de constancia** (sin metas ni rachas: solo los días en que estudiaste, más intensos cuanto más tiempo).

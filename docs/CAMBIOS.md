@@ -1,0 +1,32 @@
+# Cambios
+
+## 0.4.7 · 5 dic 2026
+- Archivos de lectura: lista de vínculos que apuntan a archivos que no están en la carpeta, con opción de quitarlos; aviso si la carpeta elegida no es la de Paideia; fuera de `Área/Parte N` nada se vincula solo; nombres comparados en NFC (también en Android al abrir).
+
+## 0.4.6
+- `release.yml` se detiene si la etiqueta no coincide con la versión del código (la v0.4.5 salió con código 0.4.4 y se borró).
+- Archivos de lectura: el resumen cuenta archivos y muestra a qué recurso va cada uno, con «quitar».
+
+## 0.4.4
+- «Buscar actualizaciones» cierra Ajustes para que se vea el aviso y muestra el error si no puede revisar.
+
+## 0.4.3
+- Abrir los PDF y EPUB desde Paideia: carpeta de lecturas, vínculo automático por nombre y por carpeta, «Abrir PDF» en el paso y la ficha. Escritorio con comandos propios; Android con el plugin `tauri-plugin-lecturas`.
+
+## 0.4.2
+- Las 36 rutas aplican el análisis de calidad (recursos centrales nuevos, más equilibrio de perspectivas, ediciones al día, horas corregidas).
+- Aviso «Actualizar» para pasar una ruta ya agregada a su versión nueva sin perder avance.
+
+## 0.4.1
+- Actualizaciones automáticas en Windows y Linux (plugin updater, `latest.json` firmado).
+
+## 0.4.0
+- 36 rutas por niveles (9 series de 4 partes) y los libros de Biblioteca dentro de las rutas.
+
+## 0.3.1
+- APK de Android en los Releases.
+
+## Fases 1 a 3 (antes de 0.3)
+- Fase 1: áreas, recursos, rutas en Markdown, repaso FSRS, glosario, fichas, progreso, sincronización cifrada, apps nativas.
+- Fase 2: línea de tiempo común, bocetos, importar de Biblioteca, abandonar con motivo.
+- Fase 3: novedades semanales (OpenAlex, YouTube, ntfy), cuadernos de Python con Pyodide, lecciones de CBS (Rescorla-Wagner, Stroop con jsPsych).
