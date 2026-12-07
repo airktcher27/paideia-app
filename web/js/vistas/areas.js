@@ -23,14 +23,21 @@ export function pintarArea(raiz, id) {
   const d = estado.datos;
   const a = buscarArea(d, id);
   if (!a) { raiz.innerHTML = `<p class="vacio">No encuentro esa área.</p>`; return; }
-  const rutas = d.rutas.filter((r) => r.areas.includes(a.id));
+  // Primero la serie propia del área (su área principal es la primera de la lista), en orden de parte;
+  // debajo, las rutas de otras áreas que también la tocan (por ejemplo, CBS o Portugués 4 en Psicología).
+  const orden = (x, y) => (x.serie || x.nombre).localeCompare(y.serie || y.nombre, "es") || (x.parte || 0) - (y.parte || 0) || x.nombre.localeCompare(y.nombre, "es");
+  const todas = d.rutas.filter((r) => r.areas.includes(a.id));
+  const propias = todas.filter((r) => r.areas[0] === a.id).sort(orden);
+  const otras = todas.filter((r) => r.areas[0] !== a.id).sort(orden);
   const recursos = d.recursos.filter((r) => r.areas.includes(a.id));
+  const rejilla = (lista) => `<div class="rejilla">${lista.map((r) => { const res = resumenRuta(d, r); return `<a class="tarjeta tarjeta-clic" href="#ruta/${r.id}" style="text-decoration:none">${insigniaRuta(r.estado)}
+      <p class="nombre-ruta" style="margin:8px 0 0">${escapar(r.nombre)}</p>${barraProgreso(res.porcentaje)}<div class="meta"><span>${res.hechos}/${res.total} pasos</span></div></a>`; }).join("")}</div>`;
   raiz.innerHTML = `<a class="enlace volver" href="#areas">← Áreas</a>
     <div class="cabeza-vista"><div class="titulos"><h1><span style="color:${a.color}">${escapar(a.icono || "")}</span> ${escapar(a.nombre)}</h1></div>
       <button type="button" class="boton" data-accion="editar-area" data-area="${a.id}">Editar</button></div>
     <p class="subtitulo">Rutas</p>
-    ${rutas.length ? `<div class="rejilla">${rutas.map((r) => { const res = resumenRuta(d, r); return `<a class="tarjeta tarjeta-clic" href="#ruta/${r.id}" style="text-decoration:none">${insigniaRuta(r.estado)}
-      <p class="nombre-ruta" style="margin:8px 0 0">${escapar(r.nombre)}</p>${barraProgreso(res.porcentaje)}<div class="meta"><span>${res.hechos}/${res.total} pasos</span></div></a>`; }).join("")}</div>` : `<p class="vacio">Sin rutas en esta área todavía.</p>`}
+    ${propias.length ? rejilla(propias) : `<p class="vacio">${otras.length ? "Esta área no tiene rutas propias todavía." : "Sin rutas en esta área todavía."}</p>`}
+    ${otras.length ? `<p class="subtitulo">De otras áreas <span class="sutil">${otras.length}</span></p>${rejilla(otras)}` : ""}
     <p class="subtitulo">Recursos <span class="sutil">${recursos.length}</span></p>
     ${recursos.length ? `<div class="lista-recursos">${recursos.slice(0, 60).map((r) => filaRecurso(r)).join("")}</div>${recursos.length > 60 ? `<p class="ayuda">Mostrando 60 de ${recursos.length}. Usa Recursos para filtrar.</p>` : ""}` : `<p class="vacio">Sin recursos en esta área.</p>`}`;
 }

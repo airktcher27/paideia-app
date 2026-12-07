@@ -1,5 +1,8 @@
 # Cambios
 
+## 0.5.1 · 7 dic 2026
+- La página de cada área muestra primero su serie en orden (parte 1, 2, 3…) y debajo, en «De otras áreas», las rutas de otras series que también la tocan (CBS y Portugués 4 en Psicología, Filosofía 4 en Política). El área principal de una ruta es la primera de su lista de áreas.
+
 ## 0.5.0 · 6 dic 2026
 - Psicología pasa de 4 a 10 partes: 3 relaciones objetales (Fairbairn, Winnicott, Balint, Bion, Bowlby, Kernberg, Ogden), 4 self, intersubjetividad y giro relacional (Kohut, Stolorow, Mitchell, Benjamin, Stern y el Grupo de Boston, mentalización, Wachtel), 5 el proceso psicoterapéutico psicodinámico, 6 modelos breves y para la personalidad (TLDP, ISTDP, TFP, MBT), 7 humanista, existencial y experiencial, 8 pareja, familia y grupos, 9 otros enfoques (breve) y 10 forense. Las partes 1 y 2 suman Hill, Norcross y Alexander, Anna Freud y Mitchell y Black.
 - Cada serie declara cuántas partes tiene; la vista de series muestra «parte n de N».
