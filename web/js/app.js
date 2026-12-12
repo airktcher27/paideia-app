@@ -87,9 +87,7 @@ function aplicarApariencia() {
   raiz.dataset.estilo = estilo.id;
   raiz.dataset.modo = modo;
   raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
-  const href = `https://fonts.googleapis.com/css2?${estilo.fuentes}&display=swap`;
-  const enlace = $("#fuentes-estilo");
-  if (enlace && enlace.href !== href) enlace.href = href;
+  // 0.8 · Las letras de los 5 estilos van dentro de la app (web/fuentes/fuentes.css); el navegador baja solo las que usa.
   const fondo = getComputedStyle(raiz).getPropertyValue("--bg").trim() || "#1a1d18";
   $('meta[name="theme-color"]').setAttribute("content", fondo);
   try {
@@ -198,9 +196,10 @@ document.addEventListener("click", (e) => {
 });
 $("#vista").addEventListener("change", (e) => { manejarCambioRutas(e) || manejarCambioRecursos(e); });
 
+$("#boton-mas-movil")?.addEventListener("click", () => { document.body.dataset.panel = document.body.dataset.panel === "lateral" ? "vista" : "lateral"; });
 $("#boton-menu").addEventListener("click", () => { document.body.dataset.panel = document.body.dataset.panel === "lateral" ? "vista" : "lateral"; });
 document.addEventListener("click", (e) => {
-  if (document.body.dataset.panel === "lateral" && !e.target.closest("#lateral") && !e.target.closest("#boton-menu")) document.body.dataset.panel = "vista";
+  if (document.body.dataset.panel === "lateral" && !e.target.closest("#lateral") && !e.target.closest("#boton-menu") && !e.target.closest("#boton-mas-movil")) document.body.dataset.panel = "vista";
 });
 $("#boton-nueva-area").addEventListener("click", () => editarArea(null));
 $("#boton-anadir-movil").addEventListener("click", () => menuAnadir());

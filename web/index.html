@@ -8,9 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icono-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" id="fuentes-estilo" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" id="fuentes-estilo" href="fuentes/fuentes.css">
   <script>
     // Aplica estilo y modo antes de pintar para que no parpadee. "negro" es el oscuro con fondo negro puro (OLED).
     try {
@@ -30,7 +28,6 @@
       raiz.dataset.estilo = estilo;
       raiz.dataset.modo = modo;
       raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
-      document.getElementById("fuentes-estilo").href = "https://fonts.googleapis.com/css2?" + FUENTES[estilo] + "&display=swap";
       if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
     } catch {}
   </script>
@@ -62,22 +59,22 @@
   <div class="marco">
     <aside id="lateral" class="lateral" aria-label="Secciones">
       <nav class="vistas" id="nav-principal">
-          <a class="fila-lateral" href="#hoy" data-seccion="hoy"><span class="icono-nav">☀</span><span class="nombre">Hoy</span></a>
-          <a class="fila-lateral" href="#rutas" data-seccion="rutas"><span class="icono-nav">↗</span><span class="nombre">Rutas</span><span class="cuenta-lateral" id="cuenta-activas"></span></a>
-          <a class="fila-lateral" href="#recursos" data-seccion="recursos"><span class="icono-nav">▤</span><span class="nombre">Recursos</span><span class="insignia oculto" id="cuenta-bandeja" title="En la bandeja"></span></a>
-          <a class="fila-lateral" href="#repaso" data-seccion="repaso"><span class="icono-nav">↻</span><span class="nombre">Repaso</span><span class="insignia oculto" id="cuenta-repaso" title="Para hoy"></span></a>
+          <a class="fila-lateral" href="#hoy" data-seccion="hoy"><span class="icono-nav" aria-hidden="true">☀</span><span class="nombre">Hoy</span></a>
+          <a class="fila-lateral" href="#rutas" data-seccion="rutas"><span class="icono-nav" aria-hidden="true">↗</span><span class="nombre">Rutas</span><span class="cuenta-lateral" id="cuenta-activas"></span></a>
+          <a class="fila-lateral" href="#recursos" data-seccion="recursos"><span class="icono-nav" aria-hidden="true">▤</span><span class="nombre">Recursos</span><span class="insignia oculto" id="cuenta-bandeja" title="En la bandeja"></span></a>
+          <a class="fila-lateral" href="#repaso" data-seccion="repaso"><span class="icono-nav" aria-hidden="true">↻</span><span class="nombre">Repaso</span><span class="insignia oculto" id="cuenta-repaso" title="Para hoy"></span></a>
         <details class="grupo-nav" data-grupo="conocer" open><summary class="lateral-titulo">Conceptos</summary>
-          <a class="fila-lateral" href="#eco" data-seccion="eco"><span class="icono-nav">◎</span><span class="nombre">Buscar por idea</span></a>
-          <a class="fila-lateral" href="#glosario" data-seccion="glosario"><span class="icono-nav">Aa</span><span class="nombre">Glosario</span></a>
-          <a class="fila-lateral" href="#mapa" data-seccion="mapa"><span class="icono-nav">⁂</span><span class="nombre">Mapa de conceptos</span></a>
-          <a class="fila-lateral" href="#linea" data-seccion="linea"><span class="icono-nav">⟷</span><span class="nombre">Línea de tiempo</span></a>
+          <a class="fila-lateral" href="#eco" data-seccion="eco"><span class="icono-nav" aria-hidden="true">◎</span><span class="nombre">Buscar por idea</span></a>
+          <a class="fila-lateral" href="#glosario" data-seccion="glosario"><span class="icono-nav" aria-hidden="true">Aa</span><span class="nombre">Glosario</span></a>
+          <a class="fila-lateral" href="#mapa" data-seccion="mapa"><span class="icono-nav" aria-hidden="true">⁂</span><span class="nombre">Mapa de conceptos</span></a>
+          <a class="fila-lateral" href="#linea" data-seccion="linea"><span class="icono-nav" aria-hidden="true">⟷</span><span class="nombre">Línea de tiempo</span></a>
         </details>
         <details class="grupo-nav" data-grupo="mirar" open><summary class="lateral-titulo">Seguimiento</summary>
-          <a class="fila-lateral" href="#novedades" data-seccion="novedades"><span class="icono-nav">✧</span><span class="nombre">Novedades</span><span class="insignia oculto" id="cuenta-novedades" title="Por revisar"></span></a>
-          <a class="fila-lateral" href="#progreso" data-seccion="progreso"><span class="icono-nav">∑</span><span class="nombre">Progreso</span></a>
-          <a class="fila-lateral" href="#semana" data-seccion="semana"><span class="icono-nav">◷</span><span class="nombre">Semana</span></a>
-          <a class="fila-lateral" href="#areas" data-seccion="areas"><span class="icono-nav">◈</span><span class="nombre">Áreas</span></a>
-          <a class="fila-lateral" href="#bocetos" data-seccion="bocetos"><span class="icono-nav">✎</span><span class="nombre">Bocetos</span></a>
+          <a class="fila-lateral" href="#novedades" data-seccion="novedades"><span class="icono-nav" aria-hidden="true">✧</span><span class="nombre">Novedades</span><span class="insignia oculto" id="cuenta-novedades" title="Por revisar"></span></a>
+          <a class="fila-lateral" href="#progreso" data-seccion="progreso"><span class="icono-nav" aria-hidden="true">∑</span><span class="nombre">Progreso</span></a>
+          <a class="fila-lateral" href="#semana" data-seccion="semana"><span class="icono-nav" aria-hidden="true">◷</span><span class="nombre">Semana</span></a>
+          <a class="fila-lateral" href="#areas" data-seccion="areas"><span class="icono-nav" aria-hidden="true">◈</span><span class="nombre">Áreas</span></a>
+          <a class="fila-lateral" href="#bocetos" data-seccion="bocetos"><span class="icono-nav" aria-hidden="true">✎</span><span class="nombre">Bocetos</span></a>
         </details>
       </nav>
       <div class="lateral-titulo"><span>Áreas</span><button type="button" class="enlace" id="boton-nueva-area">+ Nueva</button></div>
@@ -89,11 +86,11 @@
   </div>
 
   <nav class="pie-movil solo-movil" aria-label="Secciones">
-    <a href="#hoy" data-seccion="hoy"><span>☀</span>Hoy</a>
-    <a href="#rutas" data-seccion="rutas"><span>↗</span>Rutas</a>
-    <button type="button" id="boton-anadir-movil" aria-label="Añadir"><span>+</span></button>
-    <a href="#repaso" data-seccion="repaso"><span>↻</span>Repaso<i class="punto-aviso oculto" id="punto-repaso"></i></a>
-    <a href="#recursos" data-seccion="recursos"><span>▤</span>Recursos</a>
+    <a href="#hoy" data-seccion="hoy"><span aria-hidden="true">☀</span>Hoy</a>
+    <a href="#rutas" data-seccion="rutas"><span aria-hidden="true">↗</span>Rutas</a>
+    <button type="button" id="boton-anadir-movil" aria-label="Añadir"><span aria-hidden="true">+</span></button>
+    <a href="#repaso" data-seccion="repaso"><span aria-hidden="true">↻</span>Repaso<i class="punto-aviso oculto" id="punto-repaso"></i></a>
+    <button type="button" id="boton-mas-movil" aria-label="Más secciones" aria-controls="lateral"><span aria-hidden="true">☰</span>Más</button>
   </nav>
 
   <dialog id="dialogo"><form method="dialog" id="dialogo-form"></form></dialog>
