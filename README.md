@@ -64,11 +64,11 @@ Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuat
 |  | 3 · Relaciones objetales: la escuela británica | intermedio | 40 | 104 |
 |  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 33 | 98 |
 |  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 46 | 124 |
-|  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 23 | 62 |
-|  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 31 | 90 |
-|  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 36 | 131 |
+|  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 24 | 63 |
+|  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 32 | 91 |
+|  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 37 | 132 |
 |  | 9 · Otros enfoques en psicoterapia | intermedio | 17 | 43 |
-|  | 10 · Psicología forense | muy avanzado | 31 | 80 |
+|  | 10 · Psicología forense | muy avanzado | 32 | 81 |
 | **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 37 | 75 |
 |  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 27 | 74 |
 |  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 41 | 119 |

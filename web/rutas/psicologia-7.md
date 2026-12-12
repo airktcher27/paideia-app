@@ -15,6 +15,8 @@ objetivo: Ubicar las escuelas humanistas y existenciales y lo que tienen en com�
 - [libro] El hombre autorrealizado: hacia una psicología del ser — capítulos 1 a 4 · 4 h · autor: Abraham H. Maslow · ed: Kairós · opcional
 - [repaso] tercera fuerza, fenomenología, tendencia actualizante, autorrealización, experiencia, relación auténtica
 - [control] ¿Qué rasgos comparten las terapias humanistas frente al psicoanálisis y la terapia cognitivo-conductual?
+  clave: Confían en la tendencia de la persona a crecer, ponen la experiencia subjetiva del presente en el centro, ven al cliente como experto en sí mismo y dan a la relación auténtica un papel curativo propio. Frente al psicoanálisis tienen menos foco en lo inconsciente y en el pasado; frente a la TCC, menos técnica dirigida y menos foco en el síntoma.
+  criterios: nombra la tendencia al crecimiento; nombra la experiencia presente y la subjetividad; nombra la relación como curativa; contrasta con los dos enfoques
 
 ## Módulo 2 · Rogers y el enfoque centrado en la persona
 objetivo: Entender las condiciones del cambio terapéutico y practicar la escucha empática.
@@ -25,6 +27,8 @@ objetivo: Entender las condiciones del cambio terapéutico y practicar la escuch
 - [ejercicio] Juego de roles de 30 minutos respondiendo solo con reflejos empáticos; luego transcribe cinco respuestas y mejóralas · 2 h
 - [repaso] congruencia, aceptación positiva incondicional, empatía, tendencia actualizante, marco de referencia interno, no directividad
 - [control] Compara la congruencia de Rogers con la autorrevelación de Maroda: ¿en qué coinciden y en qué no?
+  clave: Coinciden en que el terapeuta no oculta tras una fachada lo que vive y en que su honestidad emocional puede ayudar. Difieren en que para Rogers la congruencia es una actitud permanente (ser genuino, sin que deba decirlo todo) y no una técnica; Maroda propone revelar sentimientos concretos de la contratransferencia en momentos elegidos, sobre todo cuando el paciente lo pide o hay un impasse, y lo enmarca en la transferencia.
+  criterios: describe la congruencia como actitud de autenticidad; describe la autorrevelación como intervención puntual; nombra un acuerdo; nombra un desacuerdo
 
 ## Módulo 3 · Terapia Gestalt
 objetivo: Conocer la terapia del darse cuenta, el contacto y el trabajo con lo que pasa en el presente.
@@ -33,6 +37,8 @@ objetivo: Conocer la terapia del darse cuenta, el contacto y el trabajo con lo q
 - [libro] Proceso y diálogo en Gestalt — la Gestalt relacional y dialógica · 5 h · autor: Gary Yontef · ed: Cuatro Vientos · opcional
 - [repaso] darse cuenta, aquí y ahora, figura y fondo, contacto, introyección, proyección, retroflexión, confluencia, silla vacía, asuntos inconclusos
 - [control] ¿Qué es la retroflexión y cómo se trabaja en Gestalt?
+  clave: Es hacerse a uno mismo lo que se querría hacer a otros o que otros hicieran (por ejemplo, tragarse el enojo y criticarse, o tensar el cuerpo en vez de golpear). Se trabaja haciendo consciente el gesto o la tensión en el aquí y ahora, exagerándolo y dirigiendo la energía hacia afuera con experimentos, como hablarle a la silla vacía.
+  criterios: define la retroflexión como volver contra uno lo dirigido al otro; da un ejemplo; nombra el darse cuenta en el presente o el cuerpo; nombra un experimento como la silla vacía
 
 ## Módulo 4 · Psicoterapia existencial
 objetivo: Trabajar con las preocupaciones últimas: muerte, libertad, aislamiento y sentido.
@@ -41,6 +47,8 @@ objetivo: Trabajar con las preocupaciones últimas: muerte, libertad, aislamient
 - [libro] Existential-Humanistic Therapy — 2.ª ed. · 4 h · autor: Kirk J. Schneider y Orah T. Krug · ed: American Psychological Association · año: 2017 · opcional · idioma: inglés
 - [repaso] muerte, libertad, responsabilidad, aislamiento existencial, sentido, angustia existencial, logoterapia, presencia
 - [control] ¿Cómo aparece la angustia ante la muerte en síntomas que no hablan de la muerte, según Yalom?
+  clave: Se defiende con dos creencias: la de ser especial (invulnerable: adicción al trabajo, narcisismo, actuar sin cuidarse) y la del salvador último (alguien me protegerá: dependencia, no poder estar solo, masoquismo). Los síntomas, la ansiedad difusa o el miedo a envejecer pueden ser formas desplazadas de esa angustia.
+  criterios: nombra la creencia de ser especial; nombra la del salvador último; da ejemplos de síntomas para cada una; dice que la angustia se desplaza
 
 ## Módulo 5 · Focusing y terapia focalizada en la emoción
 objetivo: Conocer las terapias experienciales que trabajan con la emoción en la sesión, con buena evidencia.
@@ -50,10 +58,18 @@ objetivo: Conocer las terapias experienciales que trabajan con la emoción en la
 - [ejercicio] Practica en juego de roles una tarea de silla vacía para un asunto inconcluso y una de dos sillas para un conflicto interno · 2 h
 - [repaso] sentido sentido, focusing, esquema emocional, emoción primaria adaptativa, emoción secundaria, emoción instrumental, marcadores, silla vacía, dos sillas
 - [control] ¿Qué diferencia hay entre una emoción primaria y una secundaria, y por qué importa en la intervención?
+  clave: La primaria es la respuesta inmediata y genuina a la situación (tristeza ante la pérdida, miedo ante la amenaza); la secundaria es una reacción a otra emoción o a un pensamiento (enojo que tapa la tristeza, vergüenza por sentir miedo). En la EFT se valida la secundaria pero se busca llegar a la primaria, adaptativa o desadaptativa, porque es la que informa y se puede transformar.
+  criterios: define la primaria; define la secundaria; da un ejemplo de una que tapa a otra; dice que se busca acceder a la primaria
+- [caso] Martín siempre está enojado (caso simulado) — distingue las emociones y escribe cómo lo acompañarías hacia la primaria · 45 min
+  viñeta: Martín, 45 años, consulta porque «explota» con su hijo adolescente y luego se siente fatal. Habla del hijo con enojo: no estudia, no lo saluda, «ya no le importo». Cuando el terapeuta le pregunta qué siente justo antes de gritar, se queda callado, aprieta la mandíbula y dice «rabia, qué más». Hace un año murió su padre, con quien tenía una relación distante, y no fue al entierro por trabajo.
+  clave: El enojo parece una emoción secundaria que tapa una primaria de tristeza o miedo a perder al hijo (no le importo), quizá unida al duelo no hecho por el padre. Se valida el enojo, se baja el ritmo y se atiende lo corporal (la mandíbula), se pregunta qué hay debajo del ya no le importo, y se acompaña a la tristeza para que pueda sentirla y decirla, en lugar de interpretar desde afuera.
+  criterios: nombra el enojo como secundario; propone una primaria con base en la viñeta; usa una señal corporal; acompaña sin forzar ni interpretar desde fuera; considera el duelo por el padre
 
 ## Módulo 6 · Evidencia y diálogo con lo psicodinámico
 objetivo: Saber qué dice la investigación y dónde se encuentran lo humanista y lo psicodinámico.
 - [capítulo] «Research on humanistic-experiential psychotherapies: updated review» (Elliott, Watson, Timulak y Sharbanee) — en Bergin and Garfield's Handbook of Psychotherapy and Behavior Change, 7.ª ed. · 3 h · autor: Michael Barkham, Wolfgang Lutz y Louis G. Castonguay (eds.) · ed: Wiley · año: 2021 · idioma: inglés
 - [repaso] evidencia, terapias humanistas-experienciales, equivalencia, factores comunes, empatía, relación terapéutica
 - [control] ¿Qué tienen en común la experiencia emocional correctiva, el momento de encuentro del Grupo de Boston y la experiencia de la EFT?
+  clave: Las tres dicen que el cambio ocurre al vivir algo nuevo con afecto intenso dentro de la relación, no solo al entenderlo: una experiencia emocional que contradice lo esperado (Alexander), un encuentro auténtico que cambia el conocimiento relacional implícito (Boston) o transformar una emoción con otra emoción (Greenberg).
+  criterios: dice que el cambio es vivido y no solo comprendido; nombra el afecto; nombra la relación; distingue los matices de cada autor
 - [proyecto] Una misma viñeta clínica simulada trabajada desde Rogers, la Gestalt, Yalom y la EFT, y comparada con tu formulación psicodinámica de la parte 5 · 5 h
