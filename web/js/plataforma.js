@@ -85,6 +85,12 @@ export async function listarLecturas(raiz) {
   if (enAndroid()) return (await invocar("plugin:lecturas|listar", { raiz })).archivos || [];
   return invocar("listar_lecturas", { raiz });
 }
+// Leer un PDF dentro de Paideia: en el escritorio, los bytes salen de la carpeta de lecturas (comando leer_lectura).
+export const puedeLeerPdfAqui = () => puedeAbrirArchivos() && !enAndroid();
+export async function leerPdfLocal(raiz, relativa) {
+  const r = await invocar("leer_lectura", { raiz, relativa });
+  return r instanceof ArrayBuffer ? new Uint8Array(r) : new Uint8Array(r);
+}
 export const abrirLectura = (raiz, relativa) => enAndroid() ? invocar("plugin:lecturas|abrir", { raiz, relativa }) : invocar("abrir_lectura", { raiz, relativa });
 
 // ---------- KOReader (escritorio) ----------

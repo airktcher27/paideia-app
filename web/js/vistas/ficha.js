@@ -8,6 +8,7 @@ import { fichaDe, COLORES_SUBRAYADO, leerSubrayados, emparejarRecurso, agregarCi
 import { abrirDialogo, toast, portadaHTML, chipsAreas } from "../ui.js";
 import { abrirEnlace } from "../plataforma.js";
 import { botonesArchivo } from "./lecturas.js";
+import { sePuedeLeerAqui } from "./lector.js";
 import { editarConcepto } from "./glosario.js";
 import { editarTarjeta } from "./repaso.js";
 import { abrirRecurso } from "./recursos.js";
@@ -29,7 +30,7 @@ export function pintarFicha(raiz, recursoId) {
   raiz.innerHTML = `<a class="volver" href="#recursos">← Recursos</a>
     <div class="cabeza-ficha">${portadaHTML(r)}<div class="titulos"><p class="etiqueta">${tipoInfo(r.tipo).nombre} · ficha de lectura</p><h1>${escapar(r.titulo)}</h1>
       <div class="meta">${[r.autor, r.editorial, r.anio].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}${chipsAreas(r.areas)}</div>
-      <div class="botones-fila" style="margin-top:10px">${botonesArchivo(r)}${r.url ? `<button type="button" class="boton chico${r.archivos?.length ? "" : " primario"}" data-abrir="${escapar(r.url)}">${r.archivos?.length ? "Abrir en la web" : "Abrir"}</button>` : ""}
+      <div class="botones-fila" style="margin-top:10px">${botonesArchivo(r)}${sePuedeLeerAqui(r) ? `<a class="boton chico" href="#leer/${escapar(r.id)}">Leer aquí</a>` : ""}${r.url ? `<button type="button" class="boton chico${r.archivos?.length ? "" : " primario"}" data-abrir="${escapar(r.url)}">${r.archivos?.length ? "Abrir en la web" : "Abrir"}</button>` : ""}
         <button type="button" class="boton chico" data-accion="importar-subrayados" data-recurso-destino="${r.id}">Importar subrayados</button>
         ${esCitable(r) ? `<button type="button" class="boton chico fantasma" data-citar="${r.id}">Citar</button>` : ""}
         <button type="button" class="boton chico fantasma" data-ver-ficha-recurso="${r.id}">Datos del recurso</button>

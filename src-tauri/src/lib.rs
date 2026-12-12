@@ -60,6 +60,27 @@ fn abrir_lectura(raiz: String, relativa: String) -> Result<(), String> {
     tauri_plugin_opener::open_path(&ruta, None::<&str>).map_err(|e| e.to_string())
 }
 
+// Devuelve los bytes de un PDF de la carpeta de lecturas, para leerlo dentro de Paideia (pdf.js).
+// Mismas reglas que abrir_lectura y además: solo PDF y hasta 300 MB.
+#[tauri::command]
+fn leer_lectura(raiz: String, relativa: String) -> Result<tauri::ipc::Response, String> {
+    let base = std::fs::canonicalize(&raiz).map_err(|_| "No encuentro la carpeta de lecturas".to_string())?;
+    let mut ruta = base.clone();
+    for parte in relativa.split('/') {
+        ruta.push(parte);
+    }
+    let ruta = std::fs::canonicalize(&ruta).map_err(|_| "No encuentro el archivo; quizá lo moviste o le cambiaste el nombre".to_string())?;
+    let es_pdf = ruta.extension().and_then(|e| e.to_str()).map(|e| e.eq_ignore_ascii_case("pdf")).unwrap_or(false);
+    if !ruta.starts_with(&base) || !ruta.is_file() || !es_pdf {
+        return Err("Solo se pueden leer aquí los PDF de tu carpeta de lecturas".into());
+    }
+    let tamano = std::fs::metadata(&ruta).map(|m| m.len()).unwrap_or(0);
+    if tamano > 300 * 1024 * 1024 {
+        return Err("El PDF es demasiado grande para leerlo aquí; ábrelo con tu lector".into());
+    }
+    std::fs::read(&ruta).map(tauri::ipc::Response::new).map_err(|e| e.to_string())
+}
+
 // ---------- KOReader: estadísticas y subrayados ----------
 // Solo se leen dos clases de archivo: la base de estadísticas (statistics.sqlite3) y los metadatos de cada
 // libro (<algo>.sdr/metadata.<ext>.lua). Nada más de la carpeta sale de aquí.
@@ -152,7 +173,7 @@ pub fn run() {
     let mut app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_http::init())
-        .invoke_handler(tauri::generate_handler![listar_lecturas, abrir_lectura, buscar_koreader, leer_koreader]);
+        .invoke_handler(tauri::generate_handler![listar_lecturas, abrir_lectura, leer_lectura, buscar_koreader, leer_koreader]);
     #[cfg(target_os = "android")]
     {
         app = app.plugin(tauri_plugin_lecturas::init());

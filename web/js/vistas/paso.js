@@ -4,6 +4,7 @@ import { buscarPaso, buscarRecurso, marcarPaso, avance, registrarSesion, todosLo
 import { abrirDialogo, toast, portadaHTML, textoDuracion } from "../ui.js";
 import { abrirEnlace } from "../plataforma.js";
 import { botonesArchivo } from "./lecturas.js";
+import { sePuedeLeerAqui } from "./lector.js";
 import { abrirRecurso } from "./recursos.js";
 import { terminosDePaso, guardarConcepto, nuevaTarjeta, fichaDe, agregarMarca, textoMinuto, leerMinuto, idYoutube } from "../estudio.js";
 import { subir, miniaturasPaso } from "./bocetos.js";
@@ -26,7 +27,9 @@ function enlacesRecurso(r) {
   if (!r) return "";
   const enlaces = [];
   const archivo = botonesArchivo(r);
+  const leerAqui = sePuedeLeerAqui(r) ? `<a class="boton chico" href="#leer/${escapar(r.id)}">Leer aquí</a>` : "";
   if (archivo) enlaces.push(archivo);
+  if (leerAqui) enlaces.push(leerAqui);
   if (r.url) enlaces.push(`<button type="button" class="boton chico${archivo ? "" : " primario"}" data-abrir="${escapar(r.url)}">${archivo ? "Abrir en la web" : "Abrir"}</button>`);
   if (r.doi && !r.url) enlaces.push(`<button type="button" class="boton chico" data-abrir="https://doi.org/${escapar(r.doi)}">Abrir DOI</button>`);
   if (!r.url && ["libro", "capítulo"].includes(r.tipo)) {
@@ -37,7 +40,7 @@ function enlacesRecurso(r) {
   if (!r.url && ["paper", "artículo"].includes(r.tipo) && !r.doi) enlaces.push(`<button type="button" class="boton chico" data-abrir="https://scholar.google.com/scholar?q=${encodeURIComponent(r.titulo)}">Buscar el texto</button>`);
   const roto = enlaceRoto(r.url);
   if (roto) enlaces.unshift(`<p class="ayuda aviso-enlace" style="flex-basis:100%;margin:0 0 4px">⚠ El enlace no respondía en la revisión del ${roto.fecha.slice(8)}/${roto.fecha.slice(5, 7)}. Prueba las otras formas de conseguirlo.</p>`);
-    enlaces.push(`<button type="button" class="boton chico" data-ir-ficha="${r.id}">Ficha de lectura</button>`);
+  enlaces.push(`<button type="button" class="boton chico" data-ir-ficha="${r.id}">Ficha de lectura</button>`);
   enlaces.push(`<button type="button" class="boton chico fantasma" data-ver-recurso="${r.id}">Datos</button>`);
   return enlaces.join("");
 }

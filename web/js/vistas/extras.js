@@ -12,6 +12,7 @@ import { pintarCuaderno } from "./cuaderno.js";
 import { pintarLeccion } from "./leccion.js";
 import { pintarSemana } from "./semana.js";
 import { pintarMapa } from "./mapa.js";
+import { pintarLector } from "./lector.js";
 
 export function pintarExtras(raiz, seccion, id) {
   switch (seccion) {
@@ -26,6 +27,7 @@ export function pintarExtras(raiz, seccion, id) {
     case "novedades": pintarNovedades(raiz); return true;
     case "cuaderno": pintarCuaderno(raiz, id); return true;
     case "leccion": pintarLeccion(raiz, id); return true;
+    case "leer": pintarLector(raiz, id); return true;
     default: return false;
   }
 }

@@ -97,7 +97,7 @@ function ruta() {
   const [seccion = "hoy", ...resto] = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
   return { seccion: seccion || "hoy", id: resto.join("/") || null };
 }
-const SECCION_NAV = { ruta: "rutas", area: "areas", ficha: "recursos", buscar: null, cuaderno: "rutas", leccion: "rutas" };
+const SECCION_NAV = { ruta: "rutas", area: "areas", ficha: "recursos", buscar: null, cuaderno: "rutas", leccion: "rutas", leer: "recursos" };
 
 function pintar() {
   if (!estado.datos) return;
