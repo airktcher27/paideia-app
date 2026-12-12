@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.7.0 · 12 dic 2026
+- Buscar por idea (`#eco`): pasajes de tus lecturas, subrayados, clases y notas por lo que dicen, aunque no uses las mismas palabras. En el PC le pregunta a Eco; en el celular usa el índice cifrado que Eco sube a `eco-datos` y convierte la pregunta en vector ahí mismo (Transformers.js). Filtros por fuente, carpeta y fecha; Abrir (PDF en su página con Eco, recurso, nota), Parecidos y Copiar cita.
+- Al buscar aparece «Buscar por idea»; en cada recurso, el botón «En tus lecturas».
+- Ajustes → Buscar por idea: usuario, repo, token de solo lectura y contraseña del índice (se quedan en el equipo).
+
 ## 0.6.0 · 12 dic 2026
 - KOReader: el tiempo que lees en el lector los libros de tus rutas se suma al calendario de constancia (estadísticas `statistics.sqlite3`, leídas con sql.js), y en Windows y Linux los subrayados llegan solos a la ficha de cada recurso desde la carpeta de KOReader o el respaldo de la Estación, cada vez que abres Paideia. Ajustes → Rutas → KOReader.
 - Resumen de la semana (`#semana`): tiempo por día y área, pasos, recursos terminados, repasos, conceptos, subrayados, lectura en KOReader y una reflexión que se guarda y sincroniza (colección `semanas`). Copiar en Markdown; aviso en Hoy los domingos y lunes.

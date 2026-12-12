@@ -615,3 +615,8 @@ textarea.texto-md { white-space: pre-wrap; flex: 1; }
 .cita-texto { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 6px 0; }
 .cita-texto code { user-select: text; }
 .cita-bib { font-size: 12px; background: var(--superficie-2); padding: 10px 12px; border-radius: var(--radio-chico); overflow-x: auto; user-select: text; }
+
+/* Buscar por idea (Eco) */
+.eco-forma { display: flex; gap: 8px; margin-bottom: 12px; }
+.eco-forma input { flex: 1; min-width: 0; border: 1px solid var(--borde); background: var(--superficie); border-radius: var(--radio-chico); padding: 10px 12px; font: inherit; color: inherit; }
+.cita mark { background: color-mix(in srgb, var(--acento) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }

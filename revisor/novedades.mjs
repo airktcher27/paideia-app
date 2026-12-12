@@ -15,7 +15,7 @@ import { buscarNovedades, podar, fuentes } from "../web/js/novedades.js";
 import { memoria, mandar } from "./avisar.mjs";
 import { pathToFileURL } from "node:url";
 
-export const VERSION = "0.6.0";
+export const VERSION = "0.7.0";
 const DIA = 864e5;
 const NAVEGADOR = { "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept-Language": "es-CO,es;q=0.9,en;q=0.8" };
 

@@ -171,6 +171,7 @@ export function abrirRecurso(id) {
     html: `<div class="dialogo-cuerpo"><div class="ficha-recurso" style="margin-top:0">${portadaHTML(r)}<div class="cuerpo"><h2 style="margin:0">${escapar(r.titulo || "(sin título)")}</h2>
         <div class="meta">${[TIPOS_INFO[r.tipo]?.nombre, r.autor, r.editorial, r.anio].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}${minutos ? `<span>estudiado ${duracion(minutos)}</span>` : ""}</div>
         <div class="botones-fila" style="margin-top:8px">${r.url ? `<button type="button" class="boton chico primario" data-abrir="${escapar(r.url)}">Abrir</button>` : ""}${r.doi ? `<button type="button" class="boton chico" data-abrir="https://doi.org/${escapar(r.doi)}">DOI</button>` : ""}
+          <button type="button" class="boton chico" data-ir-eco="${escapar([r.titulo, r.autor].filter(Boolean).join(" "))}">En tus lecturas</button>
           <button type="button" class="boton chico" data-ir-ficha="${r.id}">Ficha de lectura${(() => { const fi = (d.fichas || []).find((x) => x.id === r.id); const n = (fi?.citas?.length || 0); return fi ? ` · ${n ? `${n} subrayados` : "con notas"}` : ""; })()}</button></div></div></div>
       ${r.resumen ? `<p class="resumen-recurso">${escapar(r.resumen)}</p>` : ""}
       ${pasos.length ? `<p class="subtitulo" style="margin-top:4px">En tus rutas</p>${pasos.map((x) => `<p class="paso-nota" style="margin:2px 0">• <a href="#ruta/${x.ruta.id}">${escapar(x.ruta.nombre)}</a> · ${escapar(x.modulo.nombre)}${x.paso.nota ? ` · ${escapar(x.paso.nota)}` : ""}</p>`).join("")}` : ""}
@@ -199,6 +200,8 @@ export function abrirRecurso(id) {
         if (ab) abrirEnlace(ab.dataset.abrir);
         const fi = e.target.closest("[data-ir-ficha]");
         if (fi) { dlg.close(); location.hash = `#ficha/${fi.dataset.irFicha}`; }
+        const ec = e.target.closest("[data-ir-eco]");
+        if (ec) { dlg.close(); location.hash = `#eco/${encodeURIComponent(ec.dataset.irEco)}`; }
       });
     },
     alEnviar: async (f, boton) => {

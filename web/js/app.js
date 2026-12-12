@@ -20,6 +20,8 @@ import { colaRepaso } from "./estudio.js";
 import { editarConcepto } from "./vistas/glosario.js";
 import { editarTarjeta } from "./vistas/repaso.js";
 import { importarSubrayados } from "./vistas/ficha.js";
+import { pintarEco } from "./vistas/eco.js";
+import { configEco, guardarConfigEco, borrarCacheEco } from "./eco.js";
 
 // Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
 const ESTILOS = [
@@ -88,7 +90,7 @@ function aplicarApariencia() {
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => estado.datos && aplicarApariencia());
 
 // ---------- navegación ----------
-// #hoy · #rutas · #ruta/<id> · #recursos[/grupo] · #areas · #area/<id> · #buscar/<texto> · #repaso · #progreso · #linea …
+// #hoy · #rutas · #ruta/<id> · #recursos[/grupo] · #areas · #area/<id> · #buscar/<texto> · #eco/<pregunta> · #repaso · #progreso · #linea …
 function ruta() {
   const [seccion = "hoy", ...resto] = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
   return { seccion: seccion || "hoy", id: resto.join("/") || null };
@@ -125,6 +127,8 @@ function pintar() {
     case "areas": pintarAreas(raiz); break;
     case "area": pintarArea(raiz, id); break;
     case "buscar": pintarBusqueda(raiz, id || ""); break;
+    // La búsqueda por idea tarda: no se repite cuando solo se repinta (al guardar o sincronizar).
+    case "eco": if (pintar.ultima !== location.hash || !raiz.querySelector("[data-eco-forma]")) pintarEco(raiz, id || ""); break;
     default:
       if (!pintarExtras(raiz, seccion, id)) pintarHoy(raiz);
   }
@@ -146,6 +150,7 @@ function pintarBusqueda(raiz, q) {
   const enRutas = q ? buscarEnRutas(q) : [];
   const enRecursos = q ? buscarEnRecursos(q) : [];
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Buscar</h1><p class="bajada">${q ? `“${escapar(q)}” · ${enRutas.length + enRecursos.length} resultados` : "Escribe arriba para buscar."}</p></div></div>
+    ${q ? `<p><a class="enlace" href="#eco/${encodeURIComponent(q)}">Buscar “${escapar(q)}” por idea en tus lecturas, subrayados, clases y notas →</a></p>` : ""}
     ${enRutas.length ? `<p class="subtitulo">En tus rutas</p><div class="lista-recursos">${enRutas.slice(0, 60).map((x) => x.tipo === "ruta"
       ? `<a class="recurso" href="#ruta/${x.ruta.id}" style="text-decoration:none"><span class="portada">↗</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.ruta.nombre)}</div><div class="meta"><span>Ruta</span></div></div></a>`
       : `<button type="button" class="recurso" data-paso="${x.paso.id}"><span class="portada">${tipoInfo(x.paso.tipo).icono}</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.paso.titulo)}</div><div class="meta"><span>${escapar(x.ruta.nombre)} · ${escapar(x.modulo.nombre)}</span></div></div></button>`).join("")}</div>` : ""}
@@ -308,6 +313,14 @@ function abrirAjustes(enfocar) {
         <p class="ayuda">${carpetaKoreader() ? `Se trae solo al abrir Paideia desde: ${escapar(carpetaKoreader())}.` : "Suma al calendario lo que lees en KOReader y pasa los subrayados a las fichas."}</p>
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
+      <div class="ajustes-seccion" id="ajustes-eco"><h3>Buscar por idea (Eco)</h3>
+        <p class="ayuda" style="margin-top:0">En el PC, Paideia le pregunta a Eco si está abierto. En el celular usa la copia cifrada que Eco sube a tu repo privado; estos datos se quedan solo en este dispositivo.</p>
+        <div class="fila-campos"><label class="campo"><span>Usuario</span><input type="text" name="ecoUsuario" value="${escapar(configEco()?.usuario || "airktcher27")}" autocomplete="off"></label>
+        <label class="campo"><span>Repositorio</span><input type="text" name="ecoRepo" value="${escapar(configEco()?.repo || "eco-datos")}" autocomplete="off"></label></div>
+        <div class="fila-campos"><label class="campo"><span>Token (Contents: Read-only, solo sobre ese repo)</span><input type="password" name="ecoToken" value="${escapar(configEco()?.token || "")}" autocomplete="off"></label>
+        <label class="campo"><span>Contraseña del índice (la que pusiste en Eco)</span><input type="password" name="ecoClave" value="${escapar(configEco()?.clave || "")}" autocomplete="off"></label></div>
+        <div class="botones-fila"><button type="button" class="boton" data-ajuste="eco-borrar">Borrar la copia guardada aquí</button></div></div>
+
       <div class="ajustes-seccion"><h3>Repaso</h3>
         <div class="fila-campos"><label class="campo"><span>Tarjetas nuevas por día</span><input type="number" name="nuevasPorDia" min="0" max="100" value="${d.ajustes.nuevasPorDia ?? 15}"></label>
         <label class="campo"><span>Cuánto quieres recordar</span><select name="retencion">${[[0.85, "85 % · menos repasos"], [0.9, "90 % · equilibrado"], [0.95, "95 % · más repasos"]].map(([v, t]) => `<option value="${v}" ${Number(d.ajustes.retencion || 0.9) === v ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
@@ -339,6 +352,7 @@ function abrirAjustes(enfocar) {
       let proveedor = "github";
       f._proveedor = () => proveedor;
       if (enfocar === "sync") f.querySelector("#ajustes-sync").scrollIntoView();
+      if (enfocar === "eco") f.querySelector("#ajustes-eco").scrollIntoView();
       f.addEventListener("click", async (e) => {
         // Ojo: <html> también lleva data-estilo y data-tema; por eso se buscan solo dentro de sus botones.
         const est = e.target.closest("button[data-estilo]");
@@ -369,6 +383,7 @@ function abrirAjustes(enfocar) {
           case "biblioteca": traerDeBiblioteca(); break;
           case "lecturas": abrirDialogoLecturas(); break;
           case "koreader": abrirDialogoKoreader(); break;
+          case "eco-borrar": await borrarCacheEco(); toast("Copia del índice borrada; se baja de nuevo al buscar"); break;
           case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
@@ -411,6 +426,12 @@ function abrirAjustes(enfocar) {
       Object.assign(d.ajustes, { avisoRepaso: f.avisoRepaso.checked, avisoNovedades: f.avisoNovedades.checked, horaAviso: f.horaAviso.value, ntfyTema: f.ntfyTema.value.trim(), ntfyServidor: f.ntfyServidor.value.trim() || "https://ntfy.sh", ntfyToken: f.ntfyToken.value.trim() });
       if ((d.ajustes.avisoRepaso || d.ajustes.avisoNovedades) && !d.ajustes.ntfyTema) toast("Falta el tema de ntfy para los avisos.");
       d.ajustes.claves = { ...d.ajustes.claves, openalex: f.openalex.value.trim(), youtube: f.youtube.value.trim() };
+      const eco = { usuario: f.ecoUsuario.value.trim(), repo: f.ecoRepo.value.trim(), token: f.ecoToken.value.trim(), clave: f.ecoClave.value };
+      const antes = configEco() || {};
+      if (eco.token || eco.clave || antes.token) {
+        if (eco.usuario !== antes.usuario || eco.repo !== antes.repo || eco.clave !== antes.clave) borrarCacheEco();
+        guardarConfigEco(eco.token || eco.clave ? eco : null);
+      }
       guardar(); pintar();
     },
   });

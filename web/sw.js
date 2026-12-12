@@ -1,6 +1,6 @@
 // Permite abrir Paideia sin internet (solo en la versión web; la app nativa ya trae sus archivos).
 // Siempre intenta traer la versión nueva primero.
-const CACHE = "paideia-v0.6.0";
+const CACHE = "paideia-v0.7.0";
 const ARCHIVOS = [
   "./",
   "css/estilos.css",
@@ -27,6 +27,7 @@ const ARCHIVOS = [
   "js/comun/merge.js",
   "js/comun/store.js",
   "js/comun/sync.js",
+  "js/eco.js",
   "js/estudio.js",
   "js/koreader.js",
   "js/linea.js",
@@ -56,6 +57,7 @@ const ARCHIVOS = [
   "js/vistas/bocetos.js",
   "js/vistas/citas.js",
   "js/vistas/cuaderno.js",
+  "js/vistas/eco.js",
   "js/vistas/extras.js",
   "js/vistas/ficha.js",
   "js/vistas/glosario.js",

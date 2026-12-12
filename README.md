@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.6.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos y citas)
+**Versión 0.7.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos, citas y buscar por idea con Eco)
 
 > Para retomar el proyecto (arquitectura, decisiones, historial y pendientes) ver [docs/PROYECTO.md](docs/PROYECTO.md).
 
@@ -28,6 +28,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Tiempo de lectura de KOReader:** Paideia lee las estadísticas de KOReader (`statistics.sqlite3`) y suma al calendario de constancia, como sesiones, el tiempo que leíste cada día los libros que son recursos de tus rutas, sin usar el cronómetro. Lo que lees fuera de Paideia (las lecturas de la universidad, por ejemplo) no cuenta. En escritorio va solo con la carpeta de *Ajustes → Rutas → KOReader*; en Android y en la web eliges el archivo.
 - **Resumen de la semana** (*Semana*): tiempo por día y por área, pasos hechos, recursos terminados, repasos, conceptos nuevos, subrayados y lectura en KOReader, con una reflexión tuya que se guarda sola. Se puede ver cualquier semana y copiar en Markdown. Los domingos y lunes Hoy lo recuerda. Sin metas.
 - **Mapa de conceptos** (*Mapa de conceptos*, o el botón *Mapa* del glosario): el glosario como red. Las líneas llenas son las relaciones que marcas entre conceptos (más gruesas si unen dos áreas); las punteadas, conceptos que salen del mismo recurso. Filtras por área, muestras los recursos como nodos, buscas, acercas y arrastras; al tocar un concepto ves su definición y sus vecinos. Siempre se dibuja igual.
+- **Buscar por idea** (*Buscar por idea*, o el enlace que aparece al buscar): encuentra pasajes de tus lecturas, subrayados, clases y notas por lo que dicen, aunque no uses las mismas palabras. En el PC le pregunta a **Eco** (la app de escritorio que indexa todo); en el celular usa la copia cifrada que Eco sube a tu repo privado y convierte la pregunta en vector en el propio celular (Ajustes → Buscar por idea). Cada pasaje se abre en su PDF, su clase, su nota o su recurso; *Parecidos* trae otros pasajes de la misma idea. Desde un recurso, *En tus lecturas* busca lo relacionado.
 - **Citar (APA 7 y BibTeX):** en la ficha de cada recurso, *Citar* arma la referencia para la lista final (con cursivas al pegarla en Word o Docs), la cita en el texto («(Winnicott, 1971)» y «Winnicott (1971)») y la entrada BibTeX, en español o en inglés. En *Recursos*, *Exportar BibTeX* descarga un `.bib` con la lista que estás viendo o todo el catálogo, para Zotero o LaTeX. Si un autor tiene dos apellidos, escríbelo como «García Márquez, Gabriel».
 - **Videos con notas por minuto:** en los pasos con un video de YouTube, lo ves dentro del paso y anotas con el minuto en que ibas; tocar el minuto salta a ese punto. Si YouTube no deja reproducirlo ahí, lo abres aparte y anotas el minuto a mano.
 - **Bocetos:** en los pasos de dibujo subes la foto (con la cámara en el celular); la galería los ordena por mes para ver tu avance. Las fotos quedan solo en ese dispositivo (son pesadas para la sincronización) y se descargan todas en un .zip.
@@ -258,6 +259,7 @@ Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri and
 | `web/js/vendor/sqljs/` | [sql.js](https://sql.js.org) 1.13.0 (SQLite en WebAssembly), licencia MIT |
 | `web/js/semana.js`, `web/js/vistas/semana.js` | Resumen de la semana y su reflexión |
 | `web/js/mapa.js`, `web/js/vistas/mapa.js` | Mapa de conceptos: grafo y disposición por fuerzas, sin librerías |
+| `web/js/eco.js`, `web/js/vistas/eco.js` | Buscar por idea: Eco en el PC o el índice cifrado del celular (Transformers.js), búsqueda híbrida y vista |
 | `web/js/citas.js`, `web/js/vistas/citas.js` | Citas APA 7, cita en el texto y BibTeX |
 | `web/js/zip.js` | Descargar los bocetos en .zip (el mismo de Notas) |
 | `web/js/rutas-md.js` | Leer y escribir rutas en Markdown |

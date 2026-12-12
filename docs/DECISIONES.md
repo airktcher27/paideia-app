@@ -2,6 +2,14 @@
 
 Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las más nuevas arriba.
 
+## Buscar por idea con Eco (dic 2026, v0.7.0)
+
+- **El índice lo arma Eco en el PC, no Paideia.** Indexar PDFs, clases y notas pide Python, OCR y GPU; Paideia solo pregunta. Así el mismo índice sirve a Inicio, Paideia, Claude Code (MCP) y el celular.
+- **En el celular, copia ligera y cifrada en `eco-datos`**: vectores en int8 con escala por trozo (4 veces más chicos que float32) y el texto de los PDFs recortado, en 64 partes repartidas por documento para bajar solo lo que cambió. Todas las partes usan la misma sal para derivar la clave una vez (PBKDF2 de 310 000 iteraciones es lento en un celular).
+- **La pregunta se vuelve vector en el celular** con la versión q8 del mismo modelo que usa Eco, para que los vectores sean comparables sin servidor. Si el modelo no carga, se busca solo por palabras y se avisa.
+- **Búsqueda híbrida con RRF** (por idea y por palabra), como en Eco: la idea encuentra sinónimos y otros idiomas; la palabra, nombres propios y términos exactos.
+- **Los datos de conexión del índice son del equipo**, no viajan con los datos de Paideia: el token es de solo lectura y la contraseña solo abre ese índice.
+
 ## Psicología en diez partes (dic 2026, v0.5.0)
 
 - **Psicología tiene 10 partes; las demás series siguen con 4.** Cuatro partes no alcanzaban para cubrir a fondo la clínica psicodinámica (Freud, Klein, relaciones objetales, self, intersubjetividad, Grupo de Boston, técnica, modelos breves y para la personalidad), la humanista y existencial, y la terapia de pareja, familia y grupos, más un panorama breve de otros enfoques y la especialización forense. Por eso cada serie declara cuántas partes tiene en `semillas.js`.
