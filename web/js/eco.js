@@ -194,6 +194,7 @@ export async function abrirEnEcoLocal(id) {
 // ---------- índice del celular ----------
 
 let memoria = null; // { manifiesto, docs, clave }
+export const indiceEnMemoria = () => !!memoria?.docs;
 
 async function leerRepo(c, ruta) {
   const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.usuario)}/${encodeURIComponent(c.repo)}/contents/${ruta}`, {

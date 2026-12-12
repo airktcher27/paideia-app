@@ -364,6 +364,7 @@ function abrirAjustes(enfocar) {
         <label class="casilla"><input type="checkbox" name="sintesis" ${d.ajustes.sintesis !== false ? "checked" : ""}> Pedirme una síntesis al terminar cada módulo</label>
         <label class="casilla"><input type="checkbox" name="puentes" ${d.ajustes.puentes !== false ? "checked" : ""}> Mostrar en Hoy una pregunta puente entre áreas</label>
         <label class="casilla"><input type="checkbox" name="planHoy" ${d.ajustes.planHoy !== false ? "checked" : ""}> Mostrar en Hoy un orden posible con el tiempo que toma</label>
+        <label class="casilla"><input type="checkbox" name="ecoEnPaso" ${d.ajustes.ecoEnPaso !== false ? "checked" : ""}> Mostrar en cada paso lo relacionado en tus lecturas (Eco)</label>
         <details style="margin-top:10px"><summary class="enlace" style="cursor:pointer">Retención por área y pesos propios de FSRS</summary>
           <p class="ayuda">Si un área te importa más (por ejemplo, lo que entra en un examen), pídele más retención. Gana la más alta de las áreas de cada tarjeta.</p>
           <div class="fila-campos">${d.areas.filter((a) => !a.archivada).map((a) => `<label class="campo"><span>${escapar(a.nombre)}</span><select name="ret-${a.id}"><option value="">Como las demás</option>${[0.8, 0.85, 0.9, 0.95, 0.97].map((v) => `<option value="${v}" ${Number(d.ajustes.retencionAreas?.[a.id]) === v ? "selected" : ""}>${Math.round(v * 100)} %</option>`).join("")}</select></label>`).join("")}</div>
@@ -478,7 +479,7 @@ function abrirAjustes(enfocar) {
       d.ajustes.limiteActivas = Math.max(1, Number(f.limite.value) || 3);
       d.ajustes.nuevasPorDia = Math.max(0, Math.min(100, Number(f.nuevasPorDia.value) || 0));
       d.ajustes.retencion = Number(f.retencion.value) || 0.9;
-      Object.assign(d.ajustes, { mezclar: f.mezclar.checked, sintesis: f.sintesis.checked, puentes: f.puentes.checked, planHoy: f.planHoy.checked });
+      Object.assign(d.ajustes, { mezclar: f.mezclar.checked, sintesis: f.sintesis.checked, puentes: f.puentes.checked, planHoy: f.planHoy.checked, ecoEnPaso: f.ecoEnPaso.checked });
       d.ajustes.retencionAreas = Object.fromEntries(d.areas.map((a) => [a.id, Number(f[`ret-${a.id}`]?.value) || 0]).filter(([, v]) => v));
       const pesos = f.fsrsPesos.value.trim() ? f.fsrsPesos.value.replace(/[[\]]/g, "").split(/[\s,;]+/).filter(Boolean).map(Number) : [];
       if (pesos.length && !pesosValidos(pesos)) { toast("Los pesos deben ser 17, 19 o 21 números; no los cambié."); }

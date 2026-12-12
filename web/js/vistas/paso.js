@@ -5,6 +5,7 @@ import { abrirDialogo, toast, portadaHTML, textoDuracion } from "../ui.js";
 import { abrirEnlace } from "../plataforma.js";
 import { botonesArchivo } from "./lecturas.js";
 import { sePuedeLeerAqui } from "./lector.js";
+import { buscarPorIdea, ecoLocalDisponible, ecoConfigurado, indiceEnMemoria } from "../eco.js";
 import { abrirRecurso } from "./recursos.js";
 import { terminosDePaso, guardarConcepto, nuevaTarjeta, fichaDe, agregarMarca, textoMinuto, leerMinuto, idYoutube } from "../estudio.js";
 import { subir, miniaturasPaso } from "./bocetos.js";
@@ -99,6 +100,7 @@ export function abrirPaso(pasoId) {
       ${campoTexto}
       <div class="campo"><span>¿Cuánto lo entendiste?</span><div class="comprension" role="group" aria-label="Cuánto lo entendiste">${Object.entries(COMPRENSION).map(([n, t]) => `<button type="button" class="chip" data-comprension="${n}" aria-pressed="${String(av.comprension) === n}">${"●".repeat(+n)}${"○".repeat(4 - n)} ${t}</button>`).join("")}</div>
         <div id="acciones-comprension" aria-live="polite">${bloqueAcciones(d, paso, av.comprension)}</div></div>
+      ${d.ajustes.ecoEnPaso !== false ? `<div class="eco-paso" id="eco-paso" aria-live="polite"></div>` : ""}
     </div>
     <div class="dialogo-pie">
       <button class="boton izquierda fantasma" value="ok" data-ir="${anterior || ""}" ${anterior ? "" : "disabled"}>← Anterior</button>
@@ -113,6 +115,7 @@ export function abrirPaso(pasoId) {
         f.querySelector("#acciones-comprension").innerHTML = bloqueAcciones(estado.datos, paso, comprension);
       }));
       f._comprension = () => comprension;
+      relacionadoEnLecturas(f.querySelector("#eco-paso"), paso, rec);
       f.addEventListener("click", (e) => {
         const ab = e.target.closest("[data-abrir]");
         if (ab) { abrirEnlace(ab.dataset.abrir); return; }
@@ -304,6 +307,26 @@ function bloqueAlternativas(paso) {
     const url = a.match(/https?:\/\/\S+/)?.[0];
     return `<li>${escapar(a.replace(url || "", "").trim() || url)}${url ? ` <button type="button" class="enlace" data-abrir="${escapar(url)}">abrir</button>` : ""}</li>`;
   }).join("")}</ul></div>`;
+}
+
+// 5.5 · «Relacionado en tus lecturas»: con Eco abierto en el PC (o su índice ya cargado) se busca solo al abrir el paso;
+// si no, queda un botón, para no bajar el modelo cada vez.
+async function relacionadoEnLecturas(caja, paso, rec) {
+  if (!caja) return;
+  const consulta = [paso.titulo, paso.nota, rec?.titulo].filter(Boolean).join(". ").slice(0, 300);
+  const buscar = async () => {
+    caja.innerHTML = `<p class="ayuda">Buscando en tus lecturas…</p>`;
+    try {
+      const { resultados } = await buscarPorIdea(consulta, { n: 6 });
+      const propios = resultados.filter((r) => !(r.fuente === "paideia" && r.extra?.id === rec?.id)).slice(0, 4);
+      caja.innerHTML = propios.length ? `<p class="subtitulo" style="margin-top:14px">Relacionado en tus lecturas</p><ul class="lista-ayuda">${propios.map((r) => `<li><b>${escapar(r.titulo)}</b>${r.donde ? ` · ${escapar(r.donde)}` : ""}<br><span class="ayuda">${escapar(String(r.texto || "").slice(0, 160))}…</span></li>`).join("")}</ul>
+        <a class="enlace" href="#eco/${encodeURIComponent(consulta)}" data-cerrar-y-ir>Ver más en Buscar por idea</a>` : "";
+    } catch { caja.innerHTML = ""; }
+  };
+  if ((await ecoLocalDisponible().catch(() => false)) || indiceEnMemoria()) { buscar(); return; }
+  if (!ecoConfigurado()) return;
+  caja.innerHTML = `<button type="button" class="boton chico fantasma" data-eco-buscar style="margin-top:12px">Buscar relacionado en tus lecturas</button>`;
+  caja.querySelector("[data-eco-buscar]").addEventListener("click", buscar);
 }
 
 function bloqueAcciones(d, paso, comprension) {
