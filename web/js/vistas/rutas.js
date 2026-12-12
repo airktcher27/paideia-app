@@ -1,5 +1,6 @@
 // Rutas: la lista, una ruta abierta, importar rutas en texto y editar módulos y pasos.
 import { estado, escapar, guardar, pintar, nuevoId, normalizar, duracion, fechaCorta, ESTADOS_RUTA, NIVELES, TIPOS_INFO, preferencia, guardarPreferencia } from "../nucleo.js";
+import { bloqueSintesisRuta, hayPruebaEntrada } from "./sintesis.js";
 import {
   resumenRuta, buscarRuta, buscarRecurso, pasoHecho, marcarPaso, crearRutaDesde, fechaEstimada, rutasActivas, areaPorNombre, agregarRecurso, todosLosPasos,
   rutaDesactualizada, actualizarRutaDesde, firmaRuta,
@@ -63,11 +64,22 @@ export function pintarRuta(raiz, id) {
       ${res.siguiente ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton primario" data-paso="${sig}">Seguir: ${escapar(res.siguiente.paso.titulo.slice(0, 60))}${res.siguiente.paso.titulo.length > 60 ? "…" : ""}</button></div>` : r.estado !== "terminada" && res.total ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton primario" data-accion="terminar-ruta" data-ruta="${r.id}">Marcar la ruta como terminada</button></div>` : ""}
     </div>
     ${r.descripcion ? `<p class="descripcion" style="margin-top:14px">${escapar(r.descripcion)}</p>` : ""}
+    ${avisoPrueba(r, res)}
     ${r.modulos.map((m, mi) => moduloHTML(r, m, mi, sig)).join("")}
     <div class="botones-fila" style="margin-top:18px"><button type="button" class="boton" data-accion="nuevo-modulo" data-ruta="${r.id}">+ Módulo</button>
       <button type="button" class="boton fantasma peligro" data-accion="borrar-ruta" data-ruta="${r.id}">Borrar ruta</button></div>
-    ${r.fuente ? `<p class="ayuda" style="margin-top:14px">${escapar(r.fuente)}</p>` : ""}`;
+    ${bloqueSintesisRuta(r)}
+    ${r.fuente || r.revisada || r.referencias?.length ? `<p class="ayuda" style="margin-top:14px">${[r.fuente && escapar(r.fuente), r.revisada && `Revisada: ${escapar(r.revisada)}`, r.referencias?.length && `Basada en: ${r.referencias.map(escapar).join("; ")}`].filter(Boolean).join(" · ")}</p>` : ""}`;
   if (r.semilla && semillaPorId(r.semilla)) comprobarVersion(r);
+}
+
+// Antes de empezar una parte que pide otras: cinco minutos para ver qué conviene repasar.
+function avisoPrueba(r, res) {
+  if (!r.requiere?.length || res.hechos > 2 || !hayPruebaEntrada(r)) return "";
+  const p = r.pruebaEntrada;
+  return `<div class="aviso"><p>${p ? `Prueba de entrada: sabías ${p.bien} de ${p.total}${p.repasar?.length ? `. Conviene repasar ${p.repasar.length} ${p.repasar.length === 1 ? "módulo" : "módulos"} de la parte anterior.` : "."}`
+    : `Esta parte se apoya en ${r.requiere.map((x) => `«${escapar(x)}»`).join(" y ")}. Una prueba corta te dice si conviene repasar algo antes.`}</p>
+    <button type="button" class="boton ${p ? "fantasma" : "primario"}" data-prueba-entrada="${r.id}">${p ? "Repetir la prueba" : "Hacer la prueba"}</button></div>`;
 }
 
 function moduloHTML(r, m, mi, sig) {
@@ -93,7 +105,7 @@ function pasoHTML(r, m, p, mi, pi, sig) {
     ${iconoTipo(p.tipo)}
     <button type="button" class="paso-cuerpo" data-paso="${p.id}"><div class="paso-titulo">${escapar(p.titulo)}</div>
       ${p.nota ? `<div class="paso-nota">${escapar(p.nota)}</div>` : ""}
-      <div class="paso-meta">${sub ? `<span>${escapar(sub)}</span>` : ""}${p.minutos ? `<span>${textoDuracion(p.minutos)}</span>` : ""}${p.opcional ? `<span class="etiqueta-opcional">opcional</span>` : ""}
+      <div class="paso-meta">${sub ? `<span>${escapar(sub)}</span>` : ""}${p.minutos ? `<span>${textoDuracion(p.minutos)}</span>` : ""}${p.opcional ? `<span class="etiqueta-opcional">opcional</span>` : ""}${p.preguntas?.length ? `<span title="Preguntas para recordar">${p.preguntas.length} preguntas</span>` : ""}${p.clave ? `<span title="Tiene respuesta de referencia">con clave</span>` : ""}
       ${estado.datos.progreso[p.id]?.comprension ? `<span>entendido: ${"●".repeat(estado.datos.progreso[p.id].comprension)}${"○".repeat(4 - estado.datos.progreso[p.id].comprension)}</span>` : ""}</div></button>
     ${edicion ? `<div class="acciones-paso"><button type="button" title="Subir" data-mover="${p.id}" data-dir="-1">↑</button><button type="button" title="Bajar" data-mover="${p.id}" data-dir="1">↓</button>
       <button type="button" title="Editar" data-accion="editar-paso" data-ruta="${r.id}" data-modulo="${m.id}" data-paso-editar="${p.id}">✎</button>

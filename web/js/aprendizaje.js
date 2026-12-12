@@ -12,7 +12,7 @@ export const tieneClave = (paso) => !!String(paso?.clave || "").trim();
 // La tarjeta de un control o un caso: al frente la pregunta, al reverso la respuesta de referencia si la ruta la trae
 // (si no, la tuya), y tu respuesta como detalle para comparar cada vez.
 export function tarjetaDeRespuesta(d, ruta, paso, respuesta, { activa = true } = {}) {
-  let t = d.tarjetas.find((x) => x.pasoId === paso.id && x.tipo === "pregunta");
+  let t = d.tarjetas.find((x) => x.pasoId === paso.id && x.tipo === "pregunta" && x.pregunta === undefined);
   const texto = String(respuesta || "").trim();
   if (!activa) { if (t && !t.suspendida) { t.suspendida = true; return { t, cambio: true }; } return { t, cambio: false }; }
   if (!texto && !tieneClave(paso)) return { t, cambio: false };

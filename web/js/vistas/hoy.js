@@ -5,6 +5,7 @@ import { barraProgreso, chipsAreas, textoDuracion } from "../ui.js";
 import { avisoRepasoHoy } from "./repaso.js";
 import { avisoNovedadesHoy } from "./novedades.js";
 import { avisoSemanaHoy } from "./semana.js";
+import { avisoRetomarHoy, avisoPuenteHoy } from "./sintesis.js";
 
 export function pintarHoy(raiz) {
   const d = estado.datos;
@@ -37,6 +38,7 @@ export function pintarHoy(raiz) {
 
   html += avisoSemanaHoy();
   html += avisoRepasoHoy();
+  html += avisoRetomarHoy();
 
   if (corto && corto.paso.id !== primera?.res.siguiente?.paso.id) {
     html += `<p class="subtitulo">Si tienes 15 minutos</p>
@@ -50,6 +52,7 @@ export function pintarHoy(raiz) {
       <b>${bandeja}</b> ${bandeja === 1 ? "recurso guardado espera" : "recursos guardados esperan"} que los clasifiques.</a>`;
   }
 
+  html += avisoPuenteHoy();
   html += avisoNovedadesHoy();
 
   html += `<p class="subtitulo">Constancia</p><div class="tarjeta">${calendarioHTML()}</div>`;

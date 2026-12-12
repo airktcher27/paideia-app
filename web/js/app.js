@@ -16,12 +16,13 @@ import { pintarAreas, pintarArea, accionesAreas, editarArea } from "./vistas/are
 import { abrirPaso, sesionEnCurso } from "./vistas/paso.js";
 import { pintarExtras, accionesExtras, manejarClicExtras } from "./vistas/extras.js";
 import { cuentaNovedades, editarFuente } from "./vistas/novedades.js";
-import { colaRepaso } from "./estudio.js";
+import { colaRepaso, repasosCSV, totalRepasos, pesosValidos } from "./estudio.js";
 import { editarConcepto } from "./vistas/glosario.js";
 import { editarTarjeta } from "./vistas/repaso.js";
 import { importarSubrayados } from "./vistas/ficha.js";
 import { pintarEco } from "./vistas/eco.js";
 import { configEco, guardarConfigEco, borrarCacheEco } from "./eco.js";
+import { manejarClicSintesis } from "./vistas/sintesis.js";
 
 // Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
 const ESTILOS = [
@@ -171,7 +172,7 @@ const ACCIONES = { ...accionesRutas, ...accionesRecursos, ...accionesAreas, ...a
 document.addEventListener("click", (e) => {
   if (e.target.closest("dialog")) return;
   const vista = e.target.closest("#vista");
-  if (vista && (manejarClicRutas(e) || manejarClicExtras(e))) return;
+  if (vista && (manejarClicSintesis(e) || manejarClicRutas(e) || manejarClicExtras(e))) return;
   const p = e.target.closest("[data-paso]");
   if (p) { abrirPaso(p.dataset.paso); return; }
   const h = e.target.closest("[data-hecho]");
@@ -324,7 +325,16 @@ function abrirAjustes(enfocar) {
       <div class="ajustes-seccion"><h3>Repaso</h3>
         <div class="fila-campos"><label class="campo"><span>Tarjetas nuevas por día</span><input type="number" name="nuevasPorDia" min="0" max="100" value="${d.ajustes.nuevasPorDia ?? 15}"></label>
         <label class="campo"><span>Cuánto quieres recordar</span><select name="retencion">${[[0.85, "85 % · menos repasos"], [0.9, "90 % · equilibrado"], [0.95, "95 % · más repasos"]].map(([v, t]) => `<option value="${v}" ${Number(d.ajustes.retencion || 0.9) === v ? "selected" : ""}>${t}</option>`).join("")}</select></label></div>
-        <p class="ayuda">El repaso usa FSRS: programa cada tarjeta para cuando estés a punto de olvidarla.</p></div>
+        <p class="ayuda">El repaso usa FSRS: programa cada tarjeta para cuando estés a punto de olvidarla.</p>
+        <label class="casilla"><input type="checkbox" name="mezclar" ${d.ajustes.mezclar !== false ? "checked" : ""}> Mezclar las áreas en cada sesión (cuesta un poco más y se recuerda mejor)</label>
+        <label class="casilla"><input type="checkbox" name="sintesis" ${d.ajustes.sintesis !== false ? "checked" : ""}> Pedirme una síntesis al terminar cada módulo</label>
+        <label class="casilla"><input type="checkbox" name="puentes" ${d.ajustes.puentes !== false ? "checked" : ""}> Mostrar en Hoy una pregunta puente entre áreas</label>
+        <details style="margin-top:10px"><summary class="enlace" style="cursor:pointer">Retención por área y pesos propios de FSRS</summary>
+          <p class="ayuda">Si un área te importa más (por ejemplo, lo que entra en un examen), pídele más retención. Gana la más alta de las áreas de cada tarjeta.</p>
+          <div class="fila-campos">${d.areas.filter((a) => !a.archivada).map((a) => `<label class="campo"><span>${escapar(a.nombre)}</span><select name="ret-${a.id}"><option value="">Como las demás</option>${[0.8, 0.85, 0.9, 0.95, 0.97].map((v) => `<option value="${v}" ${Number(d.ajustes.retencionAreas?.[a.id]) === v ? "selected" : ""}>${Math.round(v * 100)} %</option>`).join("")}</select></label>`).join("")}</div>
+          <p class="ayuda">Con unos 400 repasos o más, FSRS puede ajustarse a tu memoria: descarga tu historial, corre <code>python scripts/optimizar-fsrs.py repasos.csv</code> (está en el repo de Paideia) y pega aquí los números que devuelve.</p>
+          <div class="botones-fila"><button type="button" class="boton" data-ajuste="exportar-repasos">Descargar historial de repasos (${totalRepasos(d)})</button></div>
+          <label class="campo"><span>Pesos propios (vacío = los de fábrica)</span><textarea name="fsrsPesos" rows="2" placeholder="0.212, 1.2931, 2.3065, …">${escapar((d.ajustes.fsrsPesos || []).join(", "))}</textarea></label></details></div>
 
       <div class="ajustes-seccion"><h3>Avisos al celular</h3>
         <label class="casilla"><input type="checkbox" name="avisoRepaso" ${d.ajustes.avisoRepaso ? "checked" : ""}> Avisarme una vez al día si hay tarjetas para repasar</label>
@@ -383,6 +393,7 @@ function abrirAjustes(enfocar) {
           case "biblioteca": traerDeBiblioteca(); break;
           case "lecturas": abrirDialogoLecturas(); break;
           case "koreader": abrirDialogoKoreader(); break;
+          case "exportar-repasos": descargar(`paideia-repasos-${new Date().toISOString().slice(0, 10)}.csv`, repasosCSV(estado.datos), "text/csv"); break;
           case "eco-borrar": await borrarCacheEco(); toast("Copia del índice borrada; se baja de nuevo al buscar"); break;
           case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
@@ -423,6 +434,11 @@ function abrirAjustes(enfocar) {
       d.ajustes.limiteActivas = Math.max(1, Number(f.limite.value) || 3);
       d.ajustes.nuevasPorDia = Math.max(0, Math.min(100, Number(f.nuevasPorDia.value) || 0));
       d.ajustes.retencion = Number(f.retencion.value) || 0.9;
+      Object.assign(d.ajustes, { mezclar: f.mezclar.checked, sintesis: f.sintesis.checked, puentes: f.puentes.checked });
+      d.ajustes.retencionAreas = Object.fromEntries(d.areas.map((a) => [a.id, Number(f[`ret-${a.id}`]?.value) || 0]).filter(([, v]) => v));
+      const pesos = f.fsrsPesos.value.trim() ? f.fsrsPesos.value.replace(/[[\]]/g, "").split(/[\s,;]+/).filter(Boolean).map(Number) : [];
+      if (pesos.length && !pesosValidos(pesos)) { toast("Los pesos deben ser 17, 19 o 21 números; no los cambié."); }
+      else d.ajustes.fsrsPesos = pesos.length ? pesos : null;
       Object.assign(d.ajustes, { avisoRepaso: f.avisoRepaso.checked, avisoNovedades: f.avisoNovedades.checked, horaAviso: f.horaAviso.value, ntfyTema: f.ntfyTema.value.trim(), ntfyServidor: f.ntfyServidor.value.trim() || "https://ntfy.sh", ntfyToken: f.ntfyToken.value.trim() });
       if ((d.ajustes.avisoRepaso || d.ajustes.avisoNovedades) && !d.ajustes.ntfyTema) toast("Falta el tema de ntfy para los avisos.");
       d.ajustes.claves = { ...d.ajustes.claves, openalex: f.openalex.value.trim(), youtube: f.youtube.value.trim() };

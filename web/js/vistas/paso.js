@@ -7,6 +7,11 @@ import { botonesArchivo } from "./lecturas.js";
 import { abrirRecurso } from "./recursos.js";
 import { terminosDePaso, guardarConcepto, nuevaTarjeta, fichaDe, agregarMarca, textoMinuto, leerMinuto, idYoutube } from "../estudio.js";
 import { subir, miniaturasPaso } from "./bocetos.js";
+import {
+  PIDE_RESPUESTA, tieneClave, tarjetaDeRespuesta, guardarRespuestasLectura, PARTES_COMENTARIO, guardarComentario,
+  accionesComprension, programarRelectura, preguntaTutor, cierraModulo, cierraRuta,
+} from "../aprendizaje.js";
+import { abrirSintesis } from "./sintesis.js";
 
 // Una sola sesión a la vez; sobrevive a cerrar el diálogo (y a recargar, guardada en el dispositivo).
 const K_SESION = "paideia:sesion";
@@ -48,13 +53,14 @@ export function abrirPaso(pasoId) {
   const sesion = leerSesion();
   const sesionAqui = sesion?.pasoId === paso.id;
 
-  const tarjetaControl = paso.tipo === "control" ? d.tarjetas.find((t) => t.pasoId === paso.id && t.tipo === "pregunta") : null;
+  const pideRespuesta = PIDE_RESPUESTA.includes(paso.tipo);
+  const tarjetaControl = pideRespuesta ? d.tarjetas.find((t) => t.pasoId === paso.id && t.tipo === "pregunta" && t.pregunta === undefined) : null;
   const yt = rec ? idYoutube(rec.url) : null;
-  const campoTexto = paso.tipo === "control"
-    ? `<label class="campo"><span>Tu respuesta (sin mirar primero; luego revisa)</span><textarea name="respuesta" placeholder="Escribe con tus palabras…">${escapar(av.respuesta || "")}</textarea></label>
-       <label class="casilla"><input type="checkbox" name="alRepaso" ${tarjetaControl && !tarjetaControl.suspendida ? "checked" : ""}> Pasar esta pregunta al repaso (con tu respuesta al reverso)</label>`
-    : `<label class="campo"><span>Notas rápidas</span><textarea name="nota" placeholder="Ideas, dudas, páginas…">${escapar(av.nota || "")}</textarea>
+  const notaRapida = `<label class="campo"><span>Notas rápidas</span><textarea name="nota" placeholder="Ideas, dudas, páginas…">${escapar(av.nota || "")}</textarea>
        <p class="ayuda">Aquí van apuntes cortos de este paso; el resumen y las ideas del recurso van en su ficha de lectura.</p></label>`;
+  const campoTexto = pideRespuesta ? bloqueRespuesta(paso, av, tarjetaControl)
+    : paso.tipo === "comentario" ? bloqueComentario(av) + notaRapida
+    : notaRapida;
 
   abrirDialogo({
     ancho: true,
@@ -67,7 +73,10 @@ export function abrirPaso(pasoId) {
       ${rec ? `<div class="ficha-recurso">${portadaHTML(rec)}<div class="cuerpo"><b>${escapar(rec.titulo)}</b>
         <div class="meta">${[rec.autor, rec.editorial, rec.anio, rec.idioma].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}</div>
         <div class="botones-fila" style="margin-top:8px">${enlacesRecurso(rec)}</div></div></div>` : ""}
+      ${paso.alternativas?.length ? bloqueAlternativas(paso) : ""}
+      ${paso.tipo === "caso" && paso.vineta ? `<div class="vineta"><p class="etiqueta">El caso</p><p>${escapar(paso.vineta)}</p></div>` : ""}
       ${paso.terminos?.length ? bloqueTerminos(d, paso) : ""}
+      ${paso.preguntas?.length && !pideRespuesta ? bloquePreguntas(d, paso, av) : ""}
       ${yt ? bloqueVideo(d, rec, yt) : ""}
       ${paso.tipo === "dibujo" ? `<div class="bloque-bocetos"><p class="subtitulo" style="margin-top:14px">Bocetos de este paso</p><div id="miniaturas-paso"></div>
         <label class="boton chico">📷 Subir foto del boceto<input type="file" accept="image/*" capture="environment" multiple hidden name="fotoBoceto"></label>
@@ -81,7 +90,8 @@ export function abrirPaso(pasoId) {
              <span class="ayuda" style="margin:0">o anota minutos: <input type="number" name="minutos" min="1" max="600" style="width:76px" class="selector"> <button type="button" class="boton chico" data-sesion="manual">Anotar</button></span>`}
         ${av.minutos ? `<span class="ayuda" style="margin:0">Llevas ${duracion(av.minutos)} en este paso.</span>` : ""}</div>
       ${campoTexto}
-      <div class="campo"><span>¿Cuánto lo entendiste?</span><div class="comprension">${Object.entries(COMPRENSION).map(([n, t]) => `<button type="button" class="chip" data-comprension="${n}" aria-pressed="${String(av.comprension) === n}">${"●".repeat(+n)}${"○".repeat(4 - n)} ${t}</button>`).join("")}</div></div>
+      <div class="campo"><span>¿Cuánto lo entendiste?</span><div class="comprension" role="group" aria-label="Cuánto lo entendiste">${Object.entries(COMPRENSION).map(([n, t]) => `<button type="button" class="chip" data-comprension="${n}" aria-pressed="${String(av.comprension) === n}">${"●".repeat(+n)}${"○".repeat(4 - n)} ${t}</button>`).join("")}</div>
+        <div id="acciones-comprension" aria-live="polite">${bloqueAcciones(d, paso, av.comprension)}</div></div>
     </div>
     <div class="dialogo-pie">
       <button class="boton izquierda fantasma" value="ok" data-ir="${anterior || ""}" ${anterior ? "" : "disabled"}>← Anterior</button>
@@ -93,6 +103,7 @@ export function abrirPaso(pasoId) {
       f.querySelectorAll("[data-comprension]").forEach((b) => b.addEventListener("click", () => {
         comprension = Number(b.dataset.comprension);
         f.querySelectorAll("[data-comprension]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        f.querySelector("#acciones-comprension").innerHTML = bloqueAcciones(estado.datos, paso, comprension);
       }));
       f._comprension = () => comprension;
       f.addEventListener("click", (e) => {
@@ -105,6 +116,15 @@ export function abrirPaso(pasoId) {
         const ir = e.target.closest("[data-cerrar-y-ir]");
         if (ir) { e.preventDefault(); guardarTextos(f); dlg.close(); location.hash = ir.getAttribute("href"); return; }
         if (manejarVideo(e, f, rec, yt)) return;
+        if (e.target.closest("[data-ver-clave]")) {
+          const caja = f.querySelector("#clave-paso");
+          caja.hidden = false;
+          e.target.closest("[data-ver-clave]").remove();
+          caja.querySelector("input, button")?.focus();
+          return;
+        }
+        const ac = e.target.closest("[data-accion-comprension]");
+        if (ac) { accionComprension(ac.dataset.accionComprension, f); return; }
         const s = e.target.closest("[data-sesion]");
         if (!s) return;
         const accion = s.dataset.sesion;
@@ -161,7 +181,11 @@ export function abrirPaso(pasoId) {
         guardar(); pintar();
         if (hecho) {
           toast("Paso hecho");
-          if (siguiente) setTimeout(() => abrirPaso(siguiente), 60);
+          const d2 = estado.datos;
+          const rutaCompleta = cierraRuta(d2, ruta);
+          if (cierraModulo(d2, ruta, modulo.id) && d2.ajustes.sintesis !== false) {
+            setTimeout(() => abrirSintesis(ruta.id, modulo.id, { despues: () => rutaCompleta ? abrirSintesis(ruta.id, null, { despues: () => siguiente && abrirPaso(siguiente) }) : siguiente && abrirPaso(siguiente) }), 60);
+          } else if (siguiente) setTimeout(() => abrirPaso(siguiente), 60);
         }
         return;
       }
@@ -191,18 +215,94 @@ export function abrirPaso(pasoId) {
       guardarConcepto(estado.datos, { ...(previo ? { id: previo.id } : { termino, areas: [...ruta.areas], repasar: true }), definicion });
       cambio = true;
     });
-    // Control → tarjeta de pregunta.
+    // Control o caso → tarjeta de pregunta (con la respuesta de referencia al reverso si la ruta la trae).
     if (f.alRepaso) {
-      const d2 = estado.datos;
-      let t = d2.tarjetas.find((x) => x.pasoId === paso.id && x.tipo === "pregunta");
       const respuesta = f.respuesta.value.trim();
-      if (f.alRepaso.checked && respuesta) {
-        if (!t) { t = nuevaTarjeta(d2, { tipo: "pregunta", pasoId: paso.id, areas: [...ruta.areas] }); toast("La pregunta pasa al repaso"); }
-        if (t.frente !== paso.titulo || t.reverso !== respuesta || t.suspendida) { Object.assign(t, { frente: paso.titulo, reverso: respuesta, suspendida: false }); cambio = true; }
-      } else if (t && !f.alRepaso.checked && !t.suspendida) { t.suspendida = true; cambio = true; }
+      const r = tarjetaDeRespuesta(estado.datos, ruta, paso, respuesta, { activa: f.alRepaso.checked && (!!respuesta || tieneClave(paso)) });
+      if (r.nueva) toast("La pregunta pasa al repaso");
+      if (r.cambio) cambio = true;
+    }
+    // Criterios de la respuesta de referencia que cubriste.
+    const criterios = [...f.querySelectorAll("[data-criterio]")];
+    if (criterios.length) {
+      const marcados = criterios.filter((c) => c.checked).map((c) => Number(c.dataset.criterio));
+      const a = estado.datos.progreso[paso.id] || { hecho: false };
+      if (JSON.stringify(a.criterios || []) !== JSON.stringify(marcados)) { estado.datos.progreso[paso.id] = { ...a, criterios: marcados }; cambio = true; }
+    }
+    // Preguntas de la lectura → tarjetas.
+    const preguntas = [...f.querySelectorAll("[data-pregunta-lectura]")];
+    if (preguntas.length) {
+      const respuestas = [];
+      for (const ta of preguntas) respuestas[Number(ta.dataset.preguntaLectura)] = { texto: ta.value, repasar: !!f.querySelector(`[data-repasar-pregunta="${ta.dataset.preguntaLectura}"]`)?.checked };
+      const r = guardarRespuestasLectura(estado.datos, ruta, paso, respuestas);
+      if (r.creadas) toast(r.creadas === 1 ? "Una pregunta pasa al repaso" : `${r.creadas} preguntas pasan al repaso`);
+      if (r.cambio) cambio = true;
+    }
+    // Comentario de texto.
+    if (f.querySelector("[data-comentario]")) {
+      const partes = Object.fromEntries([...f.querySelectorAll("[data-comentario]")].map((ta) => [ta.dataset.comentario, ta.value]));
+      if (guardarComentario(estado.datos, paso.id, partes)) cambio = true;
     }
     if (cambio) guardar();
   }
+
+  function accionComprension(id, f) {
+    const d2 = estado.datos;
+    if (id === "releer") { guardarTextos(f); programarRelectura(d2, paso.id, 3); guardar(); toast("En tres días aparece en Hoy, en «Para retomar»"); return; }
+    if (id === "alternativa") {
+      const alt = paso.alternativas[0];
+      const url = alt.match(/https?:\/\/\S+/)?.[0];
+      if (url) abrirEnlace(url); else f.querySelector(".bloque-alternativas")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (id === "preguntas") { const ta = f.querySelector("[data-pregunta-lectura]"); ta?.scrollIntoView({ behavior: "smooth", block: "center" }); ta?.focus(); return; }
+    if (id === "terminos") { const ta = f.querySelector("[data-termino]"); ta?.scrollIntoView({ behavior: "smooth", block: "center" }); ta?.focus(); return; }
+    if (id === "tutor") {
+      const texto = preguntaTutor(d2, paso.id, f.nota?.value.trim() || "");
+      navigator.clipboard?.writeText(texto).then(() => toast("Pregunta copiada: pégala en Claude"), () => toast("No se pudo copiar"));
+    }
+  }
+}
+
+// ---------- respuesta, clave y criterios (controles y casos) ----------
+function bloqueRespuesta(paso, av, tarjeta) {
+  const conClave = tieneClave(paso);
+  const marcados = new Set(av.criterios || []);
+  const visible = !!(av.respuesta && conClave);
+  return `<label class="campo"><span>${paso.tipo === "caso" ? "Tu análisis: hipótesis, qué preguntarías, qué descartarías" : "Tu respuesta (sin mirar primero; luego revisa)"}</span><textarea name="respuesta" rows="5" placeholder="Escribe con tus palabras…">${escapar(av.respuesta || "")}</textarea></label>
+    ${conClave ? `${visible ? "" : `<button type="button" class="boton chico" data-ver-clave>Ver la respuesta de referencia</button>`}
+      <div class="clave-paso" id="clave-paso" ${visible ? "" : "hidden"}><p class="etiqueta">Respuesta de referencia</p><p>${escapar(paso.clave)}</p>
+        ${paso.criterios?.length ? `<fieldset class="criterios"><legend>¿Tu respuesta tenía…?</legend>${paso.criterios.map((c, i) => `<label class="casilla"><input type="checkbox" data-criterio="${i}" ${marcados.has(i) ? "checked" : ""}> ${escapar(c)}</label>`).join("")}</fieldset>` : ""}</div>` : ""}
+    <label class="casilla"><input type="checkbox" name="alRepaso" ${tarjeta && !tarjeta.suspendida ? "checked" : ""}> Pasar esta pregunta al repaso ${conClave ? "(con la respuesta de referencia al reverso y la tuya para comparar)" : "(con tu respuesta al reverso)"}</label>`;
+}
+
+function bloqueComentario(av) {
+  const c = av.comentario || {};
+  return `<div class="bloque-comentario"><p class="subtitulo" style="margin-top:14px">Comentario del texto</p>
+    ${PARTES_COMENTARIO.map((x) => `<label class="campo"><span>${x.nombre}</span><textarea data-comentario="${x.k}" rows="2" placeholder="${escapar(x.ayuda)}">${escapar(c[x.k] || "")}</textarea></label>`).join("")}</div>`;
+}
+
+function bloquePreguntas(d, paso, av) {
+  const resp = av.respuestas || [];
+  return `<div class="bloque-preguntas"><p class="subtitulo" style="margin-top:14px">Preguntas para recordar <span class="ayuda" style="margin:0">respóndelas sin mirar, al terminar</span></p>
+    ${paso.preguntas.map((q, i) => {
+      const t = d.tarjetas.find((x) => x.pasoId === paso.id && x.pregunta === i);
+      return `<div class="campo pregunta-lectura"><label for="pl-${i}">${escapar(q)}</label><textarea id="pl-${i}" data-pregunta-lectura="${i}" rows="2">${escapar(resp[i] || "")}</textarea>
+        <label class="casilla chica"><input type="checkbox" data-repasar-pregunta="${i}" ${!t || !t.suspendida ? "checked" : ""}> Al repaso</label></div>`;
+    }).join("")}</div>`;
+}
+
+function bloqueAlternativas(paso) {
+  return `<div class="bloque-alternativas"><p class="ayuda"><b>Otras formas de conseguirlo o de entenderlo:</b></p><ul class="lista-ayuda">${paso.alternativas.map((a) => {
+    const url = a.match(/https?:\/\/\S+/)?.[0];
+    return `<li>${escapar(a.replace(url || "", "").trim() || url)}${url ? ` <button type="button" class="enlace" data-abrir="${escapar(url)}">abrir</button>` : ""}</li>`;
+  }).join("")}</ul></div>`;
+}
+
+function bloqueAcciones(d, paso, comprension) {
+  const acc = accionesComprension(d, paso, comprension);
+  if (!acc.length) return "";
+  return `<div class="acciones-comprension"><p class="ayuda" style="margin:8px 0 6px">Si no quedó claro, prueba una de estas:</p><div class="botones-fila">${acc.map((a) => `<button type="button" class="boton chico" data-accion-comprension="${a.id}" title="${escapar(a.detalle)}">${escapar(a.texto)}</button>`).join("")}</div></div>`;
 }
 
 function sumarMinutos(pasoId, m) {

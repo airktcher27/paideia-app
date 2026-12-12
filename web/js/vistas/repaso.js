@@ -5,6 +5,7 @@ import {
   CALIFICACIONES, ESTADOS_TARJETA, ESTADOS_TARJETA_PLURAL, resumenRepaso, buscarConcepto,
 } from "../estudio.js";
 import { abrirDialogo, toast, confirmar, opcionesAreas } from "../ui.js";
+import { tieneHuecos } from "../estudio.js";
 import { editarConcepto } from "./glosario.js";
 
 let filtro = preferencia("filtro-tarjetas", { estado: "", area: "" });
@@ -54,7 +55,7 @@ function filaTarjeta(t) {
   const x = textoTarjeta(estado.datos, t);
   const e = estadoTarjeta(t);
   const cuando = t.fsrs && !t.suspendida ? (new Date(t.fsrs.due) <= new Date() ? "para hoy" : fechaCorta(hoyISO(new Date(t.fsrs.due)))) : "";
-  return `<button type="button" class="recurso" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : "▭"}</span>
+  return `<button type="button" class="recurso" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : t.tipo === "huecos" ? "[ ]" : t.imagen ? "🖼" : "▭"}</span>
     <div class="cuerpo"><div class="recurso-titulo">${escapar(x.frente || "(sin frente)")}</div>
     <div class="meta"><span class="insignia-estado" data-estado="${e}">${ESTADOS_TARJETA[e]}</span>${cuando ? `<span>${cuando}</span>` : ""}${x.pista ? `<span>${escapar(x.pista)}</span>` : ""}</div></div></button>`;
 }
@@ -66,7 +67,7 @@ export function abrirSesionRepaso() {
   let fila = [...cola.vencidas, ...cola.nuevas].map((t) => t.id);
   if (!fila.length) { toast("No hay tarjetas para hoy."); return; }
   const total = fila.length;
-  let hechas = 0, mostrando = false, actual = null;
+  let hechas = 0, mostrando = false, actual = null, desde = Date.now();
   const cuenta = { 1: 0, 2: 0, 3: 0, 4: 0 };
   let quitarTeclas = null;
 
@@ -84,8 +85,10 @@ export function abrirSesionRepaso() {
         const iv = mostrando ? intervalos(d, actual) : null;
         cuerpo.innerHTML = `<div class="progreso-sesion"><span>${hechas} de ${total}${fila.length > total - hechas ? ` · ${fila.length - (total - hechas)} repetidas` : ""}</span>${barra(hechas / total)}</div>
           ${x.pista ? `<p class="etiqueta">${escapar(x.pista)}</p>` : ""}
+          ${medios(x)}
           <div class="frente">${parrafos(x.frente)}</div>
-          ${mostrando ? `<hr><div class="reverso">${parrafos(x.reverso)}</div>${x.extra ? `<p class="ayuda">${escapar(x.extra)}</p>` : ""}` : ""}`;
+          ${mostrando ? `<hr><div class="reverso" aria-live="polite">${parrafos(x.reverso)}</div>${x.extra ? `<div class="ayuda">${parrafos(x.extra)}</div>` : ""}` : ""}`;
+        if (!mostrando) desde = Date.now();
         pie.innerHTML = mostrando
           ? `<button type="button" class="boton fantasma izquierda" data-editar-actual>Editar</button>${CALIFICACIONES.map((c) => `<button type="button" class="boton calificar" data-n="${c.n}" title="${c.ayuda} · tecla ${c.n}"><b>${c.nombre}</b><span>${iv[c.n]}</span></button>`).join("")}`
           : `<button class="boton" value="no">Terminar</button><button type="button" class="boton primario" data-mostrar>Mostrar respuesta <span class="tecla">espacio</span></button>`;
@@ -99,7 +102,7 @@ export function abrirSesionRepaso() {
       };
       const calificar = (n) => {
         if (!actual || !mostrando) return;
-        responder(d, actual, n);
+        responder(d, actual, n, new Date(), (Date.now() - desde) / 1000);
         cuenta[n]++;
         const id = fila.shift();
         // Si vuelve en menos de 20 minutos (aprendiendo), sale otra vez al final de esta sesión.
@@ -132,6 +135,27 @@ export function abrirSesionRepaso() {
   });
 }
 
+// Imagen (subida o enlace) y audio de la tarjeta.
+const medios = (x) => `${x.imagen ? `<img class="imagen-tarjeta" src="${escapar(x.imagen)}" alt="Imagen de la tarjeta">` : ""}${x.audio ? `<audio controls preload="none" src="${escapar(x.audio)}"></audio>` : ""}`;
+
+// Achica una foto a 900 px de lado para que no infle los datos sincronizados.
+export function imagenComoDatos(archivo, lado = 900) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(archivo);
+    img.onload = () => {
+      const k = Math.min(1, lado / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo leer la imagen")); };
+    img.src = url;
+  });
+}
+
 const barra = (p) => `<div class="barra-progreso"><i style="width:${Math.round(p * 100)}%"></i></div>`;
 const parrafos = (t) => String(t || "").split(/\n+/).map((p) => `<p>${escapar(p)}</p>`).join("");
 
@@ -144,8 +168,15 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
   abrirDialogo({
     segundo,
     html: `<div class="dialogo-cuerpo"><h2>${t ? "Editar tarjeta" : "Nueva tarjeta"}</h2>
-      <label class="campo"><span>Frente (pregunta o pista)</span><textarea name="frente" required rows="3">${escapar(v.frente)}</textarea></label>
-      <label class="campo"><span>Reverso (respuesta)</span><textarea name="reverso" required rows="4">${escapar(v.reverso)}</textarea></label>
+      <label class="campo"><span>Frente (pregunta o pista)</span><textarea name="frente" rows="3">${escapar(v.frente)}</textarea>
+        <p class="ayuda">Para una tarjeta de huecos, encierra lo que quieres ocultar entre llaves dobles: La {{amígdala}} procesa el miedo. El reverso queda opcional.</p></label>
+      <label class="campo"><span>Reverso (respuesta)</span><textarea name="reverso" rows="4">${escapar(v.reverso)}</textarea></label>
+      <div class="campo"><span>Imagen o audio (opcional)</span>
+        <div class="botones-fila"><label class="boton chico">🖼 Subir imagen<input type="file" accept="image/*" hidden name="archivoImagen"></label>
+          ${v.imagen ? `<button type="button" class="boton chico fantasma" data-quitar-imagen>Quitar imagen</button>` : ""}</div>
+        <div id="vista-imagen">${v.imagen ? `<img class="imagen-tarjeta" src="${escapar(v.imagen)}" alt="">` : ""}</div>
+        <input type="url" name="audio" placeholder="Enlace a un audio (mp3, ogg…)" value="${escapar(v.audio || "")}">
+        <p class="ayuda">Sirve para láminas de anatomía, obras de arte, partituras o pronunciación en portugués.</p></div>
       <label class="campo"><span>Detalle o ejemplo (opcional)</span><input type="text" name="extra" value="${escapar(v.extra || "")}"></label>
       <div class="campo"><span>Áreas</span><div class="casillas">${opcionesAreas(v.areas)}</div></div>
       ${t ? `<p class="ayuda">${ESTADOS_TARJETA[estadoTarjeta(t)]}${t.historial?.length ? ` · repasada ${t.historial.length} ${t.historial.length === 1 ? "vez" : "veces"}` : ""}${t.fsrs?.lapses ? ` · olvidada ${t.fsrs.lapses}` : ""}</p>` : ""}
@@ -154,6 +185,14 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
       <button class="boton" value="no">Cancelar</button><button class="boton primario" value="ok">Guardar</button></div>`,
     alAbrir: (f, dlg) => {
       f.frente.focus();
+      f._imagen = v.imagen || "";
+      f.archivoImagen.addEventListener("change", async () => {
+        const a = f.archivoImagen.files[0];
+        if (!a) return;
+        try { f._imagen = await imagenComoDatos(a); f.querySelector("#vista-imagen").innerHTML = `<img class="imagen-tarjeta" src="${f._imagen}" alt="">`; }
+        catch (err) { toast(err.message); }
+      });
+      f.querySelector("[data-quitar-imagen]")?.addEventListener("click", (e) => { f._imagen = ""; f.querySelector("#vista-imagen").innerHTML = ""; e.target.remove(); });
       f.querySelector("[data-borrar]")?.addEventListener("click", async () => {
         if (!(await confirmar("¿Borrar esta tarjeta y su historial?", { si: "Borrar", peligro: true }))) return;
         d.tarjetas = d.tarjetas.filter((x) => x.id !== t.id);
@@ -163,8 +202,12 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
       f.querySelector("[data-reiniciar]")?.addEventListener("click", () => { reiniciarTarjeta(t); guardar(); dlg.close(); pintar(); toast("La tarjeta vuelve como nueva"); alGuardar?.(); });
     },
     alEnviar: (f) => {
-      const cambios = { frente: f.frente.value.trim(), reverso: f.reverso.value.trim(), extra: f.extra.value.trim(), areas: [...f.querySelectorAll("[name=areas]:checked")].map((x) => x.value) };
-      if (!cambios.frente || !cambios.reverso) throw new Error("Escribe el frente y el reverso.");
+      const cambios = { frente: f.frente.value.trim(), reverso: f.reverso.value.trim(), extra: f.extra.value.trim(), areas: [...f.querySelectorAll("[name=areas]:checked")].map((x) => x.value),
+        imagen: f._imagen || "", audio: f.audio.value.trim() };
+      const huecos = tieneHuecos(cambios.frente);
+      if (huecos) cambios.tipo = "huecos";
+      else if (t?.tipo === "huecos" || !t) cambios.tipo = datos.tipo || "manual";
+      if (!huecos && (!(cambios.frente || cambios.imagen || cambios.audio) || !cambios.reverso)) throw new Error("Escribe el frente (o sube una imagen) y el reverso.");
       if (t) Object.assign(t, cambios); else nuevaTarjeta(d, { ...datos, ...cambios });
       guardar(); pintar(); alGuardar?.();
       if (!t) toast("Tarjeta creada: sale en el repaso de hoy");
