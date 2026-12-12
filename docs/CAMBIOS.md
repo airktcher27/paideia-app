@@ -1,5 +1,8 @@
 # Cambios
 
+## Sin publicar
+- `release.yml` crea el release como borrador y lo publica al final, con todos los archivos: mientras se arman los instaladores, «Buscar actualizaciones» ya no falla con «Could not fetch a valid release JSON» (pasó con la v0.8.1).
+
 ## 0.8.1 · 12 dic 2026
 - Contenido, serie 2: claves y criterios en los 40 controles de Psicología 6 a 10 y CBS 3 y 4, y casos simulados en Psicología 6, 7, 8 y 10.
 

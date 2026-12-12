@@ -53,6 +53,7 @@ Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las m�
 - **Tauri 2** para tener apps nativas (Windows, Linux, Android) con el mismo código web.
 - **Releases de GitHub como canal**: Obtainium en Android, actualizador firmado en el escritorio. Sin tiendas.
 - **La etiqueta la crea el usuario** y debe coincidir con la versión del código (el flujo lo verifica desde la 0.4.6).
+- **El release nace como borrador y se publica al final** (desde la 0.8.1): el actualizador lee `releases/latest/download/latest.json`, y un release publicado sin archivos todavía lo dejaba sin JSON durante los 10 minutos de compilación. Si un trabajo falla, el release queda en borrador hasta repetirlo.
 - **Los datos y el código en repos distintos**: el de código es público; el de datos es privado y solo guarda texto cifrado.
 
 ## Producto

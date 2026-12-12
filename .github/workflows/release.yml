@@ -33,10 +33,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          # Se crea como borrador y se publica al final (trabajo «publicar»): mientras tanto «latest» sigue siendo la
+          # versión anterior, que sí tiene latest.json, y el actualizador no falla mientras se arman los instaladores.
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Paideia $TAG" --notes "Windows: el .exe (o el .msi) · Linux: .AppImage, .deb o .rpm · Android: el .apk (mejor con Obtainium para recibir actualizaciones)."
+            gh release create "$TAG" --draft --title "Paideia $TAG" --notes "Windows: el .exe (o el .msi) · Linux: .AppImage, .deb o .rpm · Android: el .apk (mejor con Obtainium para recibir actualizaciones)."
           fi
-          echo "id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)" >> "$GITHUB_OUTPUT"
+          # releases/tags/… no ve los borradores; gh release view sí.
+          echo "id=$(gh release view "$TAG" --json databaseId --jq .databaseId)" >> "$GITHUB_OUTPUT"
 
   escritorio:
     needs: crear-release
@@ -148,3 +151,17 @@ jobs:
           fi
           rm -f "$RUNNER_TEMP"/*.jks
           gh release upload "$TAG" "$SALIDA" --clobber
+
+  publicar:
+    # Solo cuando están todos los archivos (instaladores, latest.json y APK). Si algo falla, el release queda en
+    # borrador: se puede volver a correr el trabajo que falló y luego este.
+    needs: [escritorio, android]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx latest.json \
+            || echo "::warning::El release no tiene latest.json: la app de escritorio no verá esta versión."
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
