@@ -1,5 +1,36 @@
 # Cambios
 
+## 0.8.0 · 12 dic 2026
+Todo el plan de mejoras de diciembre en una tanda (doc «Paideia · Plan de mejoras (diciembre 2026)»).
+
+**Aprender mejor**
+- Los pasos pueden traer detalles en el Markdown (líneas con sangría): clave de respuesta, criterios, preguntas de lectura, viñeta de caso y alternativas para conseguir la lectura. Tipos nuevos `[caso]` (caso clínico simulado) y `[comentario]` (comentario de texto guiado por partes).
+- Al responder un control o un caso, se compara con la clave y los criterios y la respuesta puede pasar a una tarjeta. Las preguntas de lectura también.
+- Si marcas que entendiste poco, Paideia propone releer en tres días (aparece en Hoy) o preguntarle a un tutor con el contexto del paso copiado.
+- Síntesis al cerrar cada módulo y cada parte (colección `sintesis`), prueba de entrada opcional al empezar una parte y una pregunta puente entre dos áreas en Hoy.
+- «Agregar las partes que faltan» de una serie de un solo toque.
+
+**Repaso**
+- Tarjetas con huecos (`{{…}}`), con imagen y con voz («Escuchar», tecla v; portugués con voz pt-BR).
+- Las sesiones mezclan las áreas (se puede apagar), cada área puede tener su propia retención y se puede usar pesos FSRS propios (`scripts/optimizar-fsrs.py` los calcula del historial exportado).
+- Cada tarjeta guarda hasta 400 repasos con la hora y los segundos que tardaste; «Exportar repasos» en CSV.
+
+**Leer**
+- Lector de PDF dentro de Paideia (`#leer/<recurso>`, pdf.js): páginas, zoom, recuerda dónde ibas, guarda lo seleccionado como cita con su página y tiene modo enfocado. En Hoy, «Ibas en la página N».
+- KOReader también lee los respaldos `.zip` (elegidos o dentro de la carpeta).
+- En cada paso, «Relacionado en tus lecturas» con Eco.
+
+**Moverse por la app**
+- Menú agrupado (Conceptos y Seguimiento, plegables), paleta de búsqueda con Ctrl+K, enlace para saltar al contenido, foco visible y menos animación si el sistema lo pide. En el celular, el botón «Más» abre el menú completo.
+- Plan de hoy: un orden posible con repasos, relecturas y el siguiente paso, con el tiempo estimado según tu ritmo.
+
+**Por dentro**
+- Las letras de los cinco estilos van dentro de la app (sin Google Fonts).
+- Escritorio con política de seguridad de contenido y permisos de red solo para https.
+- Revisión semanal de enlaces rotos (`revisor/enlaces.mjs`): Pages publica `enlaces.json` y la app marca los enlaces caídos.
+- Diagnóstico en Ajustes (tamaño de los datos, tiempo de guardado, última sincronización) para copiar al pedir ayuda.
+- Pruebas en cada push (`pruebas.yml`), con `cargo check` de la parte nativa; `version.mjs --comprobar` revisa que la versión sea la misma en todos lados.
+
 ## 0.7.0 · 12 dic 2026
 - Buscar por idea (`#eco`): pasajes de tus lecturas, subrayados, clases y notas por lo que dicen, aunque no uses las mismas palabras. En el PC le pregunta a Eco; en el celular usa el índice cifrado que Eco sube a `eco-datos` y convierte la pregunta en vector ahí mismo (Transformers.js). Filtros por fuente, carpeta y fecha; Abrir (PDF en su página con Eco, recurso, nota), Parecidos y Copiar cita.
 - Al buscar aparece «Buscar por idea»; en cada recurso, el botón «En tus lecturas».

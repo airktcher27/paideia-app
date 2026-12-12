@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.7.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos, citas y buscar por idea con Eco)
+**Versión 0.8.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos, citas, buscar por idea con Eco y el plan de mejoras de diciembre: lector de PDF, controles con clave, casos, síntesis, repaso con huecos y voz, paleta Ctrl+K)
 
 > Para retomar el proyecto (arquitectura, decisiones, historial y pendientes) ver [docs/PROYECTO.md](docs/PROYECTO.md).
 
@@ -38,6 +38,13 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Novedades:** sigues temas («computational psychiatry»), autores (eliges a la persona correcta en OpenAlex, sin homónimos) o canales de YouTube. Cada domingo una revisión automática trae lo publicado en la semana y lo deja en *Novedades*; lo que te sirva pasa a la bandeja con su área y su resumen, lo demás se descarta. También hay un botón **Buscar ahora**. Si quieres, un aviso por ntfy dice cuántas llegaron.
 - **Cuadernos de Python** dentro de la app (Pyodide: Python 3.14 compilado para el navegador, sin instalar nada ni servidor). Los pasos prácticos de CBS y Programación traen su cuaderno armado (Rescorla-Wagner, ajuste de α por máxima verosimilitud, tiempos de reacción, detección de señales, dados con NumPy); numpy, pandas, matplotlib y scipy se cargan al importarlos y las gráficas salen debajo de la celda. Tu código se guarda y sincroniza con el paso; se descarga como `.py` (formato `# %%`, el de VS Code, Spyder y Jupytext). Desde el botón **+** también hay un cuaderno libre.
 - **Lecciones interactivas** de la ruta de CBS: un **simulador de Rescorla-Wagner** (adquisición y extinción, bloqueo de Kamin con su grupo control, sobreexpectativa e inhibición condicionada, con deslizadores para α, λ y ensayos) y **tu primer experimento con jsPsych**: una tarea de Stroop de 12 ensayos con teclado (o botones en el celular), tus tiempos por condición, el efecto Stroop y los datos en CSV.
+- **Controles con clave y casos simulados:** los controles traen una respuesta de referencia y criterios para compararte después de escribir la tuya, y cada parte de Psicología tiene un caso clínico inventado para practicar formulación. Las preguntas de lectura y tus respuestas pueden pasar a tarjetas. Los *comentarios de texto* se escriben por partes (tesis, argumento, objeciones, tu postura).
+- **Si algo no quedó claro:** al marcar que entendiste poco, Paideia te propone releer en tres días o copiar una pregunta para un tutor con el contexto del paso.
+- **Síntesis y puentes:** al terminar un módulo o una parte, una síntesis corta con tus palabras (se puede apagar); en Hoy, de vez en cuando, una pregunta que une dos de tus áreas; al empezar una parte, una prueba de entrada opcional.
+- **Repaso con huecos, imagen y voz:** tarjetas tipo «La {{amígdala}} procesa el miedo», con foto, y con lectura en voz alta (tecla v; las de portugués con voz de Brasil). Las sesiones mezclan las áreas, cada área puede tener su retención y puedes exportar tus repasos en CSV para calcular pesos FSRS propios.
+- **Leer el PDF dentro de Paideia:** *Leer aquí* en el paso o la ficha abre el PDF con páginas, zoom y modo enfocado; recuerda dónde ibas (Hoy lo muestra) y lo que seleccionas se guarda como cita con su página.
+- **Plan de hoy y paleta:** Hoy propone un orden posible (repasos, relecturas, siguiente paso) con el tiempo según tu ritmo; **Ctrl+K** busca y salta a cualquier sección, ruta, recurso o concepto. El menú agrupa lo menos usado en *Conceptos* y *Seguimiento*; en el celular, *Más* abre el menú completo.
+- **Diagnóstico** en Ajustes, para copiar al pedir ayuda (tamaño de los datos, tiempo de guardado, última sincronización), y aviso de enlaces caídos en los pasos (se revisan cada lunes).
 - Búsqueda en todo, los cinco estilos de tus apps (Sereno, Daylight, Panel, Gatitos y Tinta) en claro, oscuro o negro, exportar JSON y copia cifrada.
 
 ## Rutas que trae

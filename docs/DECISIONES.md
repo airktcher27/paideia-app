@@ -2,6 +2,21 @@
 
 Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las más nuevas arriba.
 
+## Plan de mejoras en una tanda (dic 2026, v0.8.0)
+
+- **Todo el código de las seis fases sale junto en la 0.8; el contenido nuevo va por series.** El usuario prefirió una sola versión. Escribir claves, criterios y casos para 42 rutas toma más que el código, así que se hace serie por serie (primero Psicología 1 a 5 y CBS 1 y 2) y cada serie cambia la huella de sus rutas (aviso «Actualizar»).
+- **Los detalles de un paso son líneas con sangría debajo del paso**, no un formato aparte: el Markdown sigue siendo legible y las rutas viejas se leen igual.
+- **La huella de una ruta solo incluye los detalles cuando existen**, para que las rutas sin detalles no muestren «Actualizar» por la versión nueva del formato.
+- **El historial de repasos vive dentro de cada tarjeta** (hasta 400, con hora y segundos), no en una colección `repasos` aparte: la mezcla gana por registro y una colección de un registro por repaso crecería sin límite en la sincronización. El CSV exportado es lo que lee el optimizador de FSRS.
+- **Los pesos FSRS propios se calculan fuera de la app** (`scripts/optimizar-fsrs.py`, con el paquete `fsrs` de Python) y se pegan en Ajustes: optimizar en el navegador pediría una dependencia pesada para algo que se hace una vez al año.
+- **El lector de PDF usa pdf.js vendorizado** (`vendor/pdfjs/`, compilación legacy) y se carga solo al abrirlo. En el escritorio el archivo se lee con un comando propio (`leer_lectura`) que solo abre PDF dentro de la carpeta de lecturas, hasta 300 MB.
+- **La política de seguridad del escritorio conserva `'unsafe-inline'`** para estilos y scripts en línea (la app los usa en el HTML y en las vistas); lo que se cerró es la red (`https://*` en el permiso http) y el origen de los scripts.
+- **Las letras van dentro de la app** (woff2 de Fontsource, solo latín, unos 316 KB): la app funciona sin internet desde la primera vez y no le avisa a Google cada vez que se abre.
+- **El lector de .zip es código propio** (`zip-leer.js`, sin ZIP64 ni cifrado) con `DecompressionStream`, en vez de sumar una librería; el escritor que ya había (`zip.js`, el de Notas) no se tocó.
+- **Eco busca solo en cada paso si está a mano** (Eco en el PC o el índice ya cargado); si no, muestra un botón, para no bajar el índice del celular cada vez que se abre un paso.
+- **`enlaces.json` lo publica Pages** después de la revisión semanal, y la app lo lee de ahí: así no hace falta un commit por semana.
+- **La prueba de la parte nativa es `cargo check` en GitHub Actions**, porque en los chats no hay GTK para compilarla.
+
 ## Buscar por idea con Eco (dic 2026, v0.7.0)
 
 - **El índice lo arma Eco en el PC, no Paideia.** Indexar PDFs, clases y notas pide Python, OCR y GPU; Paideia solo pregunta. Así el mismo índice sirve a Inicio, Paideia, Claude Code (MCP) y el celular.
