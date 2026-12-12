@@ -12,6 +12,7 @@ import {
   accionesComprension, programarRelectura, preguntaTutor, cierraModulo, cierraRuta,
 } from "../aprendizaje.js";
 import { abrirSintesis } from "./sintesis.js";
+import { enlaceRoto, cargarEnlaces } from "../enlaces.js";
 
 // Una sola sesión a la vez; sobrevive a cerrar el diálogo (y a recargar, guardada en el dispositivo).
 const K_SESION = "paideia:sesion";
@@ -34,12 +35,15 @@ function enlacesRecurso(r) {
     enlaces.push(`<button type="button" class="boton chico" data-abrir="https://www.buscalibre.com.co/libros/search?q=${q}">Buscalibre</button>`);
   }
   if (!r.url && ["paper", "artículo"].includes(r.tipo) && !r.doi) enlaces.push(`<button type="button" class="boton chico" data-abrir="https://scholar.google.com/scholar?q=${encodeURIComponent(r.titulo)}">Buscar el texto</button>`);
-  enlaces.push(`<button type="button" class="boton chico" data-ir-ficha="${r.id}">Ficha de lectura</button>`);
+  const roto = enlaceRoto(r.url);
+  if (roto) enlaces.unshift(`<p class="ayuda aviso-enlace" style="flex-basis:100%;margin:0 0 4px">⚠ El enlace no respondía en la revisión del ${roto.fecha.slice(8)}/${roto.fecha.slice(5, 7)}. Prueba las otras formas de conseguirlo.</p>`);
+    enlaces.push(`<button type="button" class="boton chico" data-ir-ficha="${r.id}">Ficha de lectura</button>`);
   enlaces.push(`<button type="button" class="boton chico fantasma" data-ver-recurso="${r.id}">Datos</button>`);
   return enlaces.join("");
 }
 
 export function abrirPaso(pasoId) {
+  cargarEnlaces();
   const d = estado.datos;
   const x = buscarPaso(d, pasoId);
   if (!x) { toast("Ese paso ya no existe."); return; }

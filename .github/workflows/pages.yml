@@ -1,4 +1,6 @@
 # Publica la versión web (carpeta web/) en GitHub Pages cada vez que cambia algo en main.
+# Los lunes también revisa los enlaces de las rutas iniciales y publica el resultado en web/enlaces.json
+# (la app lo usa para avisar en un paso cuando su enlace no respondía). Las rutas son públicas: no usa tus datos.
 # En el repo: Settings → Pages → Source: "GitHub Actions".
 name: Publicar web
 
@@ -6,6 +8,8 @@ on:
   push:
     branches: [main]
     paths: ["web/**", "pruebas/**", "revisor/**", ".github/workflows/pages.yml"]
+  schedule:
+    - cron: "17 12 * * 1" # lunes 7:17 a. m. en Bogotá
   workflow_dispatch:
 
 permissions:
@@ -30,6 +34,10 @@ jobs:
           node-version: lts/*
       - name: Pruebas
         run: npm run probar
+      - name: Revisar enlaces de las rutas
+        run: node revisor/enlaces.mjs
+        continue-on-error: true
+        timeout-minutes: 15
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

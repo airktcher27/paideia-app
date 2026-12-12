@@ -1,0 +1,26 @@
+# Corre las pruebas en cada envío a cualquier rama y en cada pull request, para ver si algo se rompió
+# antes de juntarlo con main (la publicación de la web y de las versiones las vuelve a correr).
+name: Pruebas
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - name: Pruebas
+        run: npm run probar
+      - name: Versión igual en todos lados
+        run: node scripts/version.mjs --comprobar

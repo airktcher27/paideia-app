@@ -23,6 +23,7 @@ import { importarSubrayados } from "./vistas/ficha.js";
 import { pintarEco } from "./vistas/eco.js";
 import { configEco, guardarConfigEco, borrarCacheEco } from "./eco.js";
 import { manejarClicSintesis } from "./vistas/sintesis.js";
+import { cargarEnlaces } from "./enlaces.js";
 
 // Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
 const ESTILOS = [
@@ -547,6 +548,7 @@ pintarEstadoSync();
 sync.iniciar();
 revisarCompartido();
 setTimeout(() => traerDeKoreaderAlAbrir(), 4000);
+setTimeout(() => cargarEnlaces(), 3000);
 
 if ("serviceWorker" in navigator && !enTauri() && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
