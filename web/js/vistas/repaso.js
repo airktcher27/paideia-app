@@ -86,6 +86,7 @@ export function abrirSesionRepaso() {
         cuerpo.innerHTML = `<div class="progreso-sesion"><span>${hechas} de ${total}${fila.length > total - hechas ? ` · ${fila.length - (total - hechas)} repetidas` : ""}</span>${barra(hechas / total)}</div>
           ${x.pista ? `<p class="etiqueta">${escapar(x.pista)}</p>` : ""}
           ${medios(x)}
+          ${voz(d, actual) ? `<button type="button" class="boton chico fantasma" data-leer-voz title="Tecla v">🔊 Escuchar</button>` : ""}
           <div class="frente">${parrafos(x.frente)}</div>
           ${mostrando ? `<hr><div class="reverso" aria-live="polite">${parrafos(x.reverso)}</div>${x.extra ? `<div class="ayuda">${parrafos(x.extra)}</div>` : ""}` : ""}`;
         if (!mostrando) desde = Date.now();
@@ -112,6 +113,7 @@ export function abrirSesionRepaso() {
         guardar();
         pintarTarjeta();
       };
+      cuerpo.addEventListener("click", (e) => { if (e.target.closest("[data-leer-voz]") && actual) leerEnVoz(voz(d, actual), textoTarjeta(d, actual).frente); });
       pie.addEventListener("click", (e) => {
         if (e.target.closest("[data-mostrar]")) { mostrando = true; pintarTarjeta(); return; }
         const c = e.target.closest("[data-n]");
@@ -125,6 +127,7 @@ export function abrirSesionRepaso() {
       const teclas = (e) => {
         if (!dlg.open || document.querySelector("#dialogo-2[open]") || e.target.closest("input, textarea, select")) return;
         if (e.key === " " && !mostrando && actual) { e.preventDefault(); mostrando = true; pintarTarjeta(); }
+        else if (e.key === "v" && actual && voz(d, actual)) { e.preventDefault(); leerEnVoz(voz(d, actual), textoTarjeta(d, actual).frente); }
         else if (mostrando && ["1", "2", "3", "4"].includes(e.key)) { e.preventDefault(); calificar(Number(e.key)); }
       };
       document.addEventListener("keydown", teclas);
@@ -133,6 +136,21 @@ export function abrirSesionRepaso() {
     },
     alCerrar: () => { quitarTeclas?.(); guardar(); pintar(); },
   });
+}
+
+// 1.3 · En portugués, la voz del sistema lee el frente (sin bajar nada). Devuelve el idioma o "".
+function voz(d, t) {
+  if (!("speechSynthesis" in window) || !t) return "";
+  const ids = t.areas?.length ? t.areas : t.conceptoId ? (d.conceptos.find((c) => c.id === t.conceptoId)?.areas || []) : [];
+  return ids.some((id) => /portugu|idioma/i.test(`${id} ${d.areas.find((a) => a.id === id)?.nombre || ""}`)) ? "pt-BR" : "";
+}
+function leerEnVoz(idioma, texto) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(texto || "").replace(/_{2,}/g, "…"));
+  u.lang = idioma;
+  const v = speechSynthesis.getVoices().find((x) => x.lang?.replace("_", "-").startsWith("pt"));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
 }
 
 // Imagen (subida o enlace) y audio de la tarjeta.

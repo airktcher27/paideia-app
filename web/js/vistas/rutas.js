@@ -171,6 +171,7 @@ export const accionesRutas = {
   importar: () => abrirImportar(),
   semillas: () => abrirSemillas(),
   "agregar-siguiente": (b) => agregarSiguiente(buscarRuta(estado.datos, b.dataset.ruta)),
+  "agregar-faltantes": (b) => agregarFaltantes(buscarRuta(estado.datos, b.dataset.ruta)),
   "actualizar-ruta": (b) => actualizarDesdeSemilla(buscarRuta(estado.datos, b.dataset.ruta)),
   "editar-ruta": (b) => editarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
   "exportar-ruta": (b) => exportarRuta(buscarRuta(estado.datos, b.dataset.ruta)),
@@ -387,6 +388,22 @@ export async function agregarSiguiente(r, estadoInicial = "por-empezar") {
   return ruta;
 }
 
+// 2.3 · Agrega de una vez todas las partes de la serie que aún no tienes (las que ya están no se tocan).
+export async function agregarFaltantes(r) {
+  const s = semillaPorId(r?.semilla);
+  if (!s) return 0;
+  const d = estado.datos;
+  const faltan = SEMILLAS.filter((x) => x.area === s.area && !d.rutas.some((y) => y.semilla === x.id));
+  if (!faltan.length) return 0;
+  let leidas;
+  try { leidas = await leerSemillas(faltan); } catch { toast("No pude leer las partes que faltan. ¿Hay internet?"); return 0; }
+  let n = 0;
+  for (const x of leidas) if (importarSemilla(x, "por-empezar").nueva) n++;
+  guardar(); pintar();
+  toast(n === 1 ? "Agregué 1 parte por empezar" : `Agregué ${n} partes por empezar`);
+  return n;
+}
+
 // Tarjeta «parte n de N» con enlaces a la anterior y la siguiente.
 function bloqueSerie(r) {
   const s = semillaPorId(r.semilla);
@@ -402,6 +419,7 @@ function bloqueSerie(r) {
       return `<${x ? `a href="#ruta/${x.id}"` : "span"} class="parte ${n === s.parte ? "actual" : ""} ${x?.estado === "terminada" ? "terminada" : ""} ${x ? "" : "falta"}" title="${x ? escapar(x.nombre) : "Todavía no la agregas"}">${n}</${x ? "a" : "span"}>`;
     }).join("")}</div>
     <span class="espaciador"></span>
+    ${SEMILLAS.filter((x) => x.area === s.area && !d.rutas.some((y) => y.semilla === x.id)).length > 1 ? `<button type="button" class="boton chico fantasma" data-accion="agregar-faltantes" data-ruta="${r.id}">Agregar las que faltan</button>` : ""}
     ${rAnt ? `<a class="boton chico fantasma" href="#ruta/${rAnt.id}">← Parte ${ant.parte}</a>` : ""}
     ${rSig ? `<a class="boton chico" href="#ruta/${rSig.id}">Parte ${sig.parte} →</a>` : sig ? `<button type="button" class="boton chico" data-accion="agregar-siguiente" data-ruta="${r.id}">Agregar la parte ${sig.parte}</button>` : ""}</div>`;
 }
