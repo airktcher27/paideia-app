@@ -1,6 +1,6 @@
 # Cambios
 
-## Sin publicar
+## 0.8.1 · 12 dic 2026
 - Contenido, serie 2: claves y criterios en los 40 controles de Psicología 6 a 10 y CBS 3 y 4, y casos simulados en Psicología 6, 7, 8 y 10.
 
 ## 0.8.0 · 12 dic 2026

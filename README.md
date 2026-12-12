@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.8.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos, citas, buscar por idea con Eco y el plan de mejoras de diciembre: lector de PDF, controles con clave, casos, síntesis, repaso con huecos y voz, paleta Ctrl+K)
+**Versión 0.8.1** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos, citas, buscar por idea con Eco y el plan de mejoras de diciembre: lector de PDF, controles con clave, casos, síntesis, repaso con huecos y voz, paleta Ctrl+K)
 
 > Para retomar el proyecto (arquitectura, decisiones, historial y pendientes) ver [docs/PROYECTO.md](docs/PROYECTO.md).
 
