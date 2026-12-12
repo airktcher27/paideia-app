@@ -86,3 +86,12 @@ export async function listarLecturas(raiz) {
   return invocar("listar_lecturas", { raiz });
 }
 export const abrirLectura = (raiz, relativa) => enAndroid() ? invocar("plugin:lecturas|abrir", { raiz, relativa }) : invocar("abrir_lectura", { raiz, relativa });
+
+// ---------- KOReader (escritorio) ----------
+// Comandos propios en src-tauri/src/lib.rs: solo listan y leen statistics.sqlite3 y los metadata.*.lua de los libros.
+export const puedeLeerKoreader = () => puedeAbrirArchivos() && !enAndroid();
+export const buscarKoreader = (raiz) => invocar("buscar_koreader", { raiz }); // → [{ rel, mtime }]
+export async function leerArchivoKoreader(raiz, relativa) {
+  const r = await invocar("leer_koreader", { raiz, relativa });
+  return r instanceof ArrayBuffer ? new Uint8Array(r) : new Uint8Array(r);
+}

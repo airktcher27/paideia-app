@@ -60,13 +60,99 @@ fn abrir_lectura(raiz: String, relativa: String) -> Result<(), String> {
     tauri_plugin_opener::open_path(&ruta, None::<&str>).map_err(|e| e.to_string())
 }
 
+// ---------- KOReader: estadísticas y subrayados ----------
+// Solo se leen dos clases de archivo: la base de estadísticas (statistics.sqlite3) y los metadatos de cada
+// libro (<algo>.sdr/metadata.<ext>.lua). Nada más de la carpeta sale de aquí.
+
+fn es_archivo_koreader(p: &Path) -> bool {
+    let Some(nombre) = p.file_name().and_then(|n| n.to_str()) else { return false };
+    let nombre = nombre.to_ascii_lowercase();
+    if nombre == "statistics.sqlite3" {
+        return true;
+    }
+    let en_sdr = p
+        .parent()
+        .and_then(|d| d.file_name())
+        .and_then(|n| n.to_str())
+        .map(|n| n.to_ascii_lowercase().ends_with(".sdr"))
+        .unwrap_or(false);
+    en_sdr && nombre.starts_with("metadata.") && nombre.ends_with(".lua")
+}
+
+#[derive(serde::Serialize)]
+struct ArchivoKoreader {
+    rel: String,
+    mtime: u64,
+}
+
+fn recorrer_koreader(raiz: &Path, dir: &Path, profundidad: u32, salida: &mut Vec<ArchivoKoreader>) {
+    if profundidad > 8 || salida.len() > 50000 {
+        return;
+    }
+    let Ok(entradas) = std::fs::read_dir(dir) else { return };
+    for e in entradas.flatten() {
+        let p = e.path();
+        let Ok(tipo) = e.file_type() else { continue };
+        if tipo.is_symlink() {
+            continue;
+        }
+        if tipo.is_dir() {
+            recorrer_koreader(raiz, &p, profundidad + 1, salida);
+        } else if es_archivo_koreader(&p) {
+            if let Ok(rel) = p.strip_prefix(raiz) {
+                let partes: Vec<String> = rel.components().map(|c| c.as_os_str().to_string_lossy().to_string()).collect();
+                let mtime = e
+                    .metadata()
+                    .ok()
+                    .and_then(|m| m.modified().ok())
+                    .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                    .map(|d| d.as_millis() as u64)
+                    .unwrap_or(0);
+                salida.push(ArchivoKoreader { rel: partes.join("/"), mtime });
+            }
+        }
+    }
+}
+
+// Lista la base de estadísticas y los metadatos de libros que hay en la carpeta de KOReader (o en un respaldo suyo).
+#[tauri::command]
+fn buscar_koreader(raiz: String) -> Result<Vec<ArchivoKoreader>, String> {
+    let raiz = PathBuf::from(raiz);
+    if !raiz.is_dir() {
+        return Err("No encuentro esa carpeta".into());
+    }
+    let mut salida = Vec::new();
+    recorrer_koreader(&raiz, &raiz, 0, &mut salida);
+    Ok(salida)
+}
+
+// Devuelve el contenido de uno de esos archivos, solo si está dentro de la carpeta elegida.
+#[tauri::command]
+fn leer_koreader(raiz: String, relativa: String) -> Result<tauri::ipc::Response, String> {
+    let base = std::fs::canonicalize(&raiz).map_err(|_| "No encuentro la carpeta de KOReader".to_string())?;
+    let mut ruta = base.clone();
+    for parte in relativa.split('/') {
+        ruta.push(parte);
+    }
+    let ruta = std::fs::canonicalize(&ruta).map_err(|_| "No encuentro el archivo de KOReader".to_string())?;
+    if !ruta.starts_with(&base) || !ruta.is_file() || !es_archivo_koreader(&ruta) {
+        return Err("Ese archivo no se puede leer desde Paideia".into());
+    }
+    let tam = std::fs::metadata(&ruta).map(|m| m.len()).unwrap_or(0);
+    if tam > 256 * 1024 * 1024 {
+        return Err("El archivo es demasiado grande".into());
+    }
+    let bytes = std::fs::read(&ruta).map_err(|e| e.to_string())?;
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     #[allow(unused_mut)]
     let mut app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_http::init())
-        .invoke_handler(tauri::generate_handler![listar_lecturas, abrir_lectura]);
+        .invoke_handler(tauri::generate_handler![listar_lecturas, abrir_lectura, buscar_koreader, leer_koreader]);
     #[cfg(target_os = "android")]
     {
         app = app.plugin(tauri_plugin_lecturas::init());

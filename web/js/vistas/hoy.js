@@ -4,6 +4,7 @@ import { rutasActivas, resumenRuta, pasoCorto, calendario, recursosEnBandeja, bu
 import { barraProgreso, chipsAreas, textoDuracion } from "../ui.js";
 import { avisoRepasoHoy } from "./repaso.js";
 import { avisoNovedadesHoy } from "./novedades.js";
+import { avisoSemanaHoy } from "./semana.js";
 
 export function pintarHoy(raiz) {
   const d = estado.datos;
@@ -34,6 +35,7 @@ export function pintarHoy(raiz) {
     html += `<p class="subtitulo">También en curso</p><div class="rejilla">${resto.map((x) => tarjetaSiguiente(x, false)).join("")}</div>`;
   }
 
+  html += avisoSemanaHoy();
   html += avisoRepasoHoy();
 
   if (corto && corto.paso.id !== primera?.res.siguiente?.paso.id) {

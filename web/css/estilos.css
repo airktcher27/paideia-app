@@ -587,3 +587,31 @@ textarea.texto-md { white-space: pre-wrap; flex: 1; }
 .serie-ruta .parte.actual { background: var(--acento); color: var(--sobre-acento); border-color: var(--acento); }
 .serie-ruta .parte.terminada:not(.actual) { border-color: var(--acento); color: var(--acento); }
 .serie-ruta .parte.falta { opacity: 0.45; border-style: dashed; }
+
+/* Mapa de conceptos (0.6) */
+.mapa-conceptos { position: relative; padding: 0; overflow: hidden; }
+.mapa-conceptos svg { display: block; width: 100%; height: auto; max-height: 72vh; touch-action: none; cursor: grab; background: var(--superficie-2); }
+.mapa-conceptos svg:active { cursor: grabbing; }
+.mapa-controles { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; z-index: 1; }
+.mapa-controles .boton { min-width: 34px; justify-content: center; }
+.mapa-leyenda { margin: 0; padding: 8px 14px 12px; }
+.mapa-conceptos .arista { stroke: var(--texto-3); stroke-width: 1.4; opacity: 0.55; }
+.mapa-conceptos .arista.cruza { stroke-width: 2.6; }
+.mapa-conceptos .arista.fuente { stroke-dasharray: 4 5; opacity: 0.3; stroke-width: 1; }
+.mapa-conceptos .nodo { cursor: pointer; }
+.mapa-conceptos .nodo circle, .mapa-conceptos .nodo rect { stroke: var(--superficie); stroke-width: 2; }
+.mapa-conceptos .nodo.sin-definir circle { fill: var(--superficie) !important; stroke: var(--texto-3); stroke-dasharray: 3 2; }
+.mapa-conceptos .nodo text { font-size: 13px; fill: var(--texto-2); paint-order: stroke; stroke: var(--superficie-2); stroke-width: 3px; pointer-events: none; }
+.mapa-conceptos .nodo.recurso text { font-style: italic; font-size: 12px; fill: var(--texto-3); }
+.mapa-conceptos .nodo:focus { outline: none; }
+.mapa-conceptos .nodo:focus circle { stroke: var(--acento); stroke-width: 3; }
+.mapa-conceptos .mapa-nota { font-size: 12px; fill: var(--texto-3); }
+.mapa-conceptos svg.con-foco .nodo:not(.foco), .mapa-conceptos svg.con-foco .arista:not(.foco) { opacity: 0.15; }
+.mapa-conceptos svg.con-foco .nodo.foco text { fill: var(--texto); font-weight: 600; }
+.mapa-conceptos svg.con-foco .arista.foco { opacity: 0.9; stroke: var(--acento); }
+
+/* Citar (0.6) */
+.cita-apa { padding: 12px 14px; padding-left: calc(14px + 1.5em); text-indent: -1.5em; line-height: 1.55; user-select: text; overflow-wrap: anywhere; }
+.cita-texto { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 6px 0; }
+.cita-texto code { user-select: text; }
+.cita-bib { font-size: 12px; background: var(--superficie-2); padding: 10px 12px; border-radius: var(--radio-chico); overflow-x: auto; user-select: text; }

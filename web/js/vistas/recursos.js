@@ -1,5 +1,6 @@
 // Recursos: el catálogo (libros, papers, videos, cursos…), la bandeja, añadir con datos automáticos y la ficha de cada uno.
 import { estado, escapar, guardar, pintar, normalizar, TIPOS_INFO, ESTADOS_RECURSO, MOTIVOS_ABANDONO, preferencia, guardarPreferencia, duracion, hoyISO } from "../nucleo.js";
+import { abrirExportarBib } from "./citas.js";
 import { buscarRecurso, agregarRecurso, recursosEnBandeja, todosLosPasos, buscarArea } from "../modelo.js";
 import { TIPOS_RECURSO } from "../rutas-md.js";
 import { buscarDatos, queEs } from "../metadatos.js";
@@ -20,10 +21,10 @@ export function pintarRecursos(raiz, grupo) {
     if (filtros.tipo && r.tipo !== filtros.tipo) return false;
     return true;
   });
-  lista = lista.sort((a, b) => (b.editado || 0) - (a.editado || 0) || a.titulo.localeCompare(b.titulo, "es"));
+  ultimaLista = lista = lista.sort((a, b) => (b.editado || 0) - (a.editado || 0) || a.titulo.localeCompare(b.titulo, "es"));
   const usos = contarUsos();
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Recursos</h1><p class="bajada">${d.recursos.length} en el catálogo.</p></div>
-      <div class="botones-fila"><button type="button" class="boton" data-accion="importar-subrayados">Importar subrayados</button><button type="button" class="boton primario" data-accion="nuevo-recurso">+ Añadir</button></div></div>
+      <div class="botones-fila"><button type="button" class="boton fantasma" data-accion="exportar-bib">Exportar BibTeX</button><button type="button" class="boton" data-accion="importar-subrayados">Importar subrayados</button><button type="button" class="boton primario" data-accion="nuevo-recurso">+ Añadir</button></div></div>
     <div class="chips">${grupos.map(([g, n]) => `<a class="chip" href="#recursos/${g}" aria-pressed="${filtros.grupo === g}">${n}</a>`).join("")}</div>
     <div class="filtros"><select class="selector" data-filtro-recurso="area" aria-label="Área"><option value="">Todas las áreas</option>${d.areas.map((a) => `<option value="${a.id}" ${filtros.area === a.id ? "selected" : ""}>${escapar(a.nombre)}</option>`).join("")}</select>
       <select class="selector" data-filtro-recurso="tipo" aria-label="Tipo"><option value="">Todos los tipos</option>${TIPOS_RECURSO.map((t) => `<option value="${t}" ${filtros.tipo === t ? "selected" : ""}>${TIPOS_INFO[t].nombre}</option>`).join("")}</select></div>
@@ -53,7 +54,8 @@ export function manejarCambioRecursos(e) {
   return true;
 }
 
-export const accionesRecursos = { "nuevo-recurso": () => nuevoRecurso() };
+let ultimaLista = [];
+export const accionesRecursos = { "nuevo-recurso": () => nuevoRecurso(), "exportar-bib": () => abrirExportarBib(ultimaLista) };
 
 // ---------- añadir ----------
 export function nuevoRecurso({ entrada = "", bandeja = false } = {}) {

@@ -1,0 +1,4 @@
+sql.js 1.13.0 (SQLite compilado a WebAssembly)
+https://github.com/sql-js/sql.js
+Licencia MIT. Copiados de npm sin cambios: dist/sql-wasm.js y dist/sql-wasm.wasm.
+Paideia lo usa para leer statistics.sqlite3 de KOReader (tiempo de lectura).

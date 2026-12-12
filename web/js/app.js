@@ -8,6 +8,7 @@ import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursos
 import { abrirDialogo, toast, confirmar } from "./ui.js";
 import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos, puedePantallaCompleta, pantallaCompleta } from "./plataforma.js";
 import { abrirDialogoLecturas, carpetaLecturas, nombreCarpetaLecturas } from "./vistas/lecturas.js";
+import { abrirDialogoKoreader, traerDeKoreaderAlAbrir, carpetaKoreader } from "./vistas/koreader.js";
 import { pintarHoy } from "./vistas/hoy.js";
 import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
 import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, nuevoRecurso, guardarCompartido, buscarEnRecursos, filaRecurso } from "./vistas/recursos.js";
@@ -303,6 +304,8 @@ function abrirAjustes(enfocar) {
         <div class="botones-fila"><button type="button" class="boton" data-ajuste="semillas">Rutas iniciales</button><button type="button" class="boton" data-ajuste="importar">Importar ruta en texto</button><button type="button" class="boton" data-ajuste="biblioteca">Traer libros y rutas de Biblioteca</button>${d.ajustes.lineaOcultas?.length ? `<button type="button" class="boton" data-ajuste="linea-ocultas">Mostrar ${d.ajustes.lineaOcultas.length} ${d.ajustes.lineaOcultas.length === 1 ? "semilla oculta" : "semillas ocultas"} de la línea</button>` : ""}</div>
         ${puedeAbrirArchivos() ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="lecturas">Archivos de lectura en este equipo</button></div>
         <p class="ayuda">${carpetaLecturas() ? `Carpeta: ${escapar(nombreCarpetaLecturas())} · ${new Set(d.recursos.flatMap((r) => (r.archivos || []).map((a) => a.normalize("NFC")))).size} archivos vinculados a ${d.recursos.filter((r) => r.archivos?.length).length} recursos.` : "Elige la carpeta donde guardas los PDF y Paideia los abre desde cada recurso."}</p>` : ""}
+        <div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="koreader">KOReader: tiempo de lectura y subrayados</button></div>
+        <p class="ayuda">${carpetaKoreader() ? `Se trae solo al abrir Paideia desde: ${escapar(carpetaKoreader())}.` : "Suma al calendario lo que lees en KOReader y pasa los subrayados a las fichas."}</p>
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
       <div class="ajustes-seccion"><h3>Repaso</h3>
@@ -365,6 +368,7 @@ function abrirAjustes(enfocar) {
           case "importar": dlg.close(); abrirImportar(); break;
           case "biblioteca": traerDeBiblioteca(); break;
           case "lecturas": abrirDialogoLecturas(); break;
+          case "koreader": abrirDialogoKoreader(); break;
           case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
@@ -505,6 +509,7 @@ pintar();
 pintarEstadoSync();
 sync.iniciar();
 revisarCompartido();
+setTimeout(() => traerDeKoreaderAlAbrir(), 4000);
 
 if ("serviceWorker" in navigator && !enTauri() && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});

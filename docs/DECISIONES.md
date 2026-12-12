@@ -39,3 +39,8 @@ Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las m�
 - **Rutas escritas en Markdown importable**, para poder escribirlas a mano o con un asistente y compartirlas.
 - **Novedades semanales por GitHub Actions** (OpenAlex y YouTube) con aviso por ntfy, sin servidor.
 - **Diseño pensado para migrar a un NAS o una Raspberry Pi** más adelante.
+- **KOReader por archivos, no por red** (0.6): Paideia lee la carpeta del lector o el respaldo que deja la Estación; no habla con KOReader ni necesita un plugin. Solo cuenta el tiempo de los libros que son recursos de Paideia, porque lo de la universidad va en Semestre. Emparejar es estricto (md5, ruta, nombre de archivo, título exacto): mejor un libro sin contar que tiempo mal atribuido. Las sesiones de KOReader se distinguen por `origen` y su id por libro y día, así reimportar no duplica.
+- **SQLite con sql.js vendorizado** en vez de un comando de Rust: el mismo código sirve en escritorio, Android (archivo elegido) y web, y se prueba en Node.
+- **Resumen semanal sin metas**: muestra lo hecho y deja escribir una reflexión; no compara con semanas anteriores ni marca objetivos.
+- **Mapa de conceptos sin librería de grafos**: un modelo de fuerzas propio de ~80 líneas con semilla fija (el mismo glosario se dibuja siempre igual) y SVG; evita sumar dependencias a una app sin compilación.
+- **Citas en APA 7 en español por defecto** («y», «s. f.», sin coma antes de «y»), con inglés a un toque. El autor sigue siendo un solo texto: los dos apellidos se escriben «García Márquez, Gabriel». BibTeX en UTF-8 con campos de biblatex (`journaltitle`, `langid`), que Zotero y biber leen.

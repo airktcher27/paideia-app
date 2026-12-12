@@ -4,7 +4,7 @@ Léela antes de trabajar en Paideia (personas o asistentes). Explica qué es, c�
 
 ## Qué es
 
-Un centro de aprendizaje profundo por áreas (Filosofía, Psicología, Artes, Historia, Política, Programación, CBS, Idiomas/Portugués, Literatura). Reúne recursos (libros, artículos, videos, cursos) y los ordena en **rutas progresivas**: 9 series (4 partes cada una; Psicología tiene 10), 42 rutas, unos 1150 pasos, de principiante a muy avanzado. Alrededor de las rutas hay repaso con tarjetas (FSRS), glosario, fichas de lectura, línea de tiempo común, bocetos, progreso, novedades semanales, cuadernos de Python y lecciones interactivas de CBS.
+Un centro de aprendizaje profundo por áreas (Filosofía, Psicología, Artes, Historia, Política, Programación, CBS, Idiomas/Portugués, Literatura). Reúne recursos (libros, artículos, videos, cursos) y los ordena en **rutas progresivas**: 9 series (4 partes cada una; Psicología tiene 10), 42 rutas, unos 1150 pasos, de principiante a muy avanzado. Alrededor de las rutas hay repaso con tarjetas (FSRS), glosario y mapa de conceptos, fichas de lectura con citas APA y BibTeX, el puente con KOReader (tiempo de lectura y subrayados), resumen de la semana, línea de tiempo común, bocetos, progreso, novedades semanales, cuadernos de Python y lecciones interactivas de CBS.
 
 Sin metas ni rachas: solo un calendario de constancia. Sin servidor propio: los datos viven en cada equipo y se sincronizan cifrados con un repo privado de GitHub.
 
@@ -25,11 +25,15 @@ Repos: `airktcher27/paideia-app` (código, **público**) y `airktcher27/paideia-
   - `js/modelo.js` datos y reglas: rutas, pasos, recursos, progreso, importar de Biblioteca, actualizar rutas a su versión nueva (`actualizarRutaDesde`, huella `firmaRuta`).
   - `js/rutas-md.js` formato Markdown de rutas (leer y escribir). `js/semillas.js` lista de las 42 rutas iniciales (`web/rutas/*.md`); cada serie dice cuántas partes tiene (4 por defecto).
   - `js/archivos.js` empareja archivos de lectura con recursos. `js/vistas/lecturas.js` el diálogo y los botones «Abrir PDF».
+  - `js/koreader.js` KOReader: lector de tablas Lua (metadatos `.sdr`), subrayados (formato `annotations` y el viejo `highlight`), estadísticas de `statistics.sqlite3` con sql.js (`vendor/sqljs/`), emparejar libros con recursos (md5 → `doc_path` → nombre de archivo → título exacto) y sesiones `origen: "koreader"` con id `ko-<md5>-<fecha>` (idempotentes; solo crecen). `js/vistas/koreader.js` el diálogo, la carpeta por equipo (`paideia:carpetaKoreader`) y la importación al abrir (escritorio).
+  - `js/semana.js` resumen de una semana (lunes a domingo) y la colección `semanas` (id = lunes, con la reflexión). `js/vistas/semana.js` la vista `#semana[/lunes]` y el aviso de Hoy.
+  - `js/mapa.js` grafo del glosario (relaciones, mismo recurso, recursos como nodos) y disposición Fruchterman-Reingold con semilla fija; `js/vistas/mapa.js` el SVG con zoom, arrastre, filtros y detalle.
+  - `js/citas.js` autores (nombres, instituciones, varios autores), referencia APA 7 en partes con cursiva, cita en el texto, BibTeX con claves únicas. `js/vistas/citas.js` el diálogo Citar y Exportar BibTeX.
   - `js/plataforma.js` todo lo que difiere entre web, escritorio y Android (http sin CORS, actualizador, archivos, pantalla completa con F11).
   - `js/comun/` módulo de sincronización compartido con las otras apps (cifrado AES-GCM, mezcla registro por registro). Ver su `LEEME.md`; se copia idéntico entre apps.
   - `js/vistas/*` una vista por sección. `js/python.js` Pyodide; `js/rescorla.js` y `vistas/leccion.js` lecciones de CBS; `vendor/` jsPsych.
 - `src-tauri/` la app nativa.
-  - `src/lib.rs` plugins (opener, http; updater y process solo en escritorio) y los comandos propios `listar_lecturas` y `abrir_lectura` (escritorio).
+  - `src/lib.rs` plugins (opener, http; updater y process solo en escritorio) y los comandos propios `listar_lecturas`, `abrir_lectura`, `buscar_koreader` y `leer_koreader` (escritorio; los de KOReader solo leen dentro de la carpeta elegida, hasta 8 niveles y 256 MB por archivo).
   - `plugins/tauri-plugin-lecturas/` plugin propio para Android (Kotlin): elegir carpeta con el selector del sistema, listarla y abrir archivos.
   - `capabilities/` permisos: `default.json`, `escritorio.json` (updater y pantalla completa), `android.json` (plugin de lecturas).
 - `revisor/` scripts de GitHub Actions: `avisar.mjs` (aviso de repaso por ntfy, cada hora) y `novedades.mjs` (papers de OpenAlex y videos de YouTube, domingos).
@@ -39,7 +43,7 @@ Repos: `airktcher27/paideia-app` (código, **público**) y `airktcher27/paideia-
 
 ## Datos
 
-Cada cosa es un registro con colección e id (`rutas`, `recursos`, `tarjetas`, `conceptos`, `fichas`, `linea`, `novedades`, …). La mezcla gana por registro, así que editar cosas distintas en dos equipos no choca. Lo que es de un solo equipo (la carpeta de lecturas, filtros, tema) va en preferencias locales, no en los datos.
+Cada cosa es un registro con colección e id (`rutas`, `recursos`, `tarjetas`, `conceptos`, `fichas`, `linea`, `novedades`, `semanas`, …). La mezcla gana por registro, así que editar cosas distintas en dos equipos no choca. Lo que es de un solo equipo (la carpeta de lecturas, filtros, tema) va en preferencias locales, no en los datos.
 
 Rutas iniciales: cada ruta agregada guarda `semilla` (p. ej. `cbs-1`) y `semillaFirma`. Si el archivo de la semilla cambia en una versión nueva, la ruta muestra **Actualizar**, que conserva el avance de los pasos que siguen.
 
@@ -57,6 +61,7 @@ Secretos del repo: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSW
 
 ## Cómo trabajar desde un chat
 
+- En los chats no siempre se puede bajar Chrome para Playwright; en ese caso, además de `npm run probar`, se puede montar las vistas con jsdom (simulando `showModal`) para una prueba de humo.
 - Clonar el repo, trabajar en una copia (las pruebas de navegador buscan la app en `/home/claude/paideia/web`: un enlace simbólico al clon basta) y sincronizar al clon antes de cada commit; correr las pruebas antes de subir.
 - El repo es público: nada personal en él (rutas de carpetas del usuario, su lista de libros, datos de Biblioteca). La muestra de Biblioteca para pruebas vive solo en `pruebas/datos/`, que está en `.gitignore`.
 - Para Android no hay SDK en el entorno de los chats: la parte Kotlin solo se compila en GitHub Actions al etiquetar. Revisar el resultado del trabajo `android` después de cada etiqueta que la toque.
@@ -66,6 +71,8 @@ Secretos del repo: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSW
 
 - Agregar una ruta, una parte o una serie nueva: el archivo en `web/rutas/`, la serie en `js/semillas.js` (con su número de partes si no son 4), la lista de `sw.js` y los conteos de `pruebas/modelo.test.mjs`. Si cambia la numeración de una serie, avisar al usuario: sus archivos de lectura están en carpetas `Área/Parte N`.
 
-- Fase 4 (sin empezar): buscador semántico local (Transformers.js), servidor MCP «Pregúntale a tus apps», mapa de conceptos con una librería de grafos.
-- La Estación del lector (app aparte, en Python) podría enviar al lector los PDFs de los pasos activos y devolver los subrayados como tarjetas candidatas.
+- Fase 4: buscador semántico local (Transformers.js) y servidor MCP «Pregúntale a tus apps», sin empezar. El mapa de conceptos ya existe (0.6, sin librería).
+- KOReader: los respaldos comprimidos en .zip no se leen todavía; en Android y la web solo se elige `statistics.sqlite3` (los subrayados automáticos son de escritorio). Falta saber dónde y cómo guarda la Estación del lector su respaldo.
+- Ideas que quedaron de la lista de diciembre: casos clínicos para practicar, síntesis al cerrar cada parte, revisión semanal de enlaces rotos, leer el PDF dentro de Paideia.
+- La Estación del lector (app aparte, en Python) podría enviar al lector los PDFs de los pasos activos; los subrayados y el tiempo ya vuelven por la carpeta de KOReader (0.6).
 - Posible migración a un NAS o una Raspberry Pi (ver README, «Migrar»).

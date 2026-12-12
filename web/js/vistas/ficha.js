@@ -1,6 +1,8 @@
 // Ficha de lectura de un recurso: resumen, ideas, dudas, subrayados (de KOReader o pegados), notas de video,
 // y de ahí al glosario o al repaso.
 import { estado, escapar, guardar, pintar, tipoInfo, fechaCorta, hoyISO } from "../nucleo.js";
+import { abrirCitar } from "./citas.js";
+import { esCitable } from "../citas.js";
 import { buscarRecurso, agregarRecurso } from "../modelo.js";
 import { fichaDe, COLORES_SUBRAYADO, leerSubrayados, emparejarRecurso, agregarCitas, textoMinuto, idYoutube, conceptoPorTermino } from "../estudio.js";
 import { abrirDialogo, toast, portadaHTML, chipsAreas } from "../ui.js";
@@ -29,6 +31,7 @@ export function pintarFicha(raiz, recursoId) {
       <div class="meta">${[r.autor, r.editorial, r.anio].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}${chipsAreas(r.areas)}</div>
       <div class="botones-fila" style="margin-top:10px">${botonesArchivo(r)}${r.url ? `<button type="button" class="boton chico${r.archivos?.length ? "" : " primario"}" data-abrir="${escapar(r.url)}">${r.archivos?.length ? "Abrir en la web" : "Abrir"}</button>` : ""}
         <button type="button" class="boton chico" data-accion="importar-subrayados" data-recurso-destino="${r.id}">Importar subrayados</button>
+        ${esCitable(r) ? `<button type="button" class="boton chico fantasma" data-citar="${r.id}">Citar</button>` : ""}
         <button type="button" class="boton chico fantasma" data-ver-ficha-recurso="${r.id}">Datos del recurso</button>
         <button type="button" class="boton chico fantasma" data-exportar-ficha="${r.id}">Copiar en Markdown</button></div></div></div>
 
@@ -98,6 +101,8 @@ export function manejarClicFicha(e) {
   if (ab && enFicha) { abrirEnlace(ab.dataset.abrir); return true; }
   const vr = e.target.closest("[data-ver-ficha-recurso]");
   if (vr) { abrirRecurso(vr.dataset.verFichaRecurso); return true; }
+  const ci = e.target.closest("[data-citar]");
+  if (ci) { abrirCitar(ci.dataset.citar); return true; }
   const ex = e.target.closest("[data-exportar-ficha]");
   if (ex) { copiarFicha(ex.dataset.exportarFicha); return true; }
   if (!enFicha) return false;

@@ -67,7 +67,7 @@ export function pintarProgreso(raiz) {
   const rep = resumenRepaso(d, hoy);
   const maxRep = Math.max(1, ...rep.porDia.map((x) => x.n));
 
-  raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Progreso</h1><p class="bajada">Lo que has estudiado, sin metas ni rachas.</p></div></div>
+  raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Progreso</h1><p class="bajada">Lo que has estudiado, sin metas ni rachas.</p></div><a class="boton chico" href="#semana">Resumen de la semana</a></div>
     <div class="cifras-grandes">
       ${cifra(duracion(total) || "0 min", "en total")}${cifra(duracion(suma(hoy.slice(0, 8) + "01")) || "0 min", `en ${MESES[Number(hoy.slice(5, 7)) - 1]}`)}
       ${cifra(duracion(suma(sumarDias(hoy, -6))) || "0 min", "últimos 7 días")}${cifra(String(diasAnio), diasAnio === 1 ? "día con estudio este año" : "días con estudio este año")}

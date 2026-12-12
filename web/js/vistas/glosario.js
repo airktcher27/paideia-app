@@ -25,7 +25,7 @@ export function pintarGlosario(raiz, areaId) {
 
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Glosario</h1>
       <p class="bajada">${d.conceptos.length ? `${d.conceptos.length} conceptos${porDefinir.length ? ` · ${porDefinir.length} por definir` : ""}` : "Los conceptos de cada área, definidos con tus palabras. Al definirlos, pasan al repaso."}</p></div>
-      <div class="botones-fila"><button type="button" class="boton primario" data-accion="nuevo-concepto">+ Concepto</button><a class="boton fantasma" href="#repaso">Repaso</a></div></div>
+      <div class="botones-fila"><button type="button" class="boton primario" data-accion="nuevo-concepto">+ Concepto</button><a class="boton fantasma" href="#mapa">Mapa</a><a class="boton fantasma" href="#repaso">Repaso</a></div></div>
     ${d.conceptos.length ? `<div class="filtros"><input type="search" class="selector" id="buscar-glosario" placeholder="Buscar en el glosario" value="${escapar(filtro.q)}" style="flex:1;min-width:180px">
       <div class="chips" style="margin:0"><button type="button" class="chip" data-area-glosario="" aria-pressed="${!filtro.area}">Todas</button>${areasUsadas.map((a) => `<button type="button" class="chip" data-area-glosario="${a.id}" aria-pressed="${filtro.area === a.id}"><span class="punto-area" style="--color:${a.color}"></span> ${escapar(a.nombre)}</button>`).join("")}</div></div>` : ""}
     ${porDefinir.length ? `<p class="subtitulo">Por definir</p><div class="tarjeta"><p class="ayuda" style="margin-top:0">Vienen de los pasos de repaso o de tus subrayados amarillos. Definirlos con tus palabras es la mitad del aprendizaje.</p>

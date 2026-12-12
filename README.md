@@ -5,7 +5,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 *Paideia* era la palabra griega para la formación completa de una persona; Werner Jaeger tituló así su gran obra sobre la educación griega.
 
-**Versión 0.4.1** (fases 1, 2 y 3, y rutas por niveles)
+**Versión 0.6.0** (fases 1, 2 y 3, rutas por niveles, KOReader, resumen semanal, mapa de conceptos y citas)
 
 > Para retomar el proyecto (arquitectura, decisiones, historial y pendientes) ver [docs/PROYECTO.md](docs/PROYECTO.md).
 
@@ -24,7 +24,11 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Repaso espaciado (FSRS):** tarjetas que vuelven justo antes de que las olvides. Salen del glosario, de los pasos de *repaso* (escribes la definición de cada término), de los *controles* (tu respuesta pasa al reverso) y de tus subrayados. Sesión con teclado (espacio para ver la respuesta, 1–4 para calificar), pronóstico de los próximos 14 días, y en Ajustes cuántas nuevas por día y cuánto quieres recordar.
 - **Glosario** por área: cada concepto con tu definición, un ejemplo, sus fuentes del catálogo y conceptos relacionados (en los dos sentidos). Los que faltan por definir quedan arriba.
 - **Ficha de lectura** de cada recurso: resumen, ideas centrales y preguntas (se guardan solas), los subrayados y las notas del video; se copia en Markdown para Notas u Obsidian.
-- **Subrayados de KOReader:** importas el JSON o el Markdown que exporta (o pegas pasajes). Con tu código de colores, los **amarillos** se proponen para el glosario (intenta adivinar el término) y los **morados** y **rojos** para tarjetas; los cian y grises quedan en la ficha.
+- **Subrayados de KOReader:** en la app de Windows o Linux llegan solos desde la carpeta de KOReader (o el respaldo de la Estación del lector) cada vez que abres Paideia; en cualquier versión también importas el JSON o el Markdown que exporta (o pegas pasajes). Con tu código de colores, los **amarillos** se proponen para el glosario (intenta adivinar el término) y los **morados** y **rojos** para tarjetas; los cian y grises quedan en la ficha.
+- **Tiempo de lectura de KOReader:** Paideia lee las estadísticas de KOReader (`statistics.sqlite3`) y suma al calendario de constancia, como sesiones, el tiempo que leíste cada día los libros que son recursos de tus rutas, sin usar el cronómetro. Lo que lees fuera de Paideia (las lecturas de la universidad, por ejemplo) no cuenta. En escritorio va solo con la carpeta de *Ajustes → Rutas → KOReader*; en Android y en la web eliges el archivo.
+- **Resumen de la semana** (*Semana*): tiempo por día y por área, pasos hechos, recursos terminados, repasos, conceptos nuevos, subrayados y lectura en KOReader, con una reflexión tuya que se guarda sola. Se puede ver cualquier semana y copiar en Markdown. Los domingos y lunes Hoy lo recuerda. Sin metas.
+- **Mapa de conceptos** (*Mapa de conceptos*, o el botón *Mapa* del glosario): el glosario como red. Las líneas llenas son las relaciones que marcas entre conceptos (más gruesas si unen dos áreas); las punteadas, conceptos que salen del mismo recurso. Filtras por área, muestras los recursos como nodos, buscas, acercas y arrastras; al tocar un concepto ves su definición y sus vecinos. Siempre se dibuja igual.
+- **Citar (APA 7 y BibTeX):** en la ficha de cada recurso, *Citar* arma la referencia para la lista final (con cursivas al pegarla en Word o Docs), la cita en el texto («(Winnicott, 1971)» y «Winnicott (1971)») y la entrada BibTeX, en español o en inglés. En *Recursos*, *Exportar BibTeX* descarga un `.bib` con la lista que estás viendo o todo el catálogo, para Zotero o LaTeX. Si un autor tiene dos apellidos, escríbelo como «García Márquez, Gabriel».
 - **Videos con notas por minuto:** en los pasos con un video de YouTube, lo ves dentro del paso y anotas con el minuto en que ibas; tocar el minuto salta a ese punto. Si YouTube no deja reproducirlo ahí, lo abres aparte y anotas el minuto a mano.
 - **Bocetos:** en los pasos de dibujo subes la foto (con la cámara en el celular); la galería los ordena por mes para ver tu avance. Las fotos quedan solo en ese dispositivo (son pesadas para la sincronización) y se descargan todas en un .zip.
 - **Progreso:** tiempo total, del mes y de la semana, minutos por semana, horas por área, avance y comprensión media de cada ruta con fecha estimada, recursos terminados por mes, abandonados por motivo, repasos y el calendario del año. Sin metas ni rachas.
@@ -43,41 +47,47 @@ Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuat
 
 | Serie | Parte | Nivel | Pasos | Horas |
 |---|---|---|---|---|
-| **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 43 |
-|  | 2 · Modelos de aprendizaje y decisión | intermedio | 29 | 70 |
+| **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 54 |
+|  | 2 · Modelos de aprendizaje y decisión | intermedio | 29 | 81 |
 |  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 22 | 78 |
-|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 31 | 79 |
-| **Psicología** | 1 · Fundamentos de la clínica | inicial | 23 | 35 |
-|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 28 | 70 |
-|  | 3 · Técnica psicodinámica y psicoanálisis contemporáneo | avanzado | 33 | 84 |
-|  | 4 · Psicología forense | muy avanzado | 31 | 80 |
-| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 37 | 65 |
-|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 27 | 63 |
-|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 41 | 93 |
+|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 31 | 81 |
+| **Psicología** | 1 · Fundamentos de la clínica | inicial | 25 | 57 |
+|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 32 | 79 |
+|  | 3 · Relaciones objetales: la escuela británica | intermedio | 39 | 103 |
+|  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 32 | 97 |
+|  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 45 | 123 |
+|  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 23 | 62 |
+|  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 31 | 90 |
+|  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 36 | 131 |
+|  | 9 · Otros enfoques en psicoterapia | intermedio | 17 | 43 |
+|  | 10 · Psicología forense | muy avanzado | 31 | 80 |
+| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 37 | 75 |
+|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 27 | 74 |
+|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 41 | 119 |
 |  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 45 | 79 |
-| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 25 | 44 |
-|  | 2 · Ideologías modernas: liberalismo, conservadurismo, socialismo y anarquismo | intermedio | 39 | 54 |
-|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 31 | 65 |
-|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 69 |
-| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 20 | 38 |
-|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 20 | 52 |
-|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 24 | 72 |
-|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 24 | 81 |
+| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 25 | 47 |
+|  | 2 · Ideologías modernas: liberalismo, conservadurismo, socialismo y anarquismo | intermedio | 39 | 64 |
+|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 31 | 69 |
+|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 74 |
+| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 20 | 71 |
+|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 20 | 55 |
+|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 24 | 108 |
+|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 24 | 89 |
 | **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 19 | 45 |
-|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 23 | 66 |
-|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 26 | 87 |
-|  | 4 · Latinoamérica, Colombia hoy y la teoría literaria | muy avanzado | 27 | 91 |
+|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 23 | 102 |
+|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 26 | 113 |
+|  | 4 · Latinoamérica, Colombia hoy y la teoría literaria | muy avanzado | 27 | 164 |
 | **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 30 | 66 |
-|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 30 | 52 |
-|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 24 | 59 |
+|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 30 | 62 |
+|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 24 | 73 |
 |  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 24 | 73 |
 | **Programación** | 1 · Fundamentos de computación | inicial | 23 | 82 |
 |  | 2 · La web: HTML, CSS y JavaScript | intermedio | 25 | 91 |
-|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 20 | 99 |
-|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 30 | 110 |
+|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 20 | 139 |
+|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 30 | 162 |
 | **Portugués** | 1 · A1-A2 desde el español | inicial | 22 | 59 |
 |  | 2 · B1: gramática completa y escucha diaria | intermedio | 20 | 66 |
-|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 18 | 77 |
+|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 18 | 83 |
 |  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 18 | 64 |
 
 Están en `web/rutas/*.md`: puedes corregirlas ahí mismo. Programación es ingeniería de software (CS50, la web, algoritmos, Rust y Tauri); el análisis de datos y los modelos están en CBS.
@@ -222,7 +232,7 @@ Los cuadernos de Python bajan Pyodide de jsDelivr la primera vez. Para no depend
 npm install
 npm run web               # versión web en http://localhost:8080
 npm run tauri dev         # app de escritorio (necesita Rust y, en Linux, libwebkit2gtk-4.1-dev)
-npm run probar            # pruebas de rutas, modelo, repaso, línea, aviso, novedades, lecciones y cuadernos
+npm run probar            # pruebas de Node: rutas, modelo, repaso, línea, aviso, novedades, lecciones, archivos, KOReader, semana, mapa y citas
 python3 pruebas/navegador_fase3.py   # (y navegador.py, navegador_fase2.py) pruebas en Chrome con Playwright
 ```
 
@@ -244,6 +254,11 @@ Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri and
 | `web/js/rescorla.js`, `web/js/vistas/leccion.js` | Simulador de Rescorla-Wagner y la tarea de Stroop |
 | `web/js/vendor/jspsych/` | [jsPsych](https://www.jspsych.org) 8.4.0 y dos plugins, licencia MIT |
 | `web/js/vendor/ts-fsrs.mjs` | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 5.4.2 (algoritmo FSRS-6), licencia MIT |
+| `web/js/koreader.js`, `web/js/vistas/koreader.js` | KOReader: tiempo de lectura (estadísticas en SQLite) y subrayados de las carpetas `.sdr` |
+| `web/js/vendor/sqljs/` | [sql.js](https://sql.js.org) 1.13.0 (SQLite en WebAssembly), licencia MIT |
+| `web/js/semana.js`, `web/js/vistas/semana.js` | Resumen de la semana y su reflexión |
+| `web/js/mapa.js`, `web/js/vistas/mapa.js` | Mapa de conceptos: grafo y disposición por fuerzas, sin librerías |
+| `web/js/citas.js`, `web/js/vistas/citas.js` | Citas APA 7, cita en el texto y BibTeX |
 | `web/js/zip.js` | Descargar los bocetos en .zip (el mismo de Notas) |
 | `web/js/rutas-md.js` | Leer y escribir rutas en Markdown |
 | `web/js/metadatos.js` | Open Library, Crossref, OpenAlex, YouTube |

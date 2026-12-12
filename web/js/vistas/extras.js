@@ -10,6 +10,8 @@ import { pintarLinea, accionesLinea, manejarClicLinea } from "./linea.js";
 import { pintarNovedades, accionesNovedades } from "./novedades.js";
 import { pintarCuaderno } from "./cuaderno.js";
 import { pintarLeccion } from "./leccion.js";
+import { pintarSemana } from "./semana.js";
+import { pintarMapa } from "./mapa.js";
 
 export function pintarExtras(raiz, seccion, id) {
   switch (seccion) {
@@ -18,6 +20,8 @@ export function pintarExtras(raiz, seccion, id) {
     case "ficha": pintarFicha(raiz, id); return true;
     case "bocetos": pintarBocetos(raiz); return true;
     case "progreso": pintarProgreso(raiz); return true;
+    case "semana": pintarSemana(raiz, id); return true;
+    case "mapa": pintarMapa(raiz); return true;
     case "linea": pintarLinea(raiz); return true;
     case "novedades": pintarNovedades(raiz); return true;
     case "cuaderno": pintarCuaderno(raiz, id); return true;

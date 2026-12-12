@@ -18,7 +18,8 @@ export function aRegistros(d) {
   (d.sesiones || []).forEach((x) => r.push({ ...sin(x, "id"), col: "sesiones", id: x.id }));
   // Fase 2: tarjetas de repaso (con su estado FSRS), glosario y fichas de lectura (una por recurso).
   // Fase 3: línea de tiempo y novedades (estas las escribe también la revisión semanal de GitHub Actions).
-  for (const col of ["tarjetas", "conceptos", "fichas", "linea", "novedades"]) (d[col] || []).forEach((x) => r.push({ ...sin(x, "id"), col, id: x.id }));
+  // 0.6: la reflexión de cada semana (id = el lunes).
+  for (const col of ["tarjetas", "conceptos", "fichas", "linea", "novedades", "semanas"]) (d[col] || []).forEach((x) => r.push({ ...sin(x, "id"), col, id: x.id }));
   return r;
 }
 
@@ -42,5 +43,6 @@ export function desdeRegistros(registros) {
     fichas: de("fichas").map((x) => limpiar(x)),
     linea: de("linea").map((x) => limpiar(x)),
     novedades: de("novedades").map((x) => limpiar(x)),
+    semanas: de("semanas").map((x) => limpiar(x)),
   };
 }

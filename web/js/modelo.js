@@ -5,7 +5,7 @@ import { esTipoRecurso } from "./rutas-md.js";
 export const AJUSTES = () => ({ limiteActivas: 3, claves: {}, semillas: [], nuevasPorDia: 15, retencion: 0.9 });
 
 export function datosIniciales() {
-  return { esquema: 1, ajustes: AJUSTES(), areas: AREAS_INICIALES(), recursos: [], rutas: [], progreso: {}, sesiones: [], tarjetas: [], conceptos: [], fichas: [], linea: [], novedades: [] };
+  return { esquema: 1, ajustes: AJUSTES(), areas: AREAS_INICIALES(), recursos: [], rutas: [], progreso: {}, sesiones: [], tarjetas: [], conceptos: [], fichas: [], linea: [], novedades: [], semanas: [] };
 }
 
 export function normalizarDatos(d) {
@@ -15,7 +15,7 @@ export function normalizarDatos(d) {
   d.ajustes.semillas = Array.isArray(d.ajustes.semillas) ? d.ajustes.semillas : [];
   if (!Array.isArray(d.areas)) d.areas = [];
   for (const a of AREAS_INICIALES()) if (!d.areas.some((x) => x.id === a.id)) d.areas.push(a);
-  for (const k of ["recursos", "rutas", "sesiones", "tarjetas", "conceptos", "fichas", "linea", "novedades"]) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ["recursos", "rutas", "sesiones", "tarjetas", "conceptos", "fichas", "linea", "novedades", "semanas"]) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.progreso || typeof d.progreso !== "object") d.progreso = {};
   for (const r of d.recursos) {
     r.areas = Array.isArray(r.areas) ? r.areas : [];

@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.6.0 · 12 dic 2026
+- KOReader: el tiempo que lees en el lector los libros de tus rutas se suma al calendario de constancia (estadísticas `statistics.sqlite3`, leídas con sql.js), y en Windows y Linux los subrayados llegan solos a la ficha de cada recurso desde la carpeta de KOReader o el respaldo de la Estación, cada vez que abres Paideia. Ajustes → Rutas → KOReader.
+- Resumen de la semana (`#semana`): tiempo por día y área, pasos, recursos terminados, repasos, conceptos, subrayados, lectura en KOReader y una reflexión que se guarda y sincroniza (colección `semanas`). Copiar en Markdown; aviso en Hoy los domingos y lunes.
+- Mapa de conceptos (`#mapa`): el glosario como red, con filtros por área, recursos como nodos, búsqueda, zoom y arrastre (también con dos dedos).
+- Citar: en la ficha, referencia APA 7 (con cursivas al pegar), cita en el texto y BibTeX, en español o inglés; en Recursos, Exportar BibTeX (`.bib` para Zotero o LaTeX).
+- README al día (versión, tabla de las 42 rutas con Psicología en 10 partes y horas recalculadas).
+
 ## 0.5.1 · 7 dic 2026
 - La página de cada área muestra primero su serie en orden (parte 1, 2, 3…) y debajo, en «De otras áreas», las rutas de otras series que también la tocan (CBS y Portugués 4 en Psicología, Filosofía 4 en Política). El área principal de una ruta es la primera de su lista de áreas.
 
