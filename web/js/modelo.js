@@ -5,7 +5,7 @@ import { esTipoRecurso } from "./rutas-md.js";
 export const AJUSTES = () => ({ limiteActivas: 3, claves: {}, semillas: [], nuevasPorDia: 15, retencion: 0.9 });
 
 export function datosIniciales() {
-  return { esquema: 1, ajustes: AJUSTES(), areas: AREAS_INICIALES(), recursos: [], rutas: [], progreso: {}, sesiones: [], tarjetas: [], conceptos: [], fichas: [], linea: [], novedades: [], semanas: [] };
+  return { esquema: 1, ajustes: AJUSTES(), areas: AREAS_INICIALES(), recursos: [], rutas: [], progreso: {}, sesiones: [], tarjetas: [], conceptos: [], fichas: [], linea: [], novedades: [], semanas: [], sintesis: [] };
 }
 
 export function normalizarDatos(d) {
@@ -15,7 +15,7 @@ export function normalizarDatos(d) {
   d.ajustes.semillas = Array.isArray(d.ajustes.semillas) ? d.ajustes.semillas : [];
   if (!Array.isArray(d.areas)) d.areas = [];
   for (const a of AREAS_INICIALES()) if (!d.areas.some((x) => x.id === a.id)) d.areas.push(a);
-  for (const k of ["recursos", "rutas", "sesiones", "tarjetas", "conceptos", "fichas", "linea", "novedades", "semanas"]) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ["recursos", "rutas", "sesiones", "tarjetas", "conceptos", "fichas", "linea", "novedades", "semanas", "sintesis"]) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.progreso || typeof d.progreso !== "object") d.progreso = {};
   for (const r of d.recursos) {
     r.areas = Array.isArray(r.areas) ? r.areas : [];
@@ -104,6 +104,7 @@ export function crearRutaDesde(d, leida, { estado = "por-empezar", semilla = nul
     id: nuevoId(), nombre: leida.nombre || "Ruta sin nombre", areas, nivel: leida.nivel || "", objetivo: leida.objetivo || "",
     descripcion: leida.descripcion || "", fuente: leida.fuente || "", estado, semilla, creada: ahora, editada: ahora,
     serie: leida.serie || "", parte: leida.parte || null, requiere: leida.requiere || [], modulos,
+    revisada: leida.revisada || "", referencias: leida.referencias || [],
   };
   if (semilla) ruta.semillaFirma = firmaRuta(leida);
   d.rutas.push(ruta);
@@ -116,10 +117,27 @@ const normalizarTexto = (s) => String(s || "").normalize("NFD").replace(/[\u0300
 const clavePaso = (p) => `${p.tipo}|${normalizarTexto(p.titulo)}`;
 const raizTitulo = (p) => `${p.tipo}|${normalizarTexto(String(p.titulo).split(/\s[—–-]\s/)[0])}`;
 
+// Detalles opcionales de un paso escritos con sangría en el Markdown.
+export const DETALLES_PASO = ["clave", "criterios", "preguntas", "vineta", "alternativas"];
+export function detallesPaso(p) {
+  const det = {};
+  for (const k of DETALLES_PASO) {
+    const v = p?.[k];
+    if (Array.isArray(v) ? v.length : v) det[k] = Array.isArray(v) ? [...v] : v;
+  }
+  return det;
+}
+
 // Huella del contenido de una ruta leída de Markdown: cambia si cambia cualquier módulo, paso, hora o nota.
 export function firmaRuta(leida) {
   const texto = JSON.stringify([leida.nombre, leida.nivel, leida.objetivo, leida.descripcion, leida.requiere,
-    (leida.modulos || []).map((m) => [m.nombre, m.objetivo, m.pasos.map((p) => [p.tipo, p.titulo, p.nota, p.minutos, !!p.opcional, p.terminos, p.recurso])])]);
+    (leida.modulos || []).map((m) => [m.nombre, m.objetivo, m.pasos.map((p) => {
+      const base = [p.tipo, p.titulo, p.nota, p.minutos, !!p.opcional, p.terminos, p.recurso];
+      // Los detalles (clave, preguntas…) solo entran si existen: así las rutas sin ellos no cambian de firma.
+      const det = detallesPaso(p);
+      return Object.keys(det).length ? [...base, det] : base;
+    })])]
+    .concat(leida.revisada || leida.referencias?.length ? [[leida.revisada || "", leida.referencias || []]] : []));
   let h = 2166136261;
   for (let i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 16777619); }
   return (h >>> 0).toString(36);
@@ -162,6 +180,7 @@ export function actualizarRutaDesde(d, ruta, leida) {
     nombre: leida.nombre || ruta.nombre, areas: areas.length ? areas : ruta.areas, nivel: leida.nivel || "", objetivo: leida.objetivo || "",
     descripcion: leida.descripcion || "", fuente: leida.fuente || ruta.fuente, serie: leida.serie || "", parte: leida.parte || null,
     requiere: leida.requiere || [], modulos, editada: Date.now(), semillaFirma: firmaRuta(leida),
+    revisada: leida.revisada || "", referencias: leida.referencias || [],
   });
   marcarLeidosPrevios(d, ruta);
   return { conservados, nuevos: todosLosPasos(ruta).length - conservados - guardar.length, retirados: viejos.length - conservados, guardados: retiradosConAvance.length, recursosNuevos: nuevos };
@@ -176,6 +195,7 @@ function construirModulos(d, leida, areas) {
         if (p.terminos?.length) paso.terminos = p.terminos;
         if (p.cuaderno) paso.cuaderno = p.cuaderno;
         if (p.leccion) paso.leccion = p.leccion;
+        Object.assign(paso, detallesPaso(p));
         if (esTipoRecurso(p.tipo)) {
           const { recurso, nuevo } = agregarRecurso(d, {
             tipo: p.tipo, titulo: p.titulo, autor: p.recurso?.autor || "", editorial: p.recurso?.editorial || "",

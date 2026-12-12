@@ -13,13 +13,29 @@ export const CALIFICACIONES = [
 export const ESTADOS_TARJETA = { nueva: "Nueva", aprendiendo: "Aprendiendo", repaso: "En repaso", reaprendiendo: "Reaprendiendo", suspendida: "Suspendida" };
 export const ESTADOS_TARJETA_PLURAL = { nueva: "nuevas", aprendiendo: "aprendiendo", repaso: "en repaso", reaprendiendo: "reaprendiendo", suspendida: "suspendidas" };
 
-let motorCache = null;
-function motor(d) {
-  const retencion = Math.min(0.97, Math.max(0.7, Number(d.ajustes?.retencion) || 0.9));
-  if (!motorCache || motorCache.retencion !== retencion) {
-    motorCache = { retencion, f: fsrs(generatorParameters({ request_retention: retencion, maximum_interval: 3650, enable_fuzz: true, enable_short_term: true })) };
+// Un motor por combinación de retención y pesos. Los pesos propios salen de optimizar tu historial
+// (scripts/optimizar-fsrs.py) y se pegan en Ajustes; sin ellos se usan los de fábrica de FSRS.
+const motores = new Map();
+const acotar = (r) => Math.min(0.97, Math.max(0.7, Number(r) || 0.9));
+export function pesosValidos(w) {
+  return Array.isArray(w) && [17, 19, 21].includes(w.length) && w.every((x) => Number.isFinite(Number(x)));
+}
+// Retención deseada para una tarjeta: la de su área si la fijaste, si no la general.
+export function retencionDe(d, t) {
+  const porArea = d.ajustes?.retencionAreas || {};
+  const propias = (t?.areas || []).map((a) => porArea[a]).filter((x) => Number(x) > 0);
+  return acotar(propias.length ? Math.max(...propias.map(Number)) : d.ajustes?.retencion);
+}
+function motor(d, t = null) {
+  const retencion = retencionDe(d, t);
+  const w = pesosValidos(d.ajustes?.fsrsPesos) ? d.ajustes.fsrsPesos.map(Number) : null;
+  const clave = `${retencion}|${w ? w.join(",") : ""}`;
+  if (!motores.has(clave)) {
+    const p = { request_retention: retencion, maximum_interval: 3650, enable_fuzz: true, enable_short_term: true };
+    if (w) p.w = w;
+    motores.set(clave, fsrs(generatorParameters(p)));
   }
-  return motorCache.f;
+  return motores.get(clave);
 }
 
 const comoCarta = (t, ahora) => (t.fsrs ? { ...t.fsrs } : createEmptyCard(ahora));
@@ -45,14 +61,34 @@ export function textoTarjeta(d, t) {
     const c = buscarConcepto(d, t.conceptoId);
     if (c) return { frente: c.termino, reverso: c.definicion, extra: c.ejemplo || "", pista: "Concepto" };
   }
+  if (t.tipo === "huecos") {
+    const h = leerHuecos(t.frente);
+    return { frente: h.pregunta, reverso: h.respuesta, extra: [t.reverso, t.extra].filter(Boolean).join("\n"), pista: "Completa los huecos", huecos: h.huecos, imagen: t.imagen || "", audio: t.audio || "" };
+  }
   const fuente = t.recursoId ? d.recursos.find((r) => r.id === t.recursoId) : null;
   return {
     frente: t.frente, reverso: t.reverso, extra: t.extra || "",
-    pista: t.tipo === "cita" ? `Subrayado${fuente ? ` · ${fuente.titulo}` : ""}` : t.tipo === "pregunta" ? "Pregunta de control" : fuente ? fuente.titulo : "",
+    pista: t.tipo === "cita" ? `Subrayado${fuente ? ` · ${fuente.titulo}` : ""}` : t.tipo === "pregunta" ? (t.pista || "Pregunta de control") : t.tipo === "caso" ? "Caso clínico" : fuente ? fuente.titulo : "",
+    imagen: t.imagen || "", audio: t.audio || "",
   };
 }
 
-const util = (d, t) => { const x = textoTarjeta(d, t); return !!(String(x.frente || "").trim() && String(x.reverso || "").trim()); };
+// ---------- tarjetas de huecos ----------
+// "La {{amígdala}} procesa el miedo" o con el formato de Anki "{{c1::amígdala::estructura}}".
+export function leerHuecos(texto) {
+  const huecos = [];
+  const re = /\{\{(?:c\d+::)?(.+?)(?:::(.+?))?\}\}/g;
+  const pregunta = String(texto || "").replace(re, (_, resp, pista) => { huecos.push(resp.trim()); return pista ? `[… ${pista.trim()}]` : "[…]"; });
+  const respuesta = String(texto || "").replace(re, (_, resp) => `«${resp.trim()}»`);
+  return { pregunta, respuesta, huecos };
+}
+export const tieneHuecos = (texto) => leerHuecos(texto).huecos.length > 0;
+
+const util = (d, t) => {
+  const x = textoTarjeta(d, t);
+  if (t.tipo === "huecos") return !!x.huecos?.length;
+  return !!((String(x.frente || "").trim() || x.imagen || x.audio) && String(x.reverso || "").trim());
+};
 export const vencida = (t, ahora = new Date()) => !t.suspendida && !!t.fsrs && new Date(t.fsrs.due) <= ahora;
 export const nuevasIntroducidas = (d, hoy = hoyISO()) => d.tarjetas.filter((t) => t.historial?.[0]?.f === hoy).length;
 
@@ -62,20 +98,63 @@ export function colaRepaso(d, ahora = new Date()) {
   const cupo = Math.max(0, (d.ajustes.nuevasPorDia ?? 15) - nuevasIntroducidas(d, hoyISO(ahora)));
   const sinVer = d.tarjetas.filter((t) => !t.suspendida && !t.fsrs && util(d, t)).sort((a, b) => a.creada - b.creada);
   const nuevas = sinVer.slice(0, cupo);
-  return { vencidas, nuevas, total: vencidas.length + nuevas.length, nuevasEnEspera: sinVer.length - nuevas.length };
+  const mezclar = d.ajustes.mezclar !== false;
+  return {
+    vencidas: mezclar ? intercalar(vencidas, (t) => areaPrincipal(d, t)) : vencidas,
+    nuevas: mezclar ? intercalar(nuevas, (t) => areaPrincipal(d, t)) : nuevas,
+    total: vencidas.length + nuevas.length, nuevasEnEspera: sinVer.length - nuevas.length,
+  };
 }
 
-export function responder(d, t, n, ahora = new Date()) {
+function areaPrincipal(d, t) {
+  if (t.areas?.[0]) return t.areas[0];
+  const c = t.conceptoId ? buscarConcepto(d, t.conceptoId) : null;
+  return c?.areas?.[0] || "";
+}
+// Repaso mezclado: alterna las áreas (una de cada una, por turnos) sin cambiar el orden dentro de cada área.
+// Estudiar temas intercalados cuesta un poco más, pero se recuerda mejor que en bloques.
+export function intercalar(lista, claveDe) {
+  const grupos = new Map();
+  for (const x of lista) { const k = claveDe(x); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(x); }
+  if (grupos.size < 2) return lista;
+  const filas = [...grupos.values()];
+  const out = [];
+  for (let i = 0; out.length < lista.length; i++) for (const g of filas) if (g[i]) out.push(g[i]);
+  return out;
+}
+
+// Cada repaso queda en el historial de la tarjeta con la hora exacta y los segundos que tardaste:
+// es lo que necesita el optimizador de FSRS para calcular pesos a la medida de tu memoria.
+export const MAX_HISTORIAL = 400;
+export function responder(d, t, n, ahora = new Date(), segundos = null) {
   const antes = estadoTarjeta(t);
-  const { card } = motor(d).next(comoCarta(t, ahora), ahora, n);
+  const { card } = motor(d, t).next(comoCarta(t, ahora), ahora, n);
   t.fsrs = aJSON(card);
-  t.historial = [...(t.historial || []), { f: hoyISO(ahora), n, e: antes }].slice(-60);
+  const h = { f: hoyISO(ahora), n, e: antes, t: ahora.getTime() };
+  if (Number.isFinite(segundos) && segundos > 0) h.s = Math.min(600, Math.round(segundos));
+  t.historial = [...(t.historial || []), h].slice(-MAX_HISTORIAL);
   return t;
 }
 
+// Historial para el optimizador: una fila por repaso, en el formato de fsrs-optimizer
+// (card_id, review_time en milisegundos, review_rating, review_state, review_duration en milisegundos).
+export function repasosCSV(d) {
+  const ESTADO = { nueva: 0, aprendiendo: 1, repaso: 2, reaprendiendo: 3 };
+  const filas = ["card_id,review_time,review_rating,review_state,review_duration"];
+  for (const t of d.tarjetas) {
+    for (const h of t.historial || []) {
+      const ms = h.t || Date.parse(`${h.f}T12:00:00`);
+      if (!Number.isFinite(ms)) continue;
+      filas.push([t.id, ms, h.n, ESTADO[h.e] ?? 2, (h.s || 0) * 1000].join(","));
+    }
+  }
+  return filas.join("\n") + "\n";
+}
+export const totalRepasos = (d) => d.tarjetas.reduce((n, t) => n + (t.historial?.length || 0), 0);
+
 // Cuándo volvería a salir con cada respuesta (para los botones).
 export function intervalos(d, t, ahora = new Date()) {
-  const s = motor(d).repeat(comoCarta(t, ahora), ahora);
+  const s = motor(d, t).repeat(comoCarta(t, ahora), ahora);
   return Object.fromEntries(CALIFICACIONES.map(({ n }) => [n, textoIntervalo(new Date(s[n].card.due) - ahora)]));
 }
 

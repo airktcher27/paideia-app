@@ -13,13 +13,21 @@
 //   objetivo: una frase
 //   - [tipo] Título — nota o tramo · 45 min · autor: … · ed: … · url:https://… · isbn:… · doi:… · idioma: … · opcional
 //     (y, en pasos prácticos: cuaderno: rescorla-wagner · lección: jspsych)
+//     Debajo de un paso, líneas con sangría (dos espacios o más) agregan detalles:
+//       clave: respuesta de referencia (controles y casos)
+//       criterios: lo que debe tener una buena respuesta, separado por ;
+//       pregunta: una pregunta para recordar lo leído (se puede repetir)
+//       viñeta: el relato de un caso clínico ([caso])
+//       alternativa: otro lugar donde conseguir la lectura (se puede repetir)
+//
+//   En la cabecera también: revisada: 2026-12 · referencias: Manual X; Programa Y
 //
 // Tipos de paso: los de RECURSO (libro, capítulo, artículo, paper, enciclopedia, video, curso, podcast, web, obra,
 // notebook) apuntan a un recurso del catálogo; los de ACTIVIDAD (actividad, ejercicio, dibujo, proyecto, control,
 // repaso) son trabajo tuyo. Es independiente del navegador para poder probarlo en Node.
 
 export const TIPOS_RECURSO = ["libro", "capítulo", "artículo", "paper", "enciclopedia", "video", "curso", "podcast", "web", "obra", "notebook"];
-export const TIPOS_ACTIVIDAD = ["actividad", "ejercicio", "dibujo", "proyecto", "control", "repaso"];
+export const TIPOS_ACTIVIDAD = ["actividad", "ejercicio", "dibujo", "proyecto", "control", "repaso", "caso", "comentario"];
 export const TIPOS = [...TIPOS_RECURSO, ...TIPOS_ACTIVIDAD];
 
 const sinTildes = (t) => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
@@ -30,6 +38,7 @@ const ALIAS = {
   article: "artículo", course: "curso", sitio: "web", pagina: "web", link: "web", enlace: "web", obra: "obra",
   cuaderno: "notebook", jupyter: "notebook", tarea: "ejercicio", practica: "ejercicio", quiz: "control",
   pregunta: "control", tarjetas: "repaso", conceptos: "repaso", boceto: "dibujo",
+  "caso clinico": "caso", vineta: "caso", "comentario de texto": "comentario",
 };
 export function normalizarTipo(t) {
   const s = sinTildes(t);
@@ -39,7 +48,12 @@ export function normalizarTipo(t) {
 }
 export const esTipoRecurso = (t) => TIPOS_RECURSO.includes(t);
 
-const CLAVES_RUTA = { area: "areas", areas: "areas", nivel: "nivel", objetivo: "objetivo", fuente: "fuente", requiere: "requiere", serie: "serie", parte: "parte" };
+const CLAVES_RUTA = { area: "areas", areas: "areas", nivel: "nivel", objetivo: "objetivo", fuente: "fuente", requiere: "requiere", serie: "serie", parte: "parte",
+  revisada: "revisada", referencias: "referencias" };
+// Detalles de un paso, en líneas con sangría debajo de él. Las de lista se pueden repetir.
+const CLAVES_DETALLE = { clave: "clave", respuesta: "clave", criterios: "criterios", criterio: "criterios",
+  pregunta: "preguntas", preguntas: "preguntas", vineta: "vineta", caso: "vineta", alternativa: "alternativas", alternativas: "alternativas" };
+const DETALLE_LISTA = { criterios: ";", preguntas: null, alternativas: null };
 const CLAVES_ATRIBUTO = { autor: "autor", autores: "autor", ed: "editorial", editorial: "editorial", ano: "anio", anio: "anio", "año": "anio",
   idioma: "idioma", url: "url", isbn: "isbn", doi: "doi" };
 // Del paso mismo (no del recurso): un cuaderno de Python de web/cuadernos/ o una lección interactiva de Paideia.
@@ -93,11 +107,22 @@ export function leerPaso(linea) {
   return paso;
 }
 
+function agregarDetalle(paso, destino, valor) {
+  if (!valor) return;
+  if (destino in DETALLE_LISTA) {
+    const sep = DETALLE_LISTA[destino];
+    const nuevos = sep ? valor.split(new RegExp(`\\s*${sep}\\s*`)).filter(Boolean) : [valor];
+    paso[destino] = [...(paso[destino] || []), ...nuevos];
+  } else {
+    paso[destino] = paso[destino] ? `${paso[destino]} ${valor}` : valor; // una línea larga partida en dos
+  }
+}
+
 // Texto → { ruta, avisos }. ruta = { nombre, areas[], nivel, objetivo, fuente, requiere[], serie, parte, descripcion, modulos[] }
 export function leerRutaMarkdown(texto) {
   const lineas = String(texto ?? "").replace(/\r/g, "").split("\n");
   const avisos = [];
-  const ruta = { nombre: "", areas: [], nivel: "", objetivo: "", fuente: "", requiere: [], serie: "", parte: null, descripcion: "", modulos: [] };
+  const ruta = { nombre: "", areas: [], nivel: "", objetivo: "", fuente: "", requiere: [], serie: "", parte: null, revisada: "", referencias: [], descripcion: "", modulos: [] };
   let modulo = null;
   let enCabecera = false; // justo después de un título: se leen "clave: valor"
   const descripcion = [];
@@ -129,9 +154,19 @@ export function leerRutaMarkdown(texto) {
           if (destino === "areas") ruta.areas = kv.valor.split(/\s*,\s*/).filter(Boolean);
           else if (destino === "requiere") ruta.requiere = kv.valor.split(/\s*;\s*/).filter(Boolean); // los nombres pueden tener comas
           else if (destino === "parte") ruta.parte = Number.parseInt(kv.valor, 10) || null;
+          else if (destino === "referencias") ruta.referencias = kv.valor.split(/\s*;\s*/).filter(Boolean);
           else ruta[destino] = kv.valor;
           return;
         }
+      }
+    }
+    // Detalle con sangría debajo del último paso: "  clave: …"
+    if (/^\s{2,}\S/.test(linea) && !/^\s*[-*]\s+/.test(linea) && modulo?.pasos.length) {
+      const kv = lineaClave(linea.trim());
+      const destino = kv && CLAVES_DETALLE[kv.clave];
+      if (destino) {
+        agregarDetalle(modulo.pasos[modulo.pasos.length - 1], destino, kv.valor);
+        return;
       }
     }
     const paso = leerPaso(linea);
@@ -167,6 +202,8 @@ export function escribirRutaMarkdown(ruta, { recursoDe = () => null, nombresArea
   if (ruta.objetivo) l.push(`objetivo: ${ruta.objetivo}`);
   if (ruta.requiere?.length) l.push(`requiere: ${ruta.requiere.join("; ")}`);
   if (ruta.fuente) l.push(`fuente: ${ruta.fuente}`);
+  if (ruta.revisada) l.push(`revisada: ${ruta.revisada}`);
+  if (ruta.referencias?.length) l.push(`referencias: ${ruta.referencias.join("; ")}`);
   if (ruta.descripcion) l.push("", ruta.descripcion);
   for (const m of ruta.modulos || []) {
     l.push("", `## ${m.nombre}`);
@@ -186,6 +223,11 @@ export function escribirRutaMarkdown(ruta, { recursoDe = () => null, nombresArea
       if (p.leccion) trozos.push(`lección: ${p.leccion}`);
       if (p.opcional) trozos.push("opcional");
       l.push(trozos.join(" · "));
+      if (p.vineta) l.push(`  viñeta: ${p.vineta}`);
+      for (const q of p.preguntas || []) l.push(`  pregunta: ${q}`);
+      if (p.clave) l.push(`  clave: ${p.clave}`);
+      if (p.criterios?.length) l.push(`  criterios: ${p.criterios.join("; ")}`);
+      for (const a of p.alternativas || []) l.push(`  alternativa: ${a}`);
     }
   }
   return l.join("\n") + "\n";

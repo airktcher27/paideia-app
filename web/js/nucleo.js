@@ -103,6 +103,8 @@ export const TIPOS_INFO = {
   proyecto: { nombre: "Proyecto", icono: "🛠" },
   control: { nombre: "Punto de control", icono: "?" },
   repaso: { nombre: "Repaso", icono: "↻" },
+  caso: { nombre: "Caso clínico", icono: "⚕" },
+  comentario: { nombre: "Comentario de texto", icono: "❡" },
 };
 export const tipoInfo = (t) => TIPOS_INFO[t] || TIPOS_INFO.actividad;
 
