@@ -15,12 +15,20 @@ objetivo: Entender los objetos del self, las transferencias narcisistas y la emp
 - [libro] Treating the Self: Elements of Clinical Self Psychology — la versión clínica y breve de la teoría · 5 h · autor: Ernest S. Wolf · ed: Guilford · opcional · idioma: inglés
 - [repaso] objeto del self, self grandioso, imago parental idealizada, transferencia especular, transferencia idealizadora, transferencia gemelar, internalización transmutadora, falla empática
 - [control] ¿Qué entiende Kohut por objeto del self y qué cambia eso en la técnica?
+  clave: Es el otro vivido como parte de uno, que cumple funciones que sostienen la cohesión del self (espejar, ser idealizado, ser como yo). En la técnica se deja que se desarrollen esas transferencias, se entiende desde dentro con empatía y se trabajan las fallas empáticas del terapeuta como ocasión de internalización transmutadora.
+  criterios: define el objeto del self por su función para el self; nombra al menos dos transferencias (especular, idealizadora, gemelar); nombra la inmersión empática; nombra la falla empática y la internalización transmutadora
+- [caso] Julián y la sesión cancelada (caso simulado) — formula desde Kohut y la intersubjetividad y escribe cómo repararías · 45 min
+  viñeta: Julián, 40 años, músico, en terapia hace seis meses, dice que el terapeuta es «el único que realmente lo entiende». El terapeuta cancela una sesión con poco aviso. En la siguiente, Julián llega frío, dice que la terapia «no sirve» y que piensa dejarla; luego cuenta que pasó la semana sin poder tocar y que se sintió «invisible». Su padre se ausentaba por meses y volvía sin decir nada.
+  clave: Julián vivía al terapeuta como objeto del self (transferencia idealizadora o especular) que sostenía su cohesión; la cancelación fue una falla empática que lo dejó fragmentado (no pudo tocar, se sintió invisible) y repite la ausencia del padre. Su desvalorización es una reacción a la herida, no un ataque que haya que interpretar como agresión. Desde lo intersubjetivo, el terapeuta reconoce su parte: explora con él cómo vivió la cancelación, la valida y liga la experiencia con la historia, y esa reparación puede dar una internalización transmutadora.
+  criterios: nombra la transferencia de objeto del self; identifica la cancelación como falla empática; explica la fragmentación y la desvalorización como reacción; propone reconocer la parte del terapeuta y reparar; liga con la historia del padre
 
 ## Módulo 2 · La teoría intersubjetiva
 objetivo: Pensar la sesión como un campo que construyen dos subjetividades.
 - [libro] Psychoanalytic Treatment: An Intersubjective Approach — capítulos 1 a 4 · 6 h · autor: Robert D. Stolorow, Bernard Brandchaft y George E. Atwood · ed: Analytic Press · idioma: inglés
 - [repaso] campo intersubjetivo, principios organizadores, conjunción intersubjetiva, disyunción intersubjetiva, sintonía afectiva, contextualismo
 - [control] ¿Qué crítica hace la teoría intersubjetiva al ideal de neutralidad del analista?
+  clave: Que es imposible: el analista también tiene su subjetividad y organiza lo que ve. Lo que pasa en la sesión surge de dos subjetividades en un campo común, así que el analista no puede presentarse como observador objetivo; debe reconocer su aporte a lo que ocurre.
+  criterios: dice que la neutralidad es imposible o ilusoria; nombra el campo intersubjetivo; dice que el analista contribuye a lo que observa; menciona a Stolorow, Atwood u Orange
 
 ## Módulo 3 · El psicoanálisis relacional
 objetivo: Conocer la integración de Mitchell y las ideas de Benjamin y Aron sobre mutualidad y terceridad.
@@ -29,6 +37,8 @@ objetivo: Conocer la integración de Mitchell y las ideas de Benjamin y Aron sob
 - [libro] A Meeting of Minds: Mutuality in Psychoanalysis — capítulos sobre mutualidad, asimetría y autorrevelación · 5 h · autor: Lewis Aron · ed: Analytic Press · opcional · idioma: inglés
 - [repaso] matriz relacional, enactment, terceridad, reconocimiento mutuo, complementariedad, mutualidad, asimetría, autorrevelación
 - [control] ¿Qué es un enactment y por qué el psicoanálisis relacional lo ve como una oportunidad y no como un error?
+  clave: Es una escena en la que paciente y terapeuta actúan juntos, sin darse cuenta, un patrón de relación del paciente (y algo del terapeuta). Es inevitable; reconocerlo y hablarlo después permite vivir y entender el patrón dentro de la relación, lo que puede cambiarlo.
+  criterios: define el enactment como actuado por los dos; dice que no se ve mientras ocurre; dice que es inevitable; explica el valor de reconocerlo y hablarlo
 
 ## Módulo 4 · El desarrollo intersubjetivo del self
 objetivo: Ver cómo la investigación con bebés y la teoría del apego cambiaron la idea de lo que pasa en una sesión.
@@ -37,6 +47,8 @@ objetivo: Ver cómo la investigación con bebés y la teoría del apego cambiaro
 - [libro] Infant Research and Adult Treatment: Co-constructing Interactions — capítulos sobre la regulación mutua y la autorregulación · 5 h · autor: Beatrice Beebe y Frank M. Lachmann · ed: Analytic Press · opcional · idioma: inglés
 - [repaso] self emergente, self nuclear, self subjetivo, self verbal, entonamiento afectivo, regulación mutua, autorregulación, ruptura y reparación interactiva
 - [control] ¿Qué aporta la idea de regulación mutua de Beebe y Lachmann a lo que pasa entre paciente y terapeuta?
+  clave: Que cada uno regula al otro y a sí mismo a la vez, momento a momento y en buena parte sin palabras (ritmo, mirada, tono), como en la díada madre y bebé. La interacción implícita cambia también al terapeuta y es parte de la cura, no solo lo que se interpreta.
+  criterios: nombra la regulación de uno mismo y del otro a la vez; menciona lo implícito o no verbal; liga la idea a la investigación con bebés; dice qué cambia en la clínica
 
 ## Módulo 5 · El Grupo de Boston: el «algo más» que la interpretación
 objetivo: Entender el cambio terapéutico por la vía del conocimiento relacional implícito y los momentos de encuentro.
@@ -46,6 +58,8 @@ objetivo: Entender el cambio terapéutico por la vía del conocimiento relaciona
 - [libro] El momento presente en psicoterapia y en la vida cotidiana — capítulos sobre el momento presente y los momentos de encuentro · 5 h · autor: Daniel N. Stern · ed: Cuatro Vientos · opcional
 - [repaso] conocimiento relacional implícito, nivel local, momento presente, momento ahora, momento de encuentro, avanzar a la deriva, imprecisión, relación auténtica
 - [control] ¿Por qué el Grupo de Boston dice que mucho del cambio en psicoterapia ocurre sin interpretación?
+  clave: Porque buena parte de lo que cambia es el conocimiento relacional implícito, que no es consciente ni verbal. Cambia en momentos de encuentro: momentos ahora en que el terapeuta responde de forma auténtica y propia, fuera de su técnica habitual, y la relación pasa a otro nivel.
+  criterios: nombra el conocimiento relacional implícito; nombra los momentos ahora o de encuentro; dice que la respuesta auténtica cambia la relación; no niega el valor de la interpretación
 - [ejercicio] En una sesión simulada (o grabada en juego de roles), marca un momento ahora y escribe qué respuesta lo habría vuelto un momento de encuentro · 2 h
 
 ## Módulo 6 · Mentalización
@@ -53,6 +67,8 @@ objetivo: Entender la teoría de la mentalización como puente entre apego, desa
 - [libro] Affect Regulation, Mentalization, and the Development of the Self — capítulos 1, 4 y 5 · 8 h · autor: Peter Fonagy, György Gergely, Elliot L. Jurist y Mary Target · ed: Other Press · idioma: inglés
 - [repaso] mentalización, función reflexiva, espejamiento marcado, espejamiento contingente, equivalencia psíquica, modo simulado, modo teleológico, confianza epistémica
 - [control] ¿Qué tiene que tener el espejamiento de los padres para que el niño aprenda a reconocer sus propios estados?
+  clave: Debe ser contingente (responde a lo que el niño siente) y marcado (exagerado o distinto, para que el niño entienda que es su estado y no el del padre). Si no es marcado, el niño toma el afecto como del otro; si no es contingente, no puede ligarlo a lo que siente.
+  criterios: nombra la contingencia; nombra el espejamiento marcado; dice qué pasa si falta cada uno; liga la idea a la mentalización de Fonagy y Gergely
 
 ## Módulo 7 · Wachtel: la psicodinámica cíclica
 objetivo: Ver cómo un modelo integrador une lo intrapsíquico con lo que pasa hoy en las relaciones del paciente.
@@ -60,4 +76,6 @@ objetivo: Ver cómo un modelo integrador une lo intrapsíquico con lo que pasa h
 - [libro] Relational Theory and the Practice of Psychotherapy — capítulos 5 y 6 · 4 h · autor: Paul L. Wachtel · ed: Guilford · opcional · idioma: inglés
 - [repaso] psicodinámica cíclica, círculo vicioso, profecía autocumplida, cómplices, self contextual, psicología de una persona, psicología de dos personas
 - [control] Según Wachtel, ¿cómo mantienen los demás, sin quererlo, los patrones neuróticos del paciente?
+  clave: Por la psicodinámica cíclica: la forma de actuar del paciente provoca en los otros justo las respuestas que confirman sus temores, y esas respuestas refuerzan el patrón. El patrón no es solo un residuo del pasado; se recrea a diario con ayuda de los demás (cómplices).
+  criterios: nombra la psicodinámica cíclica; describe el ciclo de conducta y respuesta del otro; dice que el patrón se mantiene en el presente; da un ejemplo
 - [proyecto] Ensayo breve (5 páginas): un mismo caso simulado visto desde Kohut, el Grupo de Boston y Wachtel; qué haría distinto el terapeuta en cada caso · 6 h

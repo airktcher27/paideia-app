@@ -59,11 +59,11 @@ Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuat
 |  | 2 · Modelos de aprendizaje y decisión | intermedio | 29 | 81 |
 |  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 22 | 78 |
 |  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 31 | 81 |
-| **Psicología** | 1 · Fundamentos de la clínica | inicial | 25 | 57 |
-|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 32 | 79 |
-|  | 3 · Relaciones objetales: la escuela británica | intermedio | 39 | 103 |
-|  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 32 | 97 |
-|  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 45 | 123 |
+| **Psicología** | 1 · Fundamentos de la clínica | inicial | 26 | 58 |
+|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 33 | 80 |
+|  | 3 · Relaciones objetales: la escuela británica | intermedio | 40 | 104 |
+|  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 33 | 98 |
+|  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 46 | 124 |
 |  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 23 | 62 |
 |  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 31 | 90 |
 |  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 36 | 131 |

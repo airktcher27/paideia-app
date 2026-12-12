@@ -15,6 +15,8 @@ objetivo: Tener un manual que enseñe la técnica de principio a fin: evaluació
 - [libro] Los fundamentos de la técnica psicoanalítica — como referencia: las partes sobre transferencia, interpretación e insight · 10 h · autor: R. Horacio Etchegoyen · ed: Amorrortu · opcional
 - [repaso] escuchar, reflexionar, intervenir, encuadre, alianza de trabajo, neutralidad, interpretación, insight, terminación
 - [control] Según Cabaniss, ¿cuándo conviene una intervención de apoyo y cuándo una exploratoria?
+  clave: De apoyo cuando las funciones del yo están débiles o el paciente está en crisis: se refuerzan defensas, se dan orientación y estructura. Exploratoria cuando el yo es suficientemente fuerte para tolerar descubrir lo inconsciente: se interpreta y se tolera la frustración. Se evalúan las funciones del yo para decidir y se combinan.
+  criterios: liga el apoyo a funciones del yo débiles o crisis; liga lo exploratorio a funciones del yo suficientes; dice que se evalúan las funciones del yo; dice que se pueden combinar en la misma terapia
 
 ## Módulo 2 · Primeras entrevistas y encuadre
 objetivo: Empezar bien: recibir al paciente, explorar el motivo de consulta, acordar el encuadre y leer el proceso interpersonal desde la primera sesión.
@@ -22,6 +24,8 @@ objetivo: Empezar bien: recibir al paciente, explorar el motivo de consulta, aco
 - [ejercicio] Juego de roles: dos primeras entrevistas de 50 minutos con casos simulados distintos; al final escribe el motivo de consulta manifiesto y una hipótesis sobre el latente · 3 h
 - [repaso] motivo de consulta, demanda, contrato terapéutico, encuadre, proceso interpersonal, comentario de proceso
 - [control] ¿Qué es un comentario de proceso según Teyber y cuándo conviene hacerlo?
+  clave: Es hablar de lo que está pasando entre terapeuta y paciente en ese momento (cómo se están relacionando), no del contenido del relato. Conviene cuando un patrón del paciente aparece en la sesión y hay alianza suficiente; se hace con tono de curiosidad y como invitación, no como acusación.
+  criterios: define el comentario de proceso como hablar de la interacción presente; da un ejemplo; dice cuándo conviene (patrón presente y alianza); menciona el tono no acusatorio
 
 ## Módulo 3 · La formulación clínica
 objetivo: Saber qué es una formulación, para qué sirve y qué hay que saber para construirla.
@@ -31,6 +35,8 @@ objetivo: Saber qué es una formulación, para qué sirve y qué hay que saber p
 - [libro] Psychoanalytic Case Formulation · 5 h · autor: Nancy McWilliams · ed: Guilford · idioma: inglés
 - [repaso] formulación, factores predisponentes, precipitantes y de mantenimiento, patrón maladaptativo cíclico, actos del self, expectativas de los demás, actos de los demás, introyecto, foco
 - [control] ¿Qué diferencia una formulación de un diagnóstico?
+  clave: El diagnóstico clasifica (qué trastorno tiene). La formulación explica a esta persona: por qué tiene estos problemas ahora, ligando síntomas, historia, patrones de relación y defensas en una hipótesis que guía el tratamiento y se revisa.
+  criterios: dice que el diagnóstico clasifica; dice que la formulación explica a la persona concreta; nombra componentes como historia, patrones y defensas; dice que guía el tratamiento y es revisable
 
 ## Módulo 4 · Malan: los dos triángulos
 objetivo: Tener un mapa claro para formular conflictos y elegir el foco.
@@ -38,6 +44,8 @@ objetivo: Tener un mapa claro para formular conflictos y elegir el foco.
 - [ejercicio] Aplica los dos triángulos a un caso simulado: sentimiento oculto, ansiedad, defensa; y otros actuales, padres, terapeuta · 2 h
 - [repaso] triángulo del conflicto, triángulo de la persona, defensa, ansiedad, sentimiento oculto, foco
 - [control] ¿Por qué Malan da tanta importancia al vínculo con el terapeuta dentro del triángulo de la persona?
+  clave: Porque en el triángulo de la persona (otros actuales, figuras pasadas y terapeuta) el vértice del terapeuta es donde el patrón se vive aquí y ahora; ligar los tres (interpretación transferencia y padres) da la evidencia más convincente y más relacionada con buenos resultados en sus estudios.
+  criterios: nombra los tres vértices del triángulo de la persona; dice que en el vértice del terapeuta el patrón se vive en el presente; menciona la conexión con figuras pasadas; menciona el triángulo del conflicto
 - [proyecto] Formulación psicodinámica completa de un caso simulado: motivo de consulta, historia, patrón maladaptativo cíclico, triángulos de Malan, nivel de organización y foco terapéutico · 5 h
 
 ## Módulo 5 · La alianza terapéutica y sus rupturas
@@ -50,6 +58,12 @@ objetivo: Construir la alianza, reconocer cuándo se rompe y repararla.
 - [ejercicio] Juego de roles de una ruptura de retirada y otra de confrontación; prueba la metacomunicación para repararlas · 2 h
 - [repaso] alianza terapéutica, vínculo, acuerdo en tareas y metas, ruptura de retirada, ruptura de confrontación, metacomunicación, reparación
 - [control] ¿Qué diferencia hay entre una ruptura de retirada y una de confrontación, y cómo se repara cada una?
+  clave: En la de retirada el paciente se aleja: complace, cambia de tema, se apaga. En la de confrontación expresa enojo o critica al terapeuta. Según Safran y Muran se reparan nombrando la ruptura, explorándola sin defenderse, reconociendo la parte propia, y en la de retirada ayudando a que aparezca el desacuerdo.
+  criterios: describe la de retirada; describe la de confrontación; nombra a Safran y Muran; nombra pasos de reparación como metacomunicar y reconocer la parte propia
+- [caso] Sofía dice que todo va bien (caso simulado) — identifica la ruptura y escribe tres frases para repararla · 45 min
+  viñeta: Sofía, 25 años, en terapia hace tres meses por ataques de ansiedad. En las últimas sesiones habla de temas superficiales, llega con la lista de lo que pasó en la semana y sonríe cuando el terapeuta intenta profundizar: «sí, puede ser». Hace dos semanas el terapeuta le sugirió que su ansiedad tenía que ver con la relación con su pareja y ella cambió de tema. Dice que todo va bien y que tal vez pronto ya no necesite venir.
+  clave: Es una ruptura de retirada: complacencia, temas superficiales, acuerdo vacío e intención de irse, que empezó tras una intervención sobre la pareja que pudo sentirse invasiva o prematura. Se repara metacomunicando sin acusar, por ejemplo: «Siento que desde que hablamos de tu pareja algo cambió entre nosotros, ¿lo notas tú?», «Puede que yo haya ido muy rápido con eso», «Me interesa saber qué fue lo que no te sirvió, aunque sea incómodo decirlo». Así se abre espacio para el desacuerdo y se negocian de nuevo las tareas y metas.
+  criterios: la identifica como ruptura de retirada; nombra el posible desencadenante; propone metacomunicar en primera persona; reconoce la posible parte del terapeuta; invita al desacuerdo y renegocia metas
 
 ## Módulo 6 · Interpretación, insight y transferencia
 objetivo: Saber cuándo y cómo interpretar, y cómo trabajar la transferencia sin perder de vista el mundo externo del paciente.
@@ -57,6 +71,8 @@ objetivo: Saber cuándo y cómo interpretar, y cómo trabajar la transferencia s
 - [libro] Brief Dynamic Interpersonal Therapy: A Clinician's Guide — capítulos 5, 7 y 11; formulación, técnicas y terminación en un modelo breve con evidencia · 6 h · autor: Alessandra Lemma, Mary Target y Peter Fonagy · ed: Oxford University Press · idioma: inglés
 - [repaso] interpretación, insight, timing, interpretación de la transferencia, transferencia aquí y ahora, mundo externo, elaboración
 - [control] ¿Por qué no basta con interpretar la transferencia para que el paciente cambie fuera de la sesión?
+  clave: Porque entender no basta: hace falta elaborar (repetir el trabajo muchas veces), tener experiencias nuevas en la relación y probar conductas distintas afuera, donde los demás siguen respondiendo al patrón viejo. El insight sin práctica ni cambio en el entorno suele quedarse en la sesión.
+  criterios: menciona la elaboración o el trabajo repetido; menciona la experiencia relacional nueva; menciona la conducta fuera de la sesión; liga con Wachtel o con los ciclos que se mantienen afuera
 
 ## Módulo 7 · El lenguaje terapéutico
 objetivo: Cuidar las palabras: explorar, connotar en positivo, redefinir y decir lo difícil sin culpar.
@@ -65,6 +81,8 @@ objetivo: Cuidar las palabras: explorar, connotar en positivo, redefinir y decir
 - [ejercicio] Identifica en la transcripción de una sesión simulada qué tipo de intervención es cada frase del terapeuta · 2 h
 - [repaso] exploración, connotación positiva, redefinición, atribución de fortalezas, preguntas de proceso, lenguaje acusatorio
 - [control] ¿Por qué Wachtel dice que muchas interpretaciones correctas resultan acusatorias?
+  clave: Porque el lenguaje con que se dicen sugiere que el paciente es culpable, que oculta algo o que quiere lo que no debe (está resistiéndose, en realidad quiere...). Propone hablar desde el apoyo y la fuerza del paciente, reconocer que lo que hace tenía sentido y atribuir lo difícil a la situación.
+  criterios: dice que el problema está en la forma de decir y no en el contenido; da un ejemplo de frase acusatoria; nombra alternativas como partir de fortalezas o atribuir a la situación; menciona Therapeutic Communication
 
 ## Módulo 8 · Contratransferencia: el terapeuta en el proceso
 objetivo: Trabajar con la contratransferencia de forma honesta y útil.
@@ -73,6 +91,8 @@ objetivo: Trabajar con la contratransferencia de forma honesta y útil.
 - [capítulo] «Managing countertransference» (Hayes, Gelso, Kivlighan y Goldberg) — capítulo 15 de Psychotherapy Relationships That Work, 3.ª ed., vol. 1 · 2 h · autor: John C. Norcross y Michael J. Lambert (eds.) · ed: Oxford University Press · año: 2019 · idioma: inglés
 - [repaso] contratransferencia, contratransferencia concordante y complementaria, autorrevelación, enactment, afecto, manejo de la contratransferencia
 - [control] ¿Cuándo es terapéutica la autorrevelación del terapeuta según Maroda y cuándo no?
+  clave: Es terapéutica cuando se hace por el paciente: para mostrar el efecto que causa, validar su percepción o destrabar un impasse, tras pensarlo y con un afecto ya regulado. No lo es cuando responde a la necesidad del terapeuta (descargarse, ser querido) o carga al paciente.
+  criterios: dice que debe servir al paciente; da un uso concreto como mostrar efecto o validar percepción; dice cuándo no es terapéutica; menciona regular el afecto antes de revelar
 
 ## Módulo 9 · Terminación y los riesgos del oficio
 objetivo: Cerrar bien un proceso y cuidarte como terapeuta: poder, aislamiento y agotamiento.
@@ -80,3 +100,5 @@ objetivo: Cerrar bien un proceso y cuidarte como terapeuta: poder, aislamiento y
 - [ejercicio] Análisis de una sesión grabada en juego de roles: alianza, foco, intervenciones y contratransferencia, y qué harías distinto · 3 h
 - [repaso] terminación, duelo en la terminación, recaída, seguimiento, desgaste profesional, aislamiento del terapeuta, supervisión, terapia personal
 - [control] ¿Qué conviene trabajar con el paciente en las últimas sesiones y por qué?
+  clave: El balance de lo logrado y lo pendiente, el duelo por el fin de la relación, la reaparición de síntomas o patrones viejos ante la separación, qué hacer si vuelven las dificultades y los sentimientos hacia el terapeuta. Porque la terminación es una experiencia de separación que también puede elaborarse.
+  criterios: nombra el balance de logros; nombra el duelo o la separación; menciona la reaparición de síntomas; menciona prevención de recaídas o qué hacer después

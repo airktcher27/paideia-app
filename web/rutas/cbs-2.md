@@ -20,6 +20,8 @@ objetivo: Implementar un modelo de aprendizaje asociativo, simularlo y ajustarlo
 - [libro] Computational Modeling of Cognition and Behavior — capítulos sobre estimación por máxima verosimilitud · 5 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
 - [repaso] error de predicción, tasa de aprendizaje, bloqueo, extinción, recuperación de parámetros
 - [control] ¿Por qué el modelo predice el bloqueo de Kamin y qué no puede explicar?
+  clave: Porque el aprendizaje depende del error de predicción compartido: si A ya predice del todo el estímulo incondicionado, al presentar AB no hay error y B no aprende. No explica, entre otros, la inhibición latente, la recuperación espontánea, la renovación por contexto ni el desbloqueo por cambios de sorpresa o atención.
+  criterios: nombra el error de predicción compartido; explica que B no aprende porque no hay sorpresa; nombra al menos un fenómeno que no explica; menciona modelos atencionales como Mackintosh o Pearce y Hall
 
 ## Módulo 2 · Aprendizaje por refuerzo
 objetivo: Pasar del condicionamiento clásico a la elección de acciones.
@@ -28,6 +30,8 @@ objetivo: Pasar del condicionamiento clásico a la elección de acciones.
 - [notebook] Bandido de dos brazos: simula un agente con Q-learning y softmax y recupera sus parámetros · 4 h
 - [repaso] valor Q, softmax, exploración y explotación, diferencia temporal, aprendizaje basado en modelo, aprendizaje sin modelo
 - [control] ¿Qué diferencia hay entre aprendizaje basado en modelo y sin modelo en la tarea de dos pasos?
+  clave: El sin modelo repite lo que fue recompensado sin importar cómo llegó (transición común o rara). El basado en modelo usa el mapa de transiciones: tras una recompensa con transición rara, cambia de elección en el primer paso. La interacción recompensa por tipo de transición en la permanencia los distingue.
+  criterios: describe el sin modelo como repetir lo recompensado; describe el basado en modelo como usar las transiciones; nombra transiciones comunes y raras; nombra el análisis de la probabilidad de repetir la elección
 
 ## Módulo 3 · Decisiones rápidas: el modelo de difusión
 objetivo: Modelar a la vez tiempos de reacción y aciertos.
@@ -35,6 +39,8 @@ objetivo: Modelar a la vez tiempos de reacción y aciertos.
 - [notebook] Simula un proceso de difusión y mira cómo cambian los tiempos de reacción al mover el umbral y la tasa de deriva · 3 h
 - [repaso] tasa de deriva, umbral, tiempo no decisional, intercambio velocidad-precisión
 - [control] ¿Qué parámetro cambiarías para modelar a alguien que prioriza la precisión sobre la velocidad?
+  clave: En el modelo de difusión, la separación de umbrales (el parámetro a): umbrales más separados piden más evidencia antes de responder, con lo que hay menos errores y tiempos de reacción más largos.
+  criterios: nombra el umbral o separación de límites; dice que pide más evidencia; dice que baja los errores y sube el tiempo; distingue del ritmo de deriva
 
 ## Módulo 4 · Comparar y falsar modelos
 objetivo: Saber cuándo un modelo gana de verdad y cuándo solo ajusta mejor.
@@ -42,6 +48,8 @@ objetivo: Saber cuándo un modelo gana de verdad y cuándo solo ajusta mejor.
 - [libro] Computational Modeling of Cognition and Behavior — capítulos sobre comparación de modelos · 4 h · autor: Simon Farrell y Stephan Lewandowsky · ed: Cambridge University Press · idioma: inglés
 - [repaso] AIC, BIC, recuperación de modelos, matriz de confusión de modelos, falsación, simulación posterior
 - [control] ¿Por qué un modelo con mejor BIC puede seguir siendo falso según Palminteri y colegas?
+  clave: Porque compararlos solo dice cuál ajusta mejor entre los que se probaron, no que sea el verdadero. Un modelo puede ganar por BIC y no reproducir los patrones clave de los datos. Por eso proponen falsar: simular con los parámetros estimados y ver si el modelo genera los efectos que se observan.
+  criterios: dice que la comparación es relativa a los modelos probados; menciona que puede no reproducir los datos; nombra la simulación o validación generativa; menciona la recuperación de modelos
 
 ## Módulo 5 · Proyecto
 objetivo: Comparar modelos con datos simulados.
@@ -53,3 +61,5 @@ objetivo: Conocer la teoría prospectiva y sus parámetros.
 - [paper] Kahneman y Tversky (1979), Prospect theory: an analysis of decision under risk — Econometrica · 3 h · doi:10.2307/1914185 · opcional · idioma: inglés
 - [repaso] aversión a la pérdida, punto de referencia, ponderación de probabilidades, efecto marco
 - [control] ¿Por qué la teoría prospectiva predice que la gente rechaza apuestas justas?
+  clave: Por la aversión a la pérdida: perder duele más que ganar lo mismo alegra (la función de valor es más empinada en las pérdidas, más o menos el doble). En una apuesta de mitad y mitad por la misma cantidad, la pérdida pesa más y el valor total es negativo.
+  criterios: nombra la aversión a la pérdida; describe la asimetría de la función de valor; menciona el punto de referencia; aplica a la apuesta de mitad y mitad

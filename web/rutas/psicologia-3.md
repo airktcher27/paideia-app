@@ -15,6 +15,8 @@ objetivo: Ubicar a cada autor de la escuela británica y entender qué está en 
 - [libro] Más allá de Freud: una historia del pensamiento psicoanalítico moderno — capítulos de la escuela británica de relaciones objetales · 3 h · autor: Stephen A. Mitchell y Margaret J. Black · ed: Herder
 - [repaso] modelo pulsional, modelo relacional, objeto interno, relación de objeto, grupo independiente, mundo interno
 - [control] ¿Qué cambia en la idea de motivación humana cuando se pasa del modelo pulsional al relacional?
+  clave: En el modelo pulsional lo que mueve a la persona es descargar tensiones de origen corporal, y los otros son medios para ello. En el relacional lo primario es buscar y mantener vínculos con otros; los deseos y conflictos se entienden como formas de relación internalizadas.
+  criterios: describe la motivación pulsional como descarga; describe la relacional como búsqueda de vínculo; dice qué papel tiene el otro en cada modelo; menciona a Fairbairn o a Greenberg y Mitchell
 
 ## Módulo 2 · Fairbairn: la libido busca objetos
 objetivo: Entender la estructura endopsíquica de Fairbairn y por qué nos quedamos atados a objetos malos.
@@ -23,6 +25,8 @@ objetivo: Entender la estructura endopsíquica de Fairbairn y por qué nos queda
 - [artículo] Guntrip (1975), My experience of analysis with Fairbairn and Winnicott — International Review of Psycho-Analysis 2; un paciente compara a sus dos analistas · 2 h · idioma: inglés
 - [repaso] libido buscadora de objeto, posición esquizoide, defensa moral, yo central, yo libidinal, yo antilibidinal, objeto excitante, objeto rechazante, apego a los objetos malos
 - [control] ¿Por qué, según Fairbairn, un niño maltratado prefiere sentirse malo antes que reconocer que sus padres lo son?
+  clave: Porque necesita a sus padres para sobrevivir: es mejor ser pecador en un mundo gobernado por Dios que vivir en un mundo gobernado por el Diablo. Internaliza la maldad (defensa moral) y así conserva la esperanza de que los padres sean buenos y de poder ganarse su amor si él cambia.
+  criterios: nombra la dependencia del niño; nombra la defensa moral o la internalización del objeto malo; dice que así conserva la esperanza; menciona la frase del pecador y Dios o su idea
 - [ejercicio] Toma un caso simulado de alguien que repite relaciones con parejas que lo rechazan y descríbelo con la estructura endopsíquica de Fairbairn · 2 h
 
 ## Módulo 3 · Winnicott I: el ambiente facilitador
@@ -32,6 +36,12 @@ objetivo: Entender el desarrollo según Winnicott: dependencia, sostén, transic
 - [libro] The Language of Winnicott: A Dictionary of Winnicott's Use of Words — como consulta mientras lees · 2 h · autor: Jan Abram · ed: Karnac · opcional · idioma: inglés
 - [repaso] madre suficientemente buena, preocupación maternal primaria, holding, handling, objeto transicional, espacio potencial, self verdadero, falso self, capacidad de estar a solas
 - [control] ¿Para qué sirve el falso self y cuándo se vuelve patológico?
+  clave: El falso self protege al verdadero self cuando el ambiente no se adapta al bebé: se acomoda a lo que el entorno exige. Es sano como cortesía social; se vuelve patológico cuando reemplaza al verdadero self y la persona se siente vacía, irreal o como si actuara su vida.
+  criterios: dice que protege al verdadero self; liga su origen a un ambiente que no se adapta; distingue el falso self sano del patológico; nombra la sensación de irrealidad o vacío
+- [caso] Camila siempre está bien (caso simulado) — formula desde Winnicott y Fairbairn y di qué necesitaría de la terapia · 45 min
+  viñeta: Camila, 30 años, médica residente, consulta porque se siente «vacía, como actuando mi vida». Todos la ven exitosa y amable; nunca pide ayuda. Cuenta que de niña su madre tenía crisis depresivas y que ella aprendió a «no dar problemas» y a cuidar a sus hermanos. En sesión es cálida, puntual y hace preguntas sobre cómo está el terapeuta. Cuando él toma vacaciones, ella dice que «no pasa nada, lo necesitas».
+  clave: Un falso self complaciente que se formó para cuidar a una madre deprimida y no darle problemas; el verdadero self, con sus necesidades y su enojo, quedó escondido, de ahí el vacío y la sensación de irrealidad. En términos de Fairbairn, ella carga con la falta (si pido, molesto) para conservar un objeto bueno. En la transferencia repite el cuidado: cuida al terapeuta y niega lo que le producen las vacaciones. Necesita un ambiente sostenedor donde pueda depender, mostrar enojo o necesidad y comprobar que el terapeuta sobrevive.
+  criterios: nombra el falso self y su función; liga su origen a la madre deprimida; señala la repetición en la transferencia (cuida al terapeuta, minimiza las vacaciones); menciona sostén o supervivencia del analista; evita tomar la amabilidad al pie de la letra
 
 ## Módulo 4 · Winnicott II: la clínica
 objetivo: Ver cómo trabaja Winnicott: juego, regresión a la dependencia, uso del objeto y el odio del analista.
@@ -40,6 +50,8 @@ objetivo: Ver cómo trabaja Winnicott: juego, regresión a la dependencia, uso d
 - [capítulo] «El miedo al derrumbe» — en Exploraciones psicoanalíticas I · 1 h · autor: Donald W. Winnicott · ed: Paidós
 - [repaso] juego, regresión a la dependencia, uso del objeto, destrucción y supervivencia del objeto, odio objetivo, miedo al derrumbe
 - [control] ¿Qué significa que el analista «sobreviva» a los ataques del paciente y por qué eso cura?
+  clave: Sobrevivir es no vengarse, no retirarse y no derrumbarse cuando el paciente lo ataca. En «El uso de un objeto» Winnicott dice que así el paciente descubre que el otro existe fuera de su control omnipotente: puede usarlo como objeto real y la agresión se integra.
+  criterios: define sobrevivir como no tomar represalia ni retirarse; cita El uso de un objeto; dice que el objeto queda fuera del control omnipotente; dice que la agresión se vuelve integrable
 
 ## Módulo 5 · Balint y los independientes
 objetivo: Conocer la falta básica, la regresión benigna y maligna, y la línea independiente que llega a Bollas.
@@ -47,6 +59,8 @@ objetivo: Conocer la falta básica, la regresión benigna y maligna, y la línea
 - [libro] La sombra del objeto: psicoanálisis de lo sabido no pensado — capítulos 1 a 4 · 5 h · autor: Christopher Bollas · ed: Amorrortu · opcional
 - [repaso] falta básica, área de la creación, nivel edípico, regresión benigna, regresión maligna, nuevo comienzo, objeto transformacional, lo sabido no pensado
 - [control] ¿Cómo distingue Balint una regresión que ayuda de una que empeora al paciente?
+  clave: La regresión benigna busca reconocimiento: el paciente necesita que el ambiente lo acepte para poder empezar de nuevo (nuevo comienzo). La maligna busca gratificación: pide cada vez más y aparece una espiral de demandas y dependencia adictiva.
+  criterios: nombra regresión benigna y maligna; liga la benigna al reconocimiento o al nuevo comienzo; liga la maligna a la gratificación y la escalada de demandas; dice qué hace el analista en cada una
 
 ## Módulo 6 · Bion: pensar los pensamientos
 objetivo: Entender el modelo continente-contenido y su lugar en la clínica de pacientes graves.
@@ -55,6 +69,8 @@ objetivo: Entender el modelo continente-contenido y su lugar en la clínica de p
 - [capítulo] «Una teoría del pensamiento» (1962) y «Ataques al vínculo» (1959) — en Volviendo a pensar · 3 h · autor: Wilfred R. Bion · ed: Hormé
 - [repaso] continente, contenido, rêverie, función alfa, elementos beta, identificación proyectiva comunicativa, ataques al vínculo, capacidad negativa
 - [control] ¿Qué diferencia hay entre la identificación proyectiva como defensa (Klein) y como comunicación (Bion)?
+  clave: En Klein es una fantasía omnipotente: se expulsan partes del self para librarse de ellas o controlar al objeto. Bion añade que también es comunicación normal: el bebé hace sentir a la madre lo que no puede pensar, ella lo contiene, lo transforma (función alfa) y se lo devuelve tolerable.
+  criterios: describe la versión kleiniana como fantasía de expulsión; describe la de Bion como comunicación; nombra continente y contenido o función alfa; aplica la idea a la contratransferencia
 
 ## Módulo 7 · Bowlby y el apego
 objetivo: Conocer la teoría del apego, que salió del psicoanálisis británico y hoy es la base empírica de muchas terapias relacionales.
@@ -62,6 +78,8 @@ objetivo: Conocer la teoría del apego, que salió del psicoanálisis británico
 - [libro] John Bowlby and Attachment Theory — 2.ª ed., como síntesis de la teoría y la investigación · 5 h · autor: Jeremy Holmes · ed: Routledge · opcional · idioma: inglés
 - [repaso] base segura, conducta de apego, modelo operativo interno, situación extraña, apego seguro, apego evitativo, apego ambivalente, apego desorganizado, entrevista de apego adulto
 - [control] ¿Por qué Bowlby se separó del psicoanálisis de su época y qué conservó de él?
+  clave: Porque el psicoanálisis explicaba el vínculo por la satisfacción oral y la fantasía, y él vio en la observación y en la etología que el apego es un sistema propio de búsqueda de protección, y que las separaciones y pérdidas reales importan. Conservó la importancia de la infancia, los modelos internos y el inconsciente.
+  criterios: dice que rechazó el vínculo como derivado de la alimentación; nombra la etología o la observación directa; menciona la importancia de pérdidas reales; nombra lo que conservó, como modelos operativos internos
 
 ## Módulo 8 · Kernberg y Ogden: dos síntesis
 objetivo: Ver cómo Kernberg une Klein, la psicología del yo y la clínica de la personalidad, y cómo Ogden lleva las relaciones objetales a la sesión.
@@ -70,4 +88,6 @@ objetivo: Ver cómo Kernberg une Klein, la psicología del yo y la clínica de l
 - [libro] The Matrix of the Mind: Object Relations and the Psychoanalytic Dialogue — capítulos sobre las posiciones y la identificación proyectiva · 6 h · autor: Thomas H. Ogden · ed: Jason Aronson · opcional · idioma: inglés
 - [repaso] díada objetal, representación del self, representación del objeto, afecto ligado, organización de la personalidad, tercero analítico, posición autista-contigua
 - [control] Para Kernberg, ¿qué es una díada objetal y cómo aparece en la transferencia?
+  clave: Es una unidad interna formada por una representación del self, una del objeto y el afecto que las une. En la transferencia se actúa una díada y los roles se intercambian: el paciente puede ser el atacado y luego el atacante, y el terapeuta queda en el rol opuesto.
+  criterios: nombra los tres componentes; dice que se actualiza en la transferencia; menciona el intercambio de roles; liga la díada a la escisión en organizaciones límite
 - [proyecto] Cuadro comparativo Klein, Fairbairn, Winnicott, Balint, Bion, Bowlby y Kernberg: qué motiva al ser humano, cómo se enferma, qué cura y qué hace el terapeuta; cierra leyendo un mismo caso simulado desde dos de ellos · 6 h
