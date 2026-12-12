@@ -4,6 +4,7 @@
 import { estado, escapar, guardar, pintar, preferencia, guardarPreferencia, duracion } from "../nucleo.js";
 import { abrirDialogo, toast } from "../ui.js";
 import { puedeLeerKoreader, buscarKoreader, leerArchivoKoreader } from "../plataforma.js";
+import { leerZip } from "../zip-leer.js";
 import { leerLua, libroDeMetadatos, leerEstadisticas, aplicarTiempo, aplicarSubrayados, elegirArchivosKoreader } from "../koreader.js";
 
 export const carpetaKoreader = () => preferencia("carpetaKoreader", "");
@@ -29,20 +30,37 @@ const texto = (bytes) => new TextDecoder().decode(bytes);
 // Lee la carpeta de KOReader de este equipo y aplica lo nuevo. Devuelve el resumen.
 export async function traerDeKoreader(raiz = carpetaKoreader()) {
   if (!raiz) throw new Error("Primero elige la carpeta de KOReader.");
+  const lista = await buscarKoreader(raiz);
+  const sueltos = lista.filter((x) => !/\.zip$/i.test(x.rel));
+  const { estadisticas, metadatos } = elegirArchivosKoreader(sueltos);
+  // Si la carpeta solo tiene respaldos .zip, se usa el más reciente.
+  const zipReciente = lista.filter((x) => /\.zip$/i.test(x.rel)).sort((a, b) => b.mtime - a.mtime)[0];
+  if (!estadisticas && !metadatos.length && zipReciente) return traerDeZip(await leerArchivoKoreader(raiz, zipReciente.rel));
+  return traerDeFuente(sueltos, (rel) => leerArchivoKoreader(raiz, rel));
+}
+
+// 4.4 · Un respaldo .zip de KOReader (el de la Estación o uno hecho a mano), en cualquier equipo, también Android.
+export async function traerDeZip(bytes) {
+  const z = leerZip(bytes);
+  return traerDeFuente(z.entradas, (rel) => z.leer(rel));
+}
+
+// lista = [{ rel, mtime }], leerBytes(rel) → Uint8Array.
+async function traerDeFuente(lista, leerBytes) {
   const d = estado.datos;
-  const { estadisticas, metadatos } = elegirArchivosKoreader(await buscarKoreader(raiz));
+  const { estadisticas, metadatos } = elegirArchivosKoreader(lista);
   if (!estadisticas && !metadatos.length) throw new Error("En esa carpeta no encuentro statistics.sqlite3 ni carpetas .sdr de KOReader.");
   const libros = [];
   let ilegibles = 0;
   for (const m of metadatos) {
-    try { const l = libroDeMetadatos(leerLua(texto(await leerArchivoKoreader(raiz, m.rel)))); if (l) libros.push(l); }
+    try { const l = libroDeMetadatos(leerLua(texto(await leerBytes(m.rel)))); if (l) libros.push(l); }
     catch { ilegibles++; }
   }
   const sub = aplicarSubrayados(d, libros);
   let tiempo = { minutosNuevos: 0, dias: 0, recursos: 0, sinRecurso: [] };
   if (estadisticas) {
     const SQL = await cargarSQL();
-    tiempo = aplicarTiempo(d, leerEstadisticas(SQL, await leerArchivoKoreader(raiz, estadisticas.rel)), sub.porMd5);
+    tiempo = aplicarTiempo(d, leerEstadisticas(SQL, await leerBytes(estadisticas.rel)), sub.porMd5);
   }
   const resumen = { fecha: Date.now(), estadisticas: !!estadisticas, libros: libros.length, ilegibles, subrayados: sub.nuevas, recursosSubrayados: sub.recursos, ...tiempo };
   guardarPreferencia("koreaderUltima", { fecha: resumen.fecha, minutosNuevos: resumen.minutosNuevos, subrayados: resumen.subrayados });
@@ -85,12 +103,21 @@ export function abrirDialogoKoreader() {
       ${escritorio ? `<label class="campo"><span>Carpeta de KOReader en este equipo</span><input name="carpeta" value="${escapar(carpetaKoreader())}" placeholder="la copia de KOReader que deja la Estación del lector"></label>
       <p class="ayuda">Sirve la carpeta <code>koreader</code> del lector o el respaldo que guarda la Estación: Paideia busca dentro <code>settings/statistics.sqlite3</code> y las carpetas <code>.sdr</code> de cada libro, y si hay varias copias por fecha toma la más reciente. Desde ahora lo trae solo cada vez que abres Paideia en este equipo.</p>
       ${ultima ? `<p class="ayuda">Última vez: ${new Date(ultima.fecha).toLocaleString("es-CO")}.</p>` : ""}` : ""}
-      <div class="botones-fila" style="margin-top:8px"><label class="boton">${escritorio ? "O elegir statistics.sqlite3" : "Elegir statistics.sqlite3"}<input type="file" name="estadisticas" accept=".sqlite3,.sqlite,.db,application/x-sqlite3,application/octet-stream" hidden></label></div>
-      ${escritorio ? "" : `<p class="ayuda">Está en <code>koreader/settings/</code> del lector (o en el respaldo de la Estación). Los subrayados se importan desde la ficha de cada recurso o desde el botón +.</p>`}
+      <div class="botones-fila" style="margin-top:8px"><label class="boton">${escritorio ? "O elegir statistics.sqlite3" : "Elegir statistics.sqlite3"}<input type="file" name="estadisticas" accept=".sqlite3,.sqlite,.db,application/x-sqlite3,application/octet-stream" hidden></label>
+        <label class="boton">Elegir un respaldo .zip<input type="file" name="respaldo" accept=".zip,application/zip" hidden></label></div>
+      ${escritorio ? "" : `<p class="ayuda">Está en <code>koreader/settings/</code> del lector (o en el respaldo de la Estación). También sirve el respaldo .zip completo: trae el tiempo y los subrayados de una vez.</p>`}
       <div data-resultado></div></div>
       <div class="dialogo-pie"><button type="button" class="boton fantasma" onclick="this.closest('dialog').close()">Cerrar</button>
         ${escritorio ? `<button type="submit" class="boton primario" value="ok">Traer ahora</button>` : ""}</div>`,
     alAbrir: (form) => {
+      form.respaldo.addEventListener("change", async () => {
+        const archivo = form.respaldo.files[0];
+        if (!archivo) return;
+        const caja = form.querySelector("[data-resultado]");
+        caja.innerHTML = `<p class="ayuda">Leyendo el respaldo…</p>`;
+        try { caja.innerHTML = resumenHTML(await traerDeZip(new Uint8Array(await archivo.arrayBuffer()))); }
+        catch (err) { caja.innerHTML = `<p class="error-form">No pude leer ese .zip: ${escapar(String(err?.message || err))}</p>`; }
+      });
       form.estadisticas.addEventListener("change", async () => {
         const archivo = form.estadisticas.files[0];
         if (!archivo) return;

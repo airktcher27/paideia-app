@@ -91,6 +91,7 @@ const ARCHIVOS = [
   "js/vistas/rutas.js",
   "js/vistas/semana.js",
   "js/vistas/sintesis.js",
+  "js/zip-leer.js",
   "js/zip.js",
   "manifest.webmanifest",
   "rutas/artes-1.md",

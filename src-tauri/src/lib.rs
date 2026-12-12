@@ -83,12 +83,12 @@ fn leer_lectura(raiz: String, relativa: String) -> Result<tauri::ipc::Response, 
 
 // ---------- KOReader: estadísticas y subrayados ----------
 // Solo se leen dos clases de archivo: la base de estadísticas (statistics.sqlite3) y los metadatos de cada
-// libro (<algo>.sdr/metadata.<ext>.lua). Nada más de la carpeta sale de aquí.
+// libro (<algo>.sdr/metadata.<ext>.lua), y desde 0.8 los respaldos .zip de esa carpeta. Nada más sale de aquí.
 
 fn es_archivo_koreader(p: &Path) -> bool {
     let Some(nombre) = p.file_name().and_then(|n| n.to_str()) else { return false };
     let nombre = nombre.to_ascii_lowercase();
-    if nombre == "statistics.sqlite3" {
+    if nombre == "statistics.sqlite3" || nombre.ends_with(".zip") {
         return true;
     }
     let en_sdr = p
