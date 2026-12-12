@@ -225,3 +225,24 @@ export function guardarPrueba(d, rutaId, resultado) {
 export function tarjetaMultimedia(d, { frente = "", reverso = "", imagen = "", audio = "", areas = [], tipo = "manual" }) {
   return nuevaTarjeta(d, { tipo, frente, reverso, imagen, audio, areas, id: nuevoId() });
 }
+
+// ---------- 3.4 · plan de hoy ----------
+// Segundos que te toma una tarjeta, según tus últimos repasos con tiempo (15 s si aún no hay datos).
+export function segundosPorTarjeta(d) {
+  const tiempos = [];
+  for (const t of d.tarjetas || []) for (const h of t.historial || []) if (h.s > 0) tiempos.push(h.s);
+  if (tiempos.length < 20) return 15;
+  tiempos.sort((a, b) => a - b);
+  return Math.max(4, Math.min(90, tiempos[Math.floor(tiempos.length / 2)]));
+}
+
+// Un orden sugerido para hoy, corto: primero el repaso, luego lo que toca releer y el siguiente paso de tu ruta principal.
+// cola = colaRepaso(d); siguiente = {ruta, modulo, paso} del primer paso pendiente. Devuelve [{tipo, texto, minutos, ...}].
+export function planHoy(d, { cola, siguiente, releer = [] } = {}) {
+  const plan = [];
+  const cartas = cola?.total || 0;
+  if (cartas) plan.push({ tipo: "repaso", texto: `Repasar ${cartas} ${cartas === 1 ? "tarjeta" : "tarjetas"}`, minutos: Math.max(1, Math.round((cartas * segundosPorTarjeta(d)) / 60)) });
+  for (const x of releer.slice(0, 2)) plan.push({ tipo: "releer", texto: `Releer «${x.paso.titulo}»`, minutos: Math.min(30, Math.max(10, Math.round((x.paso.minutos || 30) / 2))), pasoId: x.paso.id });
+  if (siguiente) plan.push({ tipo: "paso", texto: siguiente.paso.titulo, minutos: siguiente.paso.minutos || 0, pasoId: siguiente.paso.id, ruta: siguiente.ruta?.nombre || "" });
+  return plan;
+}

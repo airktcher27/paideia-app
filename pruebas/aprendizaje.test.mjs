@@ -164,3 +164,18 @@ responder(d, ti, 3, ahora);
 assert.ok(ti.fsrs?.due);
 
 console.log('aprendizaje: ok');
+
+// plan de hoy
+{
+  const { planHoy, segundosPorTarjeta } = await import("../web/js/aprendizaje.js");
+  const d0 = { tarjetas: [] };
+  assert.equal(segundosPorTarjeta(d0), 15);
+  const d1 = { tarjetas: [{ historial: Array.from({ length: 30 }, () => ({ s: 8 })) }] };
+  assert.equal(segundosPorTarjeta(d1), 8);
+  const plan = planHoy(d0, { cola: { total: 40 }, siguiente: { ruta: { nombre: "R" }, paso: { id: "p", titulo: "Leer", minutos: 45 } }, releer: [{ paso: { id: "q", titulo: "Capítulo 2", minutos: 60 } }] });
+  assert.deepEqual(plan.map((x) => x.tipo), ["repaso", "releer", "paso"]);
+  assert.equal(plan[0].minutos, 10);
+  assert.equal(plan[1].minutos, 30);
+  assert.equal(planHoy(d0, {}).length, 0);
+  console.log("plan de hoy: ok");
+}

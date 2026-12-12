@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { elementosPaleta, filtrarPaleta } from "../web/js/vistas/paleta.js";
+const d = { rutas: [{ id: "r1", nombre: "Psicología cognitiva" }], recursos: [{ id: "x", titulo: "Pensar rápido, pensar despacio", autor: "Kahneman" }], conceptos: [{ id: "c", termino: "Heurística" }] };
+const l = elementosPaleta(d);
+assert.equal(filtrarPaleta(l, "").every((x) => x.tipo === "Sección" || x.tipo === "Acción"), true);
+assert.equal(filtrarPaleta(l, "psico")[0].destino, "#ruta/r1");
+assert.equal(filtrarPaleta(l, "kahneman pensar")[0].destino, "#ficha/x");
+assert.equal(filtrarPaleta(l, "heuristica")[0].destino, "#glosario/c");
+assert.equal(filtrarPaleta(l, "linea")[0].destino, "#linea");
+assert.equal(filtrarPaleta(l, "zzz").length, 0);
+console.log("paleta: ok");

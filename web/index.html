@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="css/gatitos.css?v=0.7.0">
 </head>
 <body data-panel="vista">
+  <a class="saltar-contenido" href="#vista" data-saltar>Saltar al contenido</a>
   <header class="barra">
     <button id="boton-menu" class="boton boton-icono fantasma solo-movil" aria-label="Menú" title="Menú">
       <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
@@ -61,19 +62,23 @@
   <div class="marco">
     <aside id="lateral" class="lateral" aria-label="Secciones">
       <nav class="vistas" id="nav-principal">
-        <a class="fila-lateral" href="#hoy" data-seccion="hoy"><span class="icono-nav">☀</span><span class="nombre">Hoy</span></a>
-        <a class="fila-lateral" href="#rutas" data-seccion="rutas"><span class="icono-nav">↗</span><span class="nombre">Rutas</span><span class="cuenta-lateral" id="cuenta-activas"></span></a>
-        <a class="fila-lateral" href="#recursos" data-seccion="recursos"><span class="icono-nav">▤</span><span class="nombre">Recursos</span><span class="insignia oculto" id="cuenta-bandeja" title="En la bandeja"></span></a>
-        <a class="fila-lateral" href="#repaso" data-seccion="repaso"><span class="icono-nav">↻</span><span class="nombre">Repaso</span><span class="insignia oculto" id="cuenta-repaso" title="Para hoy"></span></a>
-        <a class="fila-lateral" href="#eco" data-seccion="eco"><span class="icono-nav">◎</span><span class="nombre">Buscar por idea</span></a>
-        <a class="fila-lateral" href="#glosario" data-seccion="glosario"><span class="icono-nav">Aa</span><span class="nombre">Glosario</span></a>
-        <a class="fila-lateral" href="#areas" data-seccion="areas"><span class="icono-nav">◈</span><span class="nombre">Áreas</span></a>
-        <a class="fila-lateral" href="#novedades" data-seccion="novedades"><span class="icono-nav">✧</span><span class="nombre">Novedades</span><span class="insignia oculto" id="cuenta-novedades" title="Por revisar"></span></a>
-        <a class="fila-lateral" href="#linea" data-seccion="linea"><span class="icono-nav">⟷</span><span class="nombre">Línea de tiempo</span></a>
-        <a class="fila-lateral" href="#progreso" data-seccion="progreso"><span class="icono-nav">∑</span><span class="nombre">Progreso</span></a>
-        <a class="fila-lateral" href="#semana" data-seccion="semana"><span class="icono-nav">◷</span><span class="nombre">Semana</span></a>
-        <a class="fila-lateral" href="#mapa" data-seccion="mapa"><span class="icono-nav">⁂</span><span class="nombre">Mapa de conceptos</span></a>
-        <a class="fila-lateral" href="#bocetos" data-seccion="bocetos"><span class="icono-nav">✎</span><span class="nombre">Bocetos</span></a>
+          <a class="fila-lateral" href="#hoy" data-seccion="hoy"><span class="icono-nav">☀</span><span class="nombre">Hoy</span></a>
+          <a class="fila-lateral" href="#rutas" data-seccion="rutas"><span class="icono-nav">↗</span><span class="nombre">Rutas</span><span class="cuenta-lateral" id="cuenta-activas"></span></a>
+          <a class="fila-lateral" href="#recursos" data-seccion="recursos"><span class="icono-nav">▤</span><span class="nombre">Recursos</span><span class="insignia oculto" id="cuenta-bandeja" title="En la bandeja"></span></a>
+          <a class="fila-lateral" href="#repaso" data-seccion="repaso"><span class="icono-nav">↻</span><span class="nombre">Repaso</span><span class="insignia oculto" id="cuenta-repaso" title="Para hoy"></span></a>
+        <details class="grupo-nav" data-grupo="conocer" open><summary class="lateral-titulo">Conceptos</summary>
+          <a class="fila-lateral" href="#eco" data-seccion="eco"><span class="icono-nav">◎</span><span class="nombre">Buscar por idea</span></a>
+          <a class="fila-lateral" href="#glosario" data-seccion="glosario"><span class="icono-nav">Aa</span><span class="nombre">Glosario</span></a>
+          <a class="fila-lateral" href="#mapa" data-seccion="mapa"><span class="icono-nav">⁂</span><span class="nombre">Mapa de conceptos</span></a>
+          <a class="fila-lateral" href="#linea" data-seccion="linea"><span class="icono-nav">⟷</span><span class="nombre">Línea de tiempo</span></a>
+        </details>
+        <details class="grupo-nav" data-grupo="mirar" open><summary class="lateral-titulo">Seguimiento</summary>
+          <a class="fila-lateral" href="#novedades" data-seccion="novedades"><span class="icono-nav">✧</span><span class="nombre">Novedades</span><span class="insignia oculto" id="cuenta-novedades" title="Por revisar"></span></a>
+          <a class="fila-lateral" href="#progreso" data-seccion="progreso"><span class="icono-nav">∑</span><span class="nombre">Progreso</span></a>
+          <a class="fila-lateral" href="#semana" data-seccion="semana"><span class="icono-nav">◷</span><span class="nombre">Semana</span></a>
+          <a class="fila-lateral" href="#areas" data-seccion="areas"><span class="icono-nav">◈</span><span class="nombre">Áreas</span></a>
+          <a class="fila-lateral" href="#bocetos" data-seccion="bocetos"><span class="icono-nav">✎</span><span class="nombre">Bocetos</span></a>
+        </details>
       </nav>
       <div class="lateral-titulo"><span>Áreas</span><button type="button" class="enlace" id="boton-nueva-area">+ Nueva</button></div>
       <nav id="lista-areas" class="vistas"></nav>

@@ -15,6 +15,7 @@ import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, 
 import { pintarAreas, pintarArea, accionesAreas, editarArea } from "./vistas/areas.js";
 import { abrirPaso, sesionEnCurso } from "./vistas/paso.js";
 import { pintarExtras, accionesExtras, manejarClicExtras } from "./vistas/extras.js";
+import { abrirPaleta } from "./vistas/paleta.js";
 import { cuentaNovedades, editarFuente } from "./vistas/novedades.js";
 import { colaRepaso, repasosCSV, totalRepasos, pesosValidos } from "./estudio.js";
 import { editarConcepto } from "./vistas/glosario.js";
@@ -235,10 +236,16 @@ $("#campo-buscar").addEventListener("input", (e) => {
     else if (ruta().seccion === "buscar") location.hash = "#hoy";
   }, 250);
 });
+// 0.8 · Los grupos del menú recuerdan si los dejaste abiertos o cerrados.
+document.querySelectorAll(".grupo-nav").forEach((g) => {
+  if (preferencia(`grupo-${g.dataset.grupo}`, "abierto") === "cerrado") g.open = false;
+  g.addEventListener("toggle", () => guardarPreferencia(`grupo-${g.dataset.grupo}`, g.open ? "abierto" : "cerrado"));
+});
 document.addEventListener("keydown", (e) => {
   // F11 alterna la pantalla completa en la app de escritorio; Esc la quita si no hay un diálogo abierto.
   if (e.key === "F11" && puedePantallaCompleta()) { e.preventDefault(); pantallaCompleta().catch(() => {}); return; }
   if (e.key === "Escape" && puedePantallaCompleta() && !document.querySelector("dialog[open]")) { pantallaCompleta(false).catch(() => {}); }
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); abrirPaleta(); return; }
   if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]") && !document.querySelector("dialog[open]")) { e.preventDefault(); $("#campo-buscar").focus(); }
 });
 
@@ -330,6 +337,7 @@ function abrirAjustes(enfocar) {
         <label class="casilla"><input type="checkbox" name="mezclar" ${d.ajustes.mezclar !== false ? "checked" : ""}> Mezclar las áreas en cada sesión (cuesta un poco más y se recuerda mejor)</label>
         <label class="casilla"><input type="checkbox" name="sintesis" ${d.ajustes.sintesis !== false ? "checked" : ""}> Pedirme una síntesis al terminar cada módulo</label>
         <label class="casilla"><input type="checkbox" name="puentes" ${d.ajustes.puentes !== false ? "checked" : ""}> Mostrar en Hoy una pregunta puente entre áreas</label>
+        <label class="casilla"><input type="checkbox" name="planHoy" ${d.ajustes.planHoy !== false ? "checked" : ""}> Mostrar en Hoy un orden posible con el tiempo que toma</label>
         <details style="margin-top:10px"><summary class="enlace" style="cursor:pointer">Retención por área y pesos propios de FSRS</summary>
           <p class="ayuda">Si un área te importa más (por ejemplo, lo que entra en un examen), pídele más retención. Gana la más alta de las áreas de cada tarjeta.</p>
           <div class="fila-campos">${d.areas.filter((a) => !a.archivada).map((a) => `<label class="campo"><span>${escapar(a.nombre)}</span><select name="ret-${a.id}"><option value="">Como las demás</option>${[0.8, 0.85, 0.9, 0.95, 0.97].map((v) => `<option value="${v}" ${Number(d.ajustes.retencionAreas?.[a.id]) === v ? "selected" : ""}>${Math.round(v * 100)} %</option>`).join("")}</select></label>`).join("")}</div>
@@ -435,7 +443,7 @@ function abrirAjustes(enfocar) {
       d.ajustes.limiteActivas = Math.max(1, Number(f.limite.value) || 3);
       d.ajustes.nuevasPorDia = Math.max(0, Math.min(100, Number(f.nuevasPorDia.value) || 0));
       d.ajustes.retencion = Number(f.retencion.value) || 0.9;
-      Object.assign(d.ajustes, { mezclar: f.mezclar.checked, sintesis: f.sintesis.checked, puentes: f.puentes.checked });
+      Object.assign(d.ajustes, { mezclar: f.mezclar.checked, sintesis: f.sintesis.checked, puentes: f.puentes.checked, planHoy: f.planHoy.checked });
       d.ajustes.retencionAreas = Object.fromEntries(d.areas.map((a) => [a.id, Number(f[`ret-${a.id}`]?.value) || 0]).filter(([, v]) => v));
       const pesos = f.fsrsPesos.value.trim() ? f.fsrsPesos.value.replace(/[[\]]/g, "").split(/[\s,;]+/).filter(Boolean).map(Number) : [];
       if (pesos.length && !pesosValidos(pesos)) { toast("Los pesos deben ser 17, 19 o 21 números; no los cambié."); }

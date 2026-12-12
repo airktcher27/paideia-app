@@ -6,6 +6,8 @@ import { avisoRepasoHoy } from "./repaso.js";
 import { avisoNovedadesHoy } from "./novedades.js";
 import { avisoSemanaHoy } from "./semana.js";
 import { avisoRetomarHoy, avisoPuenteHoy } from "./sintesis.js";
+import { colaRepaso } from "../estudio.js";
+import { planHoy, pendientesReleer } from "../aprendizaje.js";
 
 export function pintarHoy(raiz) {
   const d = estado.datos;
@@ -27,6 +29,7 @@ export function pintarHoy(raiz) {
       <div class="botones-fila" style="margin-top:14px"><button type="button" class="boton" data-accion="semillas">Ver e importar las rutas</button>
       <button type="button" class="boton fantasma" data-accion="importar">Importar una ruta en texto</button></div></div>`;
   } else if (primera) {
+    html += planHoyHTML(d, primera);
     html += tarjetaSiguiente(primera, true);
   } else if (!activas.length) {
     html += `<div class="aviso"><p>No tienes rutas activas. Elige una o dos para que aparezcan aquí.</p><a class="boton primario" href="#rutas">Ver rutas</a></div>`;
@@ -57,6 +60,16 @@ export function pintarHoy(raiz) {
 
   html += `<p class="subtitulo">Constancia</p><div class="tarjeta">${calendarioHTML()}</div>`;
   raiz.innerHTML = html;
+}
+
+// 3.4 · Una línea con el orden sugerido y el tiempo total; se oculta en Ajustes si no te sirve.
+function planHoyHTML(d, primera) {
+  if (d.ajustes.planHoy === false) return "";
+  const plan = planHoy(d, { cola: d.tarjetas.length ? colaRepaso(d) : null, siguiente: primera.res.siguiente ? { ...primera.res.siguiente, ruta: primera.ruta } : null, releer: pendientesReleer(d) });
+  if (plan.length < 2) return "";
+  const total = plan.reduce((s, x) => s + (x.minutos || 0), 0);
+  return `<div class="tarjeta plan-hoy"><p class="etiqueta">Un orden posible para hoy${total ? ` · unos ${duracion(total)}` : ""}</p>
+    <ol>${plan.map((x) => `<li>${x.tipo === "repaso" ? `<a href="#repaso">${escapar(x.texto)}</a>` : `<button type="button" class="enlace" data-paso="${escapar(x.pasoId)}">${escapar(x.texto)}</button>`}${x.minutos ? ` <span class="ayuda">· ${textoDuracion(x.minutos)}</span>` : ""}</li>`).join("")}</ol></div>`;
 }
 
 function tarjetaSiguiente({ ruta, res }, destacada) {
