@@ -62,7 +62,14 @@ const sync = await crearDocumento({
   },
 });
 estado.datos = normalizarDatos(clonar(sync.datos));
-ganchos.guardar = () => sync.guardar(clonar(estado.datos));
+// 6.5 · Se mide cuánto tarda cada guardado (clonar + mezclar), para el diagnóstico de Ajustes.
+const tiemposGuardado = [];
+ganchos.guardar = () => {
+  const t0 = performance.now();
+  const r = sync.guardar(clonar(estado.datos));
+  Promise.resolve(r).finally(() => { tiemposGuardado.push(performance.now() - t0); if (tiemposGuardado.length > 20) tiemposGuardado.shift(); });
+  return r;
+};
 ganchos.pintar = () => pintar();
 ganchos.toast = toast;
 const guardar = () => ganchos.guardar();
@@ -289,6 +296,26 @@ function pedirContrasena({ isNew }) {
 // ---------- ajustes ----------
 $("#boton-ajustes").addEventListener("click", () => abrirAjustes());
 
+// 6.5 · Tamaño de tus datos, tiempo de guardado y última sincronización, para ver si algo se pone lento.
+function datosDiagnostico() {
+  const d = estado.datos;
+  const bytes = new Blob([JSON.stringify(d)]).size;
+  const cols = ["rutas", "recursos", "tarjetas", "conceptos", "fichas", "sesiones", "sintesis", "bocetos"].filter((c) => Array.isArray(d[c])).map((c) => [c, d[c].length]);
+  const orden = [...tiemposGuardado].sort((a, b) => a - b);
+  const mediana = orden.length ? Math.round(orden[Math.floor(orden.length / 2)]) : null;
+  const ultima = sync.ultimaSincronizacion ? new Date(sync.ultimaSincronizacion) : null;
+  return { version: VERSION, plataforma: plataforma().nombre, bytes, cols, mediana, guardados: orden.length, ultima, repasos: totalRepasos(d) };
+}
+function diagnosticoHTML() {
+  const x = datosDiagnostico();
+  const mb = x.bytes > 1e6 ? `${(x.bytes / 1e6).toFixed(1)} MB` : `${Math.round(x.bytes / 1e3)} KB`;
+  return `<ul class="lista-ayuda">
+    <li>Tus datos ocupan ${mb}: ${x.cols.map(([c, n]) => `${n} ${c}`).join(", ")}; ${x.repasos} repasos guardados.</li>
+    <li>${x.mediana === null ? "Aún no has guardado nada en esta sesión." : `Guardar tarda unos ${x.mediana} ms aquí (mediana de ${x.guardados}).`}${x.mediana > 400 ? " Es lento: cuéntamelo." : ""}</li>
+    <li>Última sincronización: ${x.ultima ? x.ultima.toLocaleString("es-CO") : "nunca en este equipo"}.</li>
+    <li>Este equipo: Paideia ${x.version} · ${escapar(x.plataforma)}.</li></ul>`;
+}
+
 function abrirAjustes(enfocar) {
   const d = estado.datos;
   const c = sync.config;
@@ -364,6 +391,9 @@ function abrirAjustes(enfocar) {
         <div class="botones-fila"><button type="button" class="boton" data-ajuste="exportar-json">Descargar todo (JSON)</button><button type="button" class="boton" data-ajuste="exportar-cifrado">Respaldo cifrado</button>
           <label class="boton">Restaurar respaldo cifrado<input type="file" name="respaldo" accept=".json,application/json" hidden></label></div></div>
 
+      <details class="ajustes-seccion"><summary><h3 style="display:inline">Diagnóstico</h3></summary>${diagnosticoHTML()}
+        <button type="button" class="boton chico" data-ajuste="copiar-diagnostico">Copiar diagnóstico</button></details>
+
       <p class="ayuda">Paideia ${VERSION} · ${escapar(plataforma().nombre)}${enTauri() ? "" : " · también hay app nativa para Windows, Linux y Android"}</p>
       ${puedeActualizarse() ? `<button type="button" class="boton" data-ajuste="actualizar">Buscar actualizaciones</button>` : ""}</div>
       <div class="dialogo-pie"><button class="boton" value="no">Cerrar</button><button class="boton primario" value="ok">Guardar</button></div>`,
@@ -406,6 +436,12 @@ function abrirAjustes(enfocar) {
           case "eco-borrar": await borrarCacheEco(); toast("Copia del índice borrada; se baja de nuevo al buscar"); break;
           case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
           case "linea-ocultas": estado.datos.ajustes.lineaOcultas = []; guardar(); a.remove(); toast("Vuelven a la línea de tiempo"); break;
+          case "copiar-diagnostico": {
+            const x = datosDiagnostico();
+            const texto = `Paideia ${x.version} · ${x.plataforma}\nDatos: ${x.bytes} bytes · ${x.cols.map(([c, n]) => `${c} ${n}`).join(" · ")} · repasos ${x.repasos}\nGuardar: ${x.mediana ?? "?"} ms (${x.guardados})\nÚltima sincronización: ${x.ultima ? x.ultima.toISOString() : "nunca"}`;
+            navigator.clipboard?.writeText(texto).then(() => toast("Diagnóstico copiado"), () => toast("No pude copiar"));
+            break;
+          }
           case "exportar-json": descargar(`paideia-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "paideia", version: VERSION, exportado: new Date().toISOString(), datos: estado.datos }, null, 2), "application/json"); break;
           case "exportar-cifrado": {
             const p = await pedirContrasena({ isNew: true });

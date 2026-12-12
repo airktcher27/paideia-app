@@ -1,5 +1,6 @@
 // Hoy: qué sigue en cada ruta activa, un paso corto, la bandeja y el calendario de constancia.
-import { estado, escapar, fechaLarga, hoyISO, duracion, tipoInfo, MESES } from "../nucleo.js";
+import { estado, escapar, fechaLarga, hoyISO, duracion, tipoInfo, MESES, preferencia } from "../nucleo.js";
+import { fichaDe } from "../estudio.js";
 import { rutasActivas, resumenRuta, pasoCorto, calendario, recursosEnBandeja, buscarRecurso, ritmoSemanal, minutosPorDia } from "../modelo.js";
 import { barraProgreso, chipsAreas, textoDuracion } from "../ui.js";
 import { avisoRepasoHoy } from "./repaso.js";
@@ -72,6 +73,17 @@ function planHoyHTML(d, primera) {
     <ol>${plan.map((x) => `<li>${x.tipo === "repaso" ? `<a href="#repaso">${escapar(x.texto)}</a>` : `<button type="button" class="enlace" data-paso="${escapar(x.pasoId)}">${escapar(x.texto)}</button>`}${x.minutos ? ` <span class="ayuda">· ${textoDuracion(x.minutos)}</span>` : ""}</li>`).join("")}</ol></div>`;
 }
 
+// 3.4 · La página donde ibas: la del lector de Paideia o el último subrayado con página (KOReader o lector).
+export function paginaDondeIbas(d, recursoId) {
+  const lector = Number(preferencia(`pagina-${recursoId}`, 0)) || 0;
+  const citas = (fichaDe(d, recursoId)?.citas || []).filter((c) => c.pagina).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+  return Math.max(lector, Number(citas[0]?.pagina) || 0);
+}
+function dondeQuedaste(rec) {
+  const p = paginaDondeIbas(estado.datos, rec.id);
+  return p ? `<p class="ayuda" style="margin:6px 0 0">Ibas en la página ${p} · <a href="#leer/${escapar(rec.id)}">seguir leyendo aquí</a></p>` : "";
+}
+
 function tarjetaSiguiente({ ruta, res }, destacada) {
   const s = res.siguiente;
   const rec = s.paso.recursoId ? buscarRecurso(estado.datos, s.paso.recursoId) : null;
@@ -79,6 +91,7 @@ function tarjetaSiguiente({ ruta, res }, destacada) {
     <p class="etiqueta">${destacada ? "Continuar · " : ""}${escapar(ruta.nombre)}</p>
     <p class="titulo-paso">${tipoInfo(s.paso.tipo).icono} ${escapar(s.paso.titulo)}</p>
     <div class="meta"><span>${escapar(s.modulo.nombre)}</span>${s.paso.minutos ? `<span>${textoDuracion(s.paso.minutos)}</span>` : ""}${rec?.autor ? `<span>${escapar(rec.autor)}</span>` : ""}</div>
+    ${rec ? dondeQuedaste(rec) : ""}
     ${barraProgreso(res.porcentaje)}
     <div class="meta"><span>${res.hechos} de ${res.total} pasos · ${res.porcentaje}%</span>${!destacada ? chipsAreas(ruta.areas) : ""}</div>
     <div class="botones-fila" style="margin-top:12px"><button type="button" class="boton ${destacada ? "" : "primario"}" data-paso="${s.paso.id}">Estudiar</button>

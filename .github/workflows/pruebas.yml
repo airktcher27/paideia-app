@@ -24,3 +24,20 @@ jobs:
         run: npm run probar
       - name: Versión igual en todos lados
         run: node scripts/version.mjs --comprobar
+  # La parte nativa (Rust) solo se compilaba al etiquetar; así un error en src-tauri se ve en la rama.
+  rust:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Librerías de Linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - name: Compilar la app de escritorio (sin empaquetar)
+        working-directory: src-tauri
+        run: cargo check --locked
