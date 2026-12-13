@@ -2,6 +2,10 @@
 import { SyncError } from './errors.js';
 import { utf8ToB64, b64ToUtf8 } from './crypto.js';
 
+// Lo último que se bajó de cada archivo (por repo, rama y ruta), con su ETag: si GitHub responde
+// 304 (no cambió), no se vuelve a bajar. Las respuestas 304 tampoco cuentan para el límite de uso.
+const ultimaDescarga = new Map();
+
 export function createGithub({ owner, repo, branch = 'main', path = 'datos.enc.json', token, fetchFn }) {
   const f = fetchFn || ((...a) => fetch(...a));
   const api = 'https://api.github.com';
@@ -35,8 +39,13 @@ export function createGithub({ owner, repo, branch = 'main', path = 'datos.enc.j
     // Devuelve { sha, text } o null si el archivo todavía no existe. `ref`: rama o commit.
     async get(ref = branch) {
       const url = `${base}?ref=${encodeURIComponent(ref)}&_=${Date.now()}`;
-      const res = await f(url, { headers, cache: 'no-store' });
+      const llave = `${owner}/${repo}/${path}@${ref}`;
+      const previa = ultimaDescarga.get(llave);
+      const condicional = previa?.etag ? { ...headers, 'If-None-Match': previa.etag } : headers;
+      const res = await f(url, { headers: condicional, cache: 'no-store' });
+      if (res.status === 304 && previa) return { sha: previa.sha, text: previa.text };
       if (res.status === 404) {
+        ultimaDescarga.delete(llave);
         await checkRepo();
         return null;
       }
@@ -51,6 +60,8 @@ export function createGithub({ owner, repo, branch = 'main', path = 'datos.enc.j
         await ensureOk(raw);
         text = await raw.text();
       }
+      const etag = res.headers?.get?.('ETag');
+      if (etag) ultimaDescarga.set(llave, { etag, sha: j.sha, text });
       return { sha: j.sha, text };
     },
 
@@ -139,6 +150,9 @@ export function createGithub({ owner, repo, branch = 'main', path = 'datos.enc.j
         throw new SyncError('REPO_NOT_FOUND', 'No pude escribir en el repositorio. Revisa que el token tenga permiso "Contents: Read and write".');
       }
       await ensureOk(res);
+      // Lo que se acaba de subir es lo que hay: la próxima descarga puede ser condicional otra vez
+      // (GitHub devuelve el sha nuevo; el ETag lo da la siguiente lectura).
+      ultimaDescarga.delete(`${owner}/${repo}/${path}@${branch}`);
     },
   };
 }

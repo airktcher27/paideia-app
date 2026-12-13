@@ -4,13 +4,14 @@ import { abrirExportarBib } from "./citas.js";
 import { buscarRecurso, agregarRecurso, recursosEnBandeja, todosLosPasos, buscarArea } from "../modelo.js";
 import { TIPOS_RECURSO } from "../rutas-md.js";
 import { buscarDatos, queEs } from "../metadatos.js";
-import { abrirDialogo, confirmar, toast, chipsAreas, portadaHTML, insigniaRecurso, opcionesAreas, textoDuracion } from "../ui.js";
+import { abrirDialogo, confirmar, toast, chipsAreas, portadaHTML, insigniaRecurso, opcionesAreas, textoDuracion, listaPorTandas, vigilarTandas, reiniciarTandas } from "../ui.js";
 import { abrirEnlace } from "../plataforma.js";
 
 let filtros = preferencia("filtros-recursos", { grupo: "todos", area: "", tipo: "" });
 
 export function pintarRecursos(raiz, grupo) {
   const d = estado.datos;
+  if (grupo && grupo !== filtros.grupo) reiniciarTandas("recursos");
   if (grupo) filtros.grupo = grupo;
   const enBandeja = recursosEnBandeja(d).length;
   const grupos = [["todos", "Todos"], ["bandeja", `Bandeja${enBandeja ? ` · ${enBandeja}` : ""}`], ["por-ver", "Por ver"], ["en-curso", "En curso"], ["hecho", "Hechos"], ["abandonado", "Abandonados"]];
@@ -29,7 +30,8 @@ export function pintarRecursos(raiz, grupo) {
     <div class="filtros"><select class="selector" data-filtro-recurso="area" aria-label="Área"><option value="">Todas las áreas</option>${d.areas.map((a) => `<option value="${a.id}" ${filtros.area === a.id ? "selected" : ""}>${escapar(a.nombre)}</option>`).join("")}</select>
       <select class="selector" data-filtro-recurso="tipo" aria-label="Tipo"><option value="">Todos los tipos</option>${TIPOS_RECURSO.map((t) => `<option value="${t}" ${filtros.tipo === t ? "selected" : ""}>${TIPOS_INFO[t].nombre}</option>`).join("")}</select></div>
     ${filtros.grupo === "bandeja" && lista.length ? `<div class="aviso"><p>Lo que guardas al vuelo (por ejemplo, con Compartir en el celular) espera aquí. Ábrelo para darle área y sacarlo de la bandeja.</p></div>` : ""}
-    ${lista.length ? `<div class="lista-recursos">${lista.map((r) => filaRecurso(r, usos.get(r.id) || 0)).join("")}</div>` : `<p class="vacio">${filtros.grupo === "bandeja" ? "La bandeja está vacía." : "No hay recursos con estos filtros."}</p>`}`;
+    ${lista.length ? `<div class="lista-recursos">${listaPorTandas("recursos", lista, (r) => filaRecurso(r, usos.get(r.id) || 0))}</div>` : `<p class="vacio">${filtros.grupo === "bandeja" ? "La bandeja está vacía." : "No hay recursos con estos filtros."}</p>`}`;
+  vigilarTandas(raiz);
 }
 
 function contarUsos() {
@@ -49,6 +51,7 @@ export function manejarCambioRecursos(e) {
   const s = e.target.closest("[data-filtro-recurso]");
   if (!s) return false;
   filtros[s.dataset.filtroRecurso] = s.value;
+  reiniciarTandas("recursos");
   guardarPreferencia("filtros-recursos", filtros);
   pintar();
   return true;

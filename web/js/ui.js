@@ -108,3 +108,53 @@ export function opcionesAreas(seleccionadas = []) {
   return estado.datos.areas.filter((a) => !a.archivada).map((a) => `<label class="casilla"><input type="checkbox" name="areas" value="${a.id}" ${seleccionadas.includes(a.id) ? "checked" : ""}>
     <span class="punto-area" style="--color:${a.color}"></span>${escapar(a.nombre)}</label>`).join("");
 }
+
+// 0.9 · Listas largas por tandas: se pinta lo primero y el resto se agrega al acercarse al final
+// (o con «Mostrar más» si el navegador no sabe avisar). Cada lista recuerda cuánto se mostró, así
+// un repintado (al guardar o sincronizar) no la corta ni mueve la página.
+const TANDA = 80;
+const mostrados = new Map();
+const pendientes = new Map();
+
+export function listaPorTandas(clave, lista, fila, { tanda = TANDA } = {}) {
+  const n = Math.min(lista.length, Math.max(tanda, mostrados.get(clave) || 0));
+  mostrados.set(clave, n);
+  pendientes.set(clave, { lista, fila, tanda });
+  const resto = lista.length - n;
+  return lista.slice(0, n).map(fila).join("") + (resto > 0 ? marcaMas(clave, resto) : "");
+}
+
+const marcaMas = (clave, resto) => `<button type="button" class="boton fantasma mas-lista" data-mas-lista="${escapar(clave)}">Mostrar ${Math.min(resto, TANDA)} más (quedan ${resto})</button>`;
+
+function mostrarMas(boton) {
+  const clave = boton.dataset.masLista;
+  const p = pendientes.get(clave);
+  if (!p) return;
+  const desde = mostrados.get(clave) || 0;
+  const hasta = Math.min(p.lista.length, desde + p.tanda);
+  mostrados.set(clave, hasta);
+  const resto = p.lista.length - hasta;
+  boton.insertAdjacentHTML("beforebegin", p.lista.slice(desde, hasta).map(p.fila).join(""));
+  if (resto > 0) {
+    boton.outerHTML = marcaMas(clave, resto);
+    vigilarTandas(document);
+  } else boton.remove();
+}
+
+let vigia = null;
+export function vigilarTandas(raiz = document) {
+  const botones = raiz.querySelectorAll?.("[data-mas-lista]") || [];
+  if (!botones.length) return;
+  if (!vigia && typeof IntersectionObserver === "function") {
+    vigia = new IntersectionObserver((entradas) => {
+      for (const e of entradas) if (e.isIntersecting) { vigia.unobserve(e.target); mostrarMas(e.target); }
+    }, { rootMargin: "600px 0px" });
+  }
+  for (const b of botones) {
+    if (vigia) vigia.observe(b);
+    if (!b.dataset.conClic) { b.dataset.conClic = "1"; b.addEventListener("click", () => mostrarMas(b)); }
+  }
+}
+
+// Si se cambia de filtro, la lista vuelve a empezar desde la primera tanda.
+export const reiniciarTandas = (clave) => mostrados.delete(clave);

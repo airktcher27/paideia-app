@@ -66,11 +66,12 @@ const sync = await crearDocumento({
 });
 estado.datos = normalizarDatos(clonar(sync.datos));
 await cargarConfigEco(secretos());
-// 6.5 · Se mide cuánto tarda cada guardado (clonar + mezclar), para el diagnóstico de Ajustes.
+// 6.5 · Se mide cuánto tarda cada guardado (comparar + mezclar), para el diagnóstico de Ajustes.
 const tiemposGuardado = [];
 ganchos.guardar = () => {
   const t0 = performance.now();
-  const r = sync.guardar(clonar(estado.datos));
+  // 0.9 · sin copiar todo el documento: el módulo común copia solo los registros que cambian.
+  const r = sync.guardar(estado.datos);
   Promise.resolve(r).finally(() => { tiemposGuardado.push(performance.now() - t0); if (tiemposGuardado.length > 20) tiemposGuardado.shift(); });
   refrescoNativo();
   return r;
@@ -129,8 +130,10 @@ function pintar() {
   const novedades = cuentaNovedades();
   $("#cuenta-novedades").textContent = novedades;
   $("#cuenta-novedades").classList.toggle("oculto", !novedades);
-  $("#lista-areas").innerHTML = areasOrdenadas(estado.datos).map((a) => `<a class="fila-lateral" href="#area/${a.id}" aria-current="${seccion === "area" && id === a.id}">
+  const htmlAreas = areasOrdenadas(estado.datos).map((a) => `<a class="fila-lateral" href="#area/${a.id}" aria-current="${seccion === "area" && id === a.id}">
     <span class="punto-area" style="--color:${a.color}"></span><span class="nombre">${escapar(a.nombre)}</span></a>`).join("");
+  // 0.9 · el menú lateral solo se vuelve a armar si cambió.
+  if (pintar.areas !== htmlAreas) { $("#lista-areas").innerHTML = htmlAreas; pintar.areas = htmlAreas; }
   $("#pie-lateral").textContent = `Paideia ${VERSION} · ${plataforma().nombre}`;
 
   const raiz = $("#vista");

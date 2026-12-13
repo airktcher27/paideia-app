@@ -4,7 +4,7 @@ import {
   colaRepaso, responder, intervalos, textoTarjeta, estadoTarjeta, nuevaTarjeta, buscarTarjeta, reiniciarTarjeta,
   CALIFICACIONES, ESTADOS_TARJETA, ESTADOS_TARJETA_PLURAL, resumenRepaso, buscarConcepto,
 } from "../estudio.js";
-import { abrirDialogo, toast, confirmar, opcionesAreas } from "../ui.js";
+import { abrirDialogo, toast, confirmar, opcionesAreas, listaPorTandas, vigilarTandas, reiniciarTandas } from "../ui.js";
 import { tieneHuecos } from "../estudio.js";
 import { editarConcepto } from "./glosario.js";
 import { oclusionHTML, editarOclusion } from "./oclusion.js";
@@ -41,10 +41,11 @@ export function pintarRepaso(raiz) {
     <p class="subtitulo">Tarjetas</p>
     <div class="filtros"><div class="chips" style="margin:0">${[["", "Todas"], ...Object.entries(ESTADOS_TARJETA)].map(([k, n]) => `<button type="button" class="chip" data-filtro-tarjeta="${k}" aria-pressed="${filtro.estado === k}">${n}</button>`).join("")}</div>
       <select class="selector" data-filtro-tarjeta-area aria-label="Área"><option value="">Todas las áreas</option>${d.areas.filter((a) => !a.archivada).map((a) => `<option value="${a.id}" ${filtro.area === a.id ? "selected" : ""}>${escapar(a.nombre)}</option>`).join("")}</select></div>
-    <div class="lista-recursos">${lista.slice(0, 300).map(filaTarjeta).join("") || `<p class="vacio">Ninguna con ese filtro.</p>`}</div>` : ""}`;
+    <div class="lista-recursos">${listaPorTandas("tarjetas", lista, filaTarjeta) || `<p class="vacio">Ninguna con ese filtro.</p>`}</div>` : ""}`;
 
-  raiz.querySelectorAll("[data-filtro-tarjeta]").forEach((b) => b.addEventListener("click", () => { filtro.estado = b.dataset.filtroTarjeta; guardarPreferencia("filtro-tarjetas", filtro); pintar(); }));
-  raiz.querySelector("[data-filtro-tarjeta-area]")?.addEventListener("change", (e) => { filtro.area = e.target.value; guardarPreferencia("filtro-tarjetas", filtro); pintar(); });
+  vigilarTandas(raiz);
+  raiz.querySelectorAll("[data-filtro-tarjeta]").forEach((b) => b.addEventListener("click", () => { filtro.estado = b.dataset.filtroTarjeta; guardarPreferencia("filtro-tarjetas", filtro); reiniciarTandas("tarjetas"); pintar(); }));
+  raiz.querySelector("[data-filtro-tarjeta-area]")?.addEventListener("change", (e) => { filtro.area = e.target.value; guardarPreferencia("filtro-tarjetas", filtro); reiniciarTandas("tarjetas"); pintar(); });
 }
 
 function conceptoEnArea(t, area) {

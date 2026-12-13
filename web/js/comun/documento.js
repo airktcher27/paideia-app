@@ -55,16 +55,26 @@ function contenido(r) {
 }
 
 // Qué registros escribir para pasar de `anteriores` (mapa clave → contenido) a `nuevos`.
-export function diferencias(anteriores, nuevos, { ahora, dispositivo }) {
+// `rapido` (opcional): mapa clave → JSON.stringify del registro la última vez que se comparó.
+// Si el registro sale idéntico (lo normal: casi nada cambia entre un guardado y otro), se salta
+// la comparación con claves ordenadas, que es lo que más tarda con muchos datos.
+export function diferencias(anteriores, nuevos, { ahora, dispositivo, rapido = null }) {
   const cambios = [];
   const vistos = new Set();
   for (const r of nuevos) {
     const k = clave(r);
     vistos.add(k);
+    let crudo;
+    if (rapido) {
+      crudo = JSON.stringify(r);
+      if (rapido.get(k) === crudo && anteriores.has(k)) continue;
+    }
     if (anteriores.get(k) !== contenido(r)) cambios.push({ ...r, updatedAt: ahora, dev: dispositivo, deleted: false });
+    else if (rapido) rapido.set(k, crudo);
   }
   for (const k of anteriores.keys()) {
     if (vistos.has(k)) continue;
+    if (rapido) rapido.delete(k);
     const [col, ...resto] = k.split('/');
     cambios.push({ col, id: resto.join('/'), updatedAt: ahora, dev: dispositivo, deleted: true });
   }
@@ -167,6 +177,7 @@ export async function crearDocumento({
 
   let datos;
   let anteriores;
+  let rapido = new Map(); // clave → JSON.stringify del registro tal como quedó guardado
   let enStore = new Set(); // claves que ya existen en la base local (vivas o borradas)
   const cargar = (lista) => {
     enStore = new Set(lista.filter((r) => !INTERNAS.has(r.col)).map(clave));
@@ -175,6 +186,7 @@ export async function crearDocumento({
     // Sin nada guardado, la referencia son los valores iniciales: así un dispositivo nuevo
     // no "pisa" con sus valores por defecto lo que ya existe en los otros.
     anteriores = v.length ? instantanea(lista) : instantanea(aRegistros(inicial()));
+    rapido = new Map();
   };
   cargar(registros);
 
@@ -223,22 +235,31 @@ export async function crearDocumento({
   }
   await registrarDispositivo();
 
+  // La app puede pasar su propio objeto (sin copiarlo entero): aquí se copian solo los registros
+  // que cambiaron, para que lo que se escribe después no vea ediciones posteriores.
+  const copiar = (r) => (typeof structuredClone === 'function' ? structuredClone(r) : JSON.parse(JSON.stringify(r)));
+
   function guardar(nuevos) {
     const lista = aRegistros(nuevos);
-    const cambios = diferencias(anteriores, lista, { ahora: Date.now(), dispositivo });
+    const cambios = diferencias(anteriores, lista, { ahora: Date.now(), dispositivo, rapido }).map(copiar);
     // Lo que nunca se ha guardado (valores iniciales sin tocar) se guarda una vez con fecha 1:
     // así llega a los otros dispositivos, pero nunca le gana a una edición real.
     const ya = new Set(cambios.map(clave));
     for (const r of lista) {
       const k = clave(r);
-      if (!enStore.has(k) && !ya.has(k)) cambios.push({ ...r, updatedAt: 1, dev: dispositivo, deleted: false });
+      if (!enStore.has(k) && !ya.has(k)) cambios.push(copiar({ ...r, updatedAt: 1, dev: dispositivo, deleted: false }));
     }
     for (const r of cambios) enStore.add(clave(r));
     datos = nuevos;
     if (!cambios.length) return escrituras;
     for (const r of cambios) {
-      if (r.deleted) anteriores.delete(clave(r));
-      else anteriores.set(clave(r), contenido(r));
+      const k = clave(r);
+      if (r.deleted) { anteriores.delete(k); rapido.delete(k); }
+      else {
+        anteriores.set(k, contenido(r));
+        const { updatedAt, dev, deleted, ...limpio } = r;
+        rapido.set(k, JSON.stringify(limpio));
+      }
     }
     if (enCurso) cambiosDuranteSync.push(...cambios);
     cambioLocal = Date.now();
