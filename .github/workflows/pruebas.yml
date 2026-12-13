@@ -39,6 +39,26 @@ jobs:
         env:
           HOME: /root
         run: node pruebas/navegador-ci.mjs
+      # 0.10 · Los 6 estilos en claro/oscuro/negro, Sobrio en varios tonos, los 3 niveles de movimiento y sin internet.
+      - name: Apariencia y movimiento
+        if: always()
+        env:
+          HOME: /root
+        run: node pruebas/navegador-apariencia.mjs
+      - name: TEMPORAL capturas en el registro
+        if: always()
+        run: |
+          for f in estilo-sobrio-claro-hoy estilo-sereno-claro-hoy estilo-gatitos-oscuro-hoy estilo-panel-negro-hoy estilo-daylight-claro-hoy celular-ruta-que-no-existe celular-sobrio-hoy; do
+            [ -f pruebas/capturas/$f.png ] && { echo "IMG $f"; base64 -w0 pruebas/capturas/$f.png; echo; }
+          done
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: pruebas/capturas/
+          retention-days: 7
+          if-no-files-found: ignore
   # La parte nativa (Rust) solo se compilaba al etiquetar; así un error en src-tauri se ve en la rama.
   rust:
     runs-on: ubuntu-22.04

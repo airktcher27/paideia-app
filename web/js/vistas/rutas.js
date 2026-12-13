@@ -32,7 +32,7 @@ export function pintarRutas(raiz) {
 function tarjetaRuta(r) {
   const res = resumenRuta(estado.datos, r);
   const fin = r.estado === "activa" ? fechaEstimada(estado.datos, r) : null;
-  return `<a class="tarjeta tarjeta-clic" href="#ruta/${r.id}" style="text-decoration:none">
+  return `<a class="tarjeta tarjeta-clic mv-vivo mv-vivo" href="#ruta/${r.id}" style="text-decoration:none">
     <div class="meta" style="justify-content:space-between">${insigniaRuta(r.estado)}<span>${chipsAreas(r.areas)}</span></div>
     <p class="nombre-ruta" style="margin:8px 0 2px">${escapar(r.nombre)}</p>
     ${r.objetivo ? `<p class="paso-nota" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapar(r.objetivo)}</p>` : ""}
@@ -65,6 +65,7 @@ export function pintarRuta(raiz, id) {
     </div>
     ${r.descripcion ? `<p class="descripcion" style="margin-top:14px">${escapar(r.descripcion)}</p>` : ""}
     ${avisoPrueba(r, res)}
+    ${indiceModulos(r)}
     ${r.modulos.map((m, mi) => moduloHTML(r, m, mi, sig)).join("")}
     <div class="botones-fila" style="margin-top:18px"><button type="button" class="boton" data-accion="nuevo-modulo" data-ruta="${r.id}">+ Módulo</button>
       <button type="button" class="boton fantasma peligro" data-accion="borrar-ruta" data-ruta="${r.id}">Borrar ruta</button></div>
@@ -82,11 +83,18 @@ function avisoPrueba(r, res) {
     <button type="button" class="boton ${p ? "fantasma" : "primario"}" data-prueba-entrada="${r.id}">${p ? "Repetir la prueba" : "Hacer la prueba"}</button></div>`;
 }
 
+// 0.10 · Índice de módulos que se queda pegado arriba y marca solo el módulo que estás viendo
+// (efecto S9 de la base común). Los enlaces no cambian la dirección: los maneja app.js.
+function indiceModulos(r) {
+  if (r.modulos.length < 3) return "";
+  return `<nav class="indice-ruta mv-indice" aria-label="Módulos de la ruta">${r.modulos.map((m, mi) => `<a href="#mod-${escapar(m.id)}" title="${escapar(m.nombre)}">${mi + 1}. ${escapar(m.nombre.length > 34 ? `${m.nombre.slice(0, 32)}…` : m.nombre)}</a>`).join("")}</nav>`;
+}
+
 function moduloHTML(r, m, mi, sig) {
   const hechos = m.pasos.filter((p) => pasoHecho(estado.datos, p.id)).length;
   const abierto = !plegados.has(m.id);
   const min = m.pasos.filter((p) => !p.opcional).reduce((n, p) => n + (p.minutos || 0), 0);
-  return `<section class="modulo" data-abierto="${abierto}">
+  return `<section class="modulo" id="mod-${escapar(m.id)}" data-abierto="${abierto}">
     <button type="button" class="modulo-cabeza" data-plegar="${m.id}"><span class="plegar">▶</span><h2>${escapar(m.nombre)}</h2>
       <span class="cuenta">${hechos}/${m.pasos.length}${min ? ` · ${duracion(min)}` : ""}</span></button>
     ${abierto ? `${m.objetivo ? `<p class="objetivo-modulo">${escapar(m.objetivo)}</p>` : ""}

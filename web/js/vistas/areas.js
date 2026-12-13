@@ -13,7 +13,7 @@ export function pintarAreas(raiz) {
       const rutas = d.rutas.filter((r) => r.areas.includes(a.id) && r.estado !== "archivada");
       const activas = rutas.filter((r) => r.estado === "activa").length;
       const recursos = d.recursos.filter((r) => r.areas.includes(a.id)).length;
-      return `<a class="tarjeta tarjeta-clic tarjeta-area" href="#area/${a.id}" style="--color:${a.color};text-decoration:none">
+      return `<a class="tarjeta tarjeta-clic mv-vivo tarjeta-area" href="#area/${a.id}" style="--color:${a.color};text-decoration:none">
         <div class="fila-siguiente"><span class="icono-area">${escapar(a.icono || "•")}</span><h2 style="flex:1">${escapar(a.nombre)}</h2></div>
         <div class="cifras"><span><b>${rutas.length}</b>rutas${activas ? ` · ${activas} activas` : ""}</span><span><b>${recursos}</b>recursos</span><span><b>${minutos.get(a.id) ? duracion(minutos.get(a.id)) : "—"}</b>últimos 30 días</span></div></a>`;
     }).join("")}</div>`;
@@ -30,7 +30,7 @@ export function pintarArea(raiz, id) {
   const propias = todas.filter((r) => r.areas[0] === a.id).sort(orden);
   const otras = todas.filter((r) => r.areas[0] !== a.id).sort(orden);
   const recursos = d.recursos.filter((r) => r.areas.includes(a.id));
-  const rejilla = (lista) => `<div class="rejilla">${lista.map((r) => { const res = resumenRuta(d, r); return `<a class="tarjeta tarjeta-clic" href="#ruta/${r.id}" style="text-decoration:none">${insigniaRuta(r.estado)}
+  const rejilla = (lista) => `<div class="rejilla">${lista.map((r) => { const res = resumenRuta(d, r); return `<a class="tarjeta tarjeta-clic mv-vivo mv-vivo" href="#ruta/${r.id}" style="text-decoration:none">${insigniaRuta(r.estado)}
       <p class="nombre-ruta" style="margin:8px 0 0">${escapar(r.nombre)}</p>${barraProgreso(res.porcentaje)}<div class="meta"><span>${res.hechos}/${res.total} pasos</span></div></a>`; }).join("")}</div>`;
   raiz.innerHTML = `<a class="enlace volver" href="#areas">← Áreas</a>
     <div class="cabeza-vista"><div class="titulos"><h1><span style="color:${a.color}">${escapar(a.icono || "")}</span> ${escapar(a.nombre)}</h1></div>

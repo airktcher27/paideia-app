@@ -20,7 +20,7 @@ export function pintarHoy(raiz) {
   const bandeja = recursosEnBandeja(d).length;
   const hoyMin = minutosPorDia(d).get(hoyISO()) || 0;
 
-  let html = `<div class="cabeza-vista"><div class="titulos"><p class="etiqueta">${escapar(fechaLarga())}</p><h1>${saludo}</h1>
+  let html = `<div class="cabeza-vista portada-hoy"><div class="fondo-portada" aria-hidden="true"><i class="mv-paralaje"></i></div><div class="titulos"><p class="etiqueta">${escapar(fechaLarga())}</p><h1>${saludo}</h1>
     <p class="bajada">${hoyMin ? `Hoy llevas ${duracion(hoyMin)} de estudio.` : activas.length ? "¿Qué estudiamos hoy?" : "Empieza eligiendo qué quieres aprender."}</p></div></div>`;
 
   if (!d.rutas.length) {
@@ -46,13 +46,13 @@ export function pintarHoy(raiz) {
 
   if (corto && corto.paso.id !== primera?.res.siguiente?.paso.id) {
     html += `<p class="subtitulo">Si tienes 15 minutos</p>
-      <button type="button" class="tarjeta tarjeta-clic" data-paso="${corto.paso.id}"><div class="fila-siguiente">
+      <button type="button" class="tarjeta tarjeta-clic mv-vivo mv-vivo" data-paso="${corto.paso.id}"><div class="fila-siguiente">
         <span class="icono-tipo">${tipoInfo(corto.paso.tipo).icono}</span><div class="cuerpo"><div class="nombre-ruta">${escapar(corto.paso.titulo)}</div>
         <div class="meta"><span>${escapar(corto.ruta.nombre)}</span><span>${textoDuracion(corto.paso.minutos)}</span></div></div></div></button>`;
   }
 
   if (bandeja) {
-    html += `<p class="subtitulo">Bandeja</p><a class="tarjeta tarjeta-clic" href="#recursos/bandeja" style="text-decoration:none">
+    html += `<p class="subtitulo">Bandeja</p><a class="tarjeta tarjeta-clic mv-vivo mv-vivo" href="#recursos/bandeja" style="text-decoration:none">
       <b>${bandeja}</b> ${bandeja === 1 ? "recurso guardado espera" : "recursos guardados esperan"} que los clasifiques.</a>`;
   }
 

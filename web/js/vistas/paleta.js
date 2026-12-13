@@ -35,7 +35,7 @@ export function abrirPaleta() {
   if (dialogo?.open) return;
   const todos = elementosPaleta(estado.datos);
   dialogo = document.createElement("dialog");
-  dialogo.className = "paleta";
+  dialogo.className = "paleta mv-dialogo";
   dialogo.setAttribute("aria-label", "Ir a");
   dialogo.innerHTML = `<input type="text" placeholder="Ir a una sección, ruta, recurso o concepto…" aria-label="Ir a" autocomplete="off" role="combobox" aria-controls="paleta-lista" aria-expanded="true"><ul id="paleta-lista" role="listbox"></ul>`;
   document.body.append(dialogo);

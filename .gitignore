@@ -6,3 +6,4 @@ src-tauri/gen/
 *.key
 .env
 pruebas/datos/
+pruebas/capturas/

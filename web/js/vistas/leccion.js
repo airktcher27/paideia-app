@@ -12,7 +12,7 @@ export function pintarLeccion(raiz, id) {
   if (id === "rescorla-wagner") return pintarRW(raiz);
   if (id === "jspsych") return pintarJsPsych(raiz);
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Lecciones</h1><p class="bajada">Prácticas interactivas que acompañan la ruta de CBS.</p></div></div>
-    <div class="rejilla">${Object.entries(LECCIONES).map(([k, l]) => `<a class="tarjeta tarjeta-clic" href="#leccion/${k}" style="text-decoration:none"><b>${escapar(l.nombre)}</b></a>`).join("")}</div>`;
+    <div class="rejilla">${Object.entries(LECCIONES).map(([k, l]) => `<a class="tarjeta tarjeta-clic mv-vivo mv-vivo" href="#leccion/${k}" style="text-decoration:none"><b>${escapar(l.nombre)}</b></a>`).join("")}</div>`;
 }
 
 const volver = `<button type="button" class="boton fantasma" onclick="history.length > 1 ? history.back() : (location.hash = '#rutas')">← Volver</button>`;

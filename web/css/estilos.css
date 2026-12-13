@@ -681,6 +681,86 @@ body[data-enfoque="si"] .vista { max-width: 1100px; margin: 0 auto; }
 .saltar-contenido { position: absolute; left: -9999px; top: 8px; z-index: 50; }
 .saltar-contenido:focus { left: 8px; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+.vista:focus-visible { outline: none; } /* la vista recibe el foco al cambiar de página; no es un control */
+/* 0.10 · Movimiento: lo decide Ajustes → Movimiento (clave compartida "apps:movimiento"; "Según el sistema"
+   respeta «reducir movimiento» del sistema y lo deja en Suave). Apagado quita también las animaciones propias
+   de Paideia; la línea de progreso de lectura sigue, porque solo informa. */
+html[data-movimiento="apagado"] *:not(.mv-progreso), html[data-movimiento="apagado"] *::before, html[data-movimiento="apagado"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+html[data-movimiento="suave"] .plegar { transition: none; }
 .plan-hoy ol { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
 .mas-lista { align-self: center; margin-top: 6px; }
+
+/* ===== 0.10 · Sobrio y movimiento (base común diseno-apps 1.0) ===== */
+/* Ajustes → Apariencia: Tono (solo con Sobrio) y Movimiento */
+.fila-apariencia { margin-top: 14px; }
+/* Automático / Claro / Oscuro / Negro caben en un celular angosto con cualquier letra */
+#opciones-tema { display: flex; width: 100%; }
+#opciones-tema button { min-width: 0; padding-inline: 6px; }
+.fila-apariencia .etiqueta { margin: 0 0 6px; }
+
+/* Sobrio: menú lateral y barra de abajo oscuros (--rail), con su propio texto */
+html[data-estilo="sobrio"] :is(.lateral, .pie-movil) {
+  background: var(--rail); color: var(--on-rail); border-color: transparent;
+  --texto: var(--on-rail);
+  --texto-2: color-mix(in srgb, var(--on-rail) 80%, var(--rail));
+  --texto-3: color-mix(in srgb, var(--on-rail) 62%, var(--rail));
+  --superficie-2: color-mix(in srgb, var(--on-rail) 10%, var(--rail));
+  --borde: color-mix(in srgb, var(--on-rail) 16%, var(--rail));
+  --enlace: var(--highlight);
+}
+html[data-estilo="sobrio"] .fila-lateral[aria-current="true"] { background: color-mix(in srgb, var(--on-rail) 15%, var(--rail)); color: var(--on-rail); }
+html[data-estilo="sobrio"] .pie-movil a[aria-current="true"] { color: var(--on-rail); }
+/* Sobrio: las tarjetas de las rejillas (rutas, áreas, «También en curso») en los cuatro pasteles */
+html[data-estilo="sobrio"] .rejilla > .tarjeta:not(.tarjeta-destacada) {
+  background: var(--tarjeta-1); color: var(--tinta-tarjeta); border-color: transparent;
+  --texto: var(--tinta-tarjeta); --texto-2: var(--tinta-tarjeta-suave); --texto-3: var(--tinta-tarjeta-suave);
+  --superficie: color-mix(in srgb, var(--tinta-tarjeta) 6%, transparent);
+  --superficie-2: color-mix(in srgb, var(--tinta-tarjeta) 13%, transparent);
+  --borde: color-mix(in srgb, var(--tinta-tarjeta) 18%, transparent);
+}
+html[data-estilo="sobrio"] .rejilla > .tarjeta:not(.tarjeta-destacada):nth-child(4n+2) { background: var(--tarjeta-2); }
+html[data-estilo="sobrio"] .rejilla > .tarjeta:not(.tarjeta-destacada):nth-child(4n+3) { background: var(--tarjeta-3); }
+html[data-estilo="sobrio"] .rejilla > .tarjeta:not(.tarjeta-destacada):nth-child(4n+4) { background: var(--tarjeta-4); }
+html[data-estilo="sobrio"] .rejilla > .tarjeta-clic:hover { border-color: color-mix(in srgb, var(--tinta-tarjeta) 30%, transparent); }
+
+/* 3 · Presionar: botones y chips se hunden un poco (en Suave y Apagado, --mv-presiona es 1) */
+.boton, .chip { transition: scale var(--dur-1, 120ms) var(--ease-salida, ease); }
+.boton:active:not(:disabled), .chip:active { scale: var(--mv-presiona, 1); }
+
+/* S3 · Línea de progreso de lectura: solo en una ruta y en una ficha */
+.mv-progreso { display: none; top: env(safe-area-inset-top, 0px); }
+body[data-lectura] > .mv-progreso { display: block; }
+
+/* S5 · Hoy: un fondo suave detrás del saludo que baja más lento que la página (solo en Completo) */
+.portada-hoy { position: relative; isolation: isolate; padding: 16px 12px; margin: -16px -12px 18px; }
+.fondo-portada { position: absolute; inset: 0; z-index: -1; overflow: clip; border-radius: var(--radio); pointer-events: none;
+  /* Los bordes se desvanecen: el brillo no deja ver la caja. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect; }
+.fondo-portada i { position: absolute; inset: -40px 0 0; background:
+  radial-gradient(55% 95% at 88% 8%, var(--acento-suave), transparent 72%),
+  radial-gradient(45% 80% at 8% 100%, color-mix(in srgb, var(--acento-suave) 70%, transparent), transparent 72%); }
+html[data-estilo="tinta"] .fondo-portada { display: none; }
+
+/* S7 · Volver arriba: en el celular, por encima de la barra de abajo */
+@media (max-width: 860px) { :root { --mv-arriba-alto: 64px; } }
+body[data-enfoque="si"] { --mv-arriba-alto: 0px; }
+
+/* S9 · Índice de módulos de una ruta, pegado debajo de la barra de arriba */
+.indice-ruta {
+  position: sticky; top: var(--alto-barra, 56px); z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 16px -4px 4px; padding: 8px 4px; background: var(--fondo); border-bottom: 1px solid var(--borde);
+}
+.indice-ruta::-webkit-scrollbar { display: none; }
+.indice-ruta a { flex: none; font-size: 13px; padding: 5px 11px; color: var(--texto-2); text-decoration: none; border: 1px solid var(--borde); white-space: nowrap; }
+.indice-ruta a:hover { border-color: var(--acento); color: var(--texto); }
+.indice-ruta a[aria-current="true"] { border-color: var(--acento); }
+.modulo { scroll-margin-top: calc(var(--alto-barra, 56px) + 62px); }
+
+/* 12 · Checks que se dibujan: sincronizado y «Guardado» en la ficha */
+.estado-sync .check-sync { display: none; color: var(--bien); flex: none; }
+.estado-sync[data-estado="sincronizado"] .check-sync { display: block; }
+.estado-sync[data-estado="sincronizado"] .punto { display: none; }
+.check-guardado { vertical-align: -2px; color: var(--bien); }

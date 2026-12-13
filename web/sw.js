@@ -1,10 +1,12 @@
 // Permite abrir Paideia sin internet (solo en la versión web; la app nativa ya trae sus archivos).
 // Siempre intenta traer la versión nueva primero.
-const CACHE = "paideia-v0.9.0";
+const CACHE = "paideia-v0.10.0";
 const ARCHIVOS = [
   "./",
   "css/estilos.css",
+  "css/fuentes-sobrio.css",
   "css/gatitos.css",
+  "css/movimiento.css",
   "css/temas.css",
   "cuadernos/ajuste-alfa.py",
   "cuadernos/dados.py",
@@ -12,6 +14,7 @@ const ARCHIVOS = [
   "cuadernos/rescorla-wagner.py",
   "cuadernos/tiempos-reaccion.py",
   "fuentes/LICENCIAS.txt",
+  "fuentes/OFL.txt",
   "fuentes/dotgothic16.woff2",
   "fuentes/fraunces.woff2",
   "fuentes/fredoka.woff2",
@@ -20,12 +23,17 @@ const ARCHIVOS = [
   "fuentes/montserrat.woff2",
   "fuentes/nunito.woff2",
   "fuentes/outfit.woff2",
+  "fuentes/plus-jakarta-sans-latin-ext-wght-italic.woff2",
+  "fuentes/plus-jakarta-sans-latin-ext-wght-normal.woff2",
+  "fuentes/plus-jakarta-sans-latin-wght-italic.woff2",
+  "fuentes/plus-jakarta-sans-latin-wght-normal.woff2",
   "fuentes/space-grotesk.woff2",
   "img/gatos/bolsa-sticker.webp",
   "img/gatos/frasco-sticker.webp",
   "img/icono-192.png",
   "img/icono.svg",
   "index.html",
+  "js/apariencia.js",
   "js/app.js",
   "js/aprendizaje.js",
   "js/archivos.js",
@@ -49,6 +57,7 @@ const ARCHIVOS = [
   "js/mapa.js",
   "js/metadatos.js",
   "js/modelo.js",
+  "js/movimiento.js",
   "js/nativo.js",
   "js/novedades.js",
   "js/nucleo.js",

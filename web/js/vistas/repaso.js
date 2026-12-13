@@ -57,7 +57,7 @@ function filaTarjeta(t) {
   const x = textoTarjeta(estado.datos, t);
   const e = estadoTarjeta(t);
   const cuando = t.fsrs && !t.suspendida ? (new Date(t.fsrs.due) <= new Date() ? "para hoy" : fechaCorta(hoyISO(new Date(t.fsrs.due)))) : "";
-  return `<button type="button" class="recurso" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : t.tipo === "huecos" ? "[ ]" : t.tipo === "oclusion" ? "▦" : t.imagen ? "🖼" : "▭"}</span>
+  return `<button type="button" class="recurso mv-aparece" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : t.tipo === "huecos" ? "[ ]" : t.tipo === "oclusion" ? "▦" : t.imagen ? "🖼" : "▭"}</span>
     <div class="cuerpo"><div class="recurso-titulo">${escapar(x.frente || "(sin frente)")}</div>
     <div class="meta"><span class="insignia-estado" data-estado="${e}">${ESTADOS_TARJETA[e]}</span>${cuando ? `<span>${cuando}</span>` : ""}${x.pista ? `<span>${escapar(x.pista)}</span>` : ""}</div></div></button>`;
 }
@@ -176,7 +176,7 @@ export function imagenComoDatos(archivo, lado = 900) {
   });
 }
 
-const barra = (p) => `<div class="barra-progreso"><i style="width:${Math.round(p * 100)}%"></i></div>`;
+const barra = (p) => `<div class="barra-progreso"><i class="mv-llena" style="width:${Math.round(p * 100)}%"></i></div>`;
 const parrafos = (t) => String(t || "").split(/\n+/).map((p) => `<p>${escapar(p)}</p>`).join("");
 
 // ---------- editar ----------
@@ -254,7 +254,7 @@ export function avisoRepasoHoy() {
   if (!d.tarjetas.length) return "";
   const cola = colaRepaso(d);
   if (!cola.total) return "";
-  return `<p class="subtitulo">Repaso</p><button type="button" class="tarjeta tarjeta-clic" data-accion="repasar"><div class="fila-siguiente">
+  return `<p class="subtitulo">Repaso</p><button type="button" class="tarjeta tarjeta-clic mv-vivo mv-vivo" data-accion="repasar"><div class="fila-siguiente">
     <span class="icono-tipo">↻</span><div class="cuerpo"><div class="nombre-ruta">${cola.total} ${cola.total === 1 ? "tarjeta" : "tarjetas"} para hoy</div>
     <div class="meta"><span>${[cola.vencidas.length ? `${cola.vencidas.length} por repasar` : "", cola.nuevas.length ? `${cola.nuevas.length} ${cola.nuevas.length === 1 ? "nueva" : "nuevas"}` : ""].filter(Boolean).join(" · ")}</span><span>unos ${Math.max(1, Math.round((cola.vencidas.length * 8 + cola.nuevas.length * 20) / 60))} min</span></div></div></div></button>`;
 }

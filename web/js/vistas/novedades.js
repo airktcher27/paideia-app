@@ -87,7 +87,7 @@ function grupo(f, items) {
 
 function filaNovedad(n) {
   const area = n.area ? buscarArea(estado.datos, n.area) : null;
-  return `<article class="novedad">${iconoTipo(n.tipo)}<div class="cuerpo">
+  return `<article class="novedad mv-aparece">${iconoTipo(n.tipo)}<div class="cuerpo">
       <button type="button" class="titulo-novedad" data-nov-abrir="${escapar(n.url)}">${escapar(n.titulo)}</button>
       <div class="meta">${[n.autor, n.donde, n.fecha ? fechaCorta(n.fecha) : ""].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}${n.acceso ? `<span class="acceso">acceso abierto</span>` : ""}${area ? chipsAreas([area.id]) : ""}</div>
       ${n.resumen ? `<details class="resumen-novedad"><summary>${escapar(n.resumen.slice(0, 140))}${n.resumen.length > 140 ? "…" : ""}</summary><p>${escapar(n.resumen)}</p></details>` : ""}
@@ -236,7 +236,7 @@ export const accionesNovedades = { seguir: () => editarFuente(null) };
 export function avisoNovedadesHoy() {
   const n = novedadesNuevas(estado.datos).length;
   if (!n) return "";
-  return `<p class="subtitulo">Novedades</p><a class="tarjeta tarjeta-clic" href="#novedades" style="text-decoration:none">
+  return `<p class="subtitulo">Novedades</p><a class="tarjeta tarjeta-clic mv-vivo mv-vivo" href="#novedades" style="text-decoration:none">
     <b>${n}</b> ${n === 1 ? "novedad" : "novedades"} de lo que sigues ${n === 1 ? "espera" : "esperan"} que las revises.</a>`;
 }
 

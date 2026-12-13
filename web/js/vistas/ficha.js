@@ -67,7 +67,8 @@ export function pintarFicha(raiz, recursoId) {
       ficha.editada = Date.now();
       guardar();
       const aviso = ta.closest(".tarjeta")?.querySelector(".guardado");
-      if (aviso) { aviso.textContent = "Guardado"; setTimeout(() => (aviso.textContent = ""), 1500); }
+      // 0.10 · un check que se dibuja (efecto 12 de la base común)
+      if (aviso) { aviso.innerHTML = `<svg class="check-guardado" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="mv-trazo" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Guardado`; clearTimeout(aviso._t); aviso._t = setTimeout(() => (aviso.textContent = ""), 1800); }
     }, 600);
   }));
   raiz.querySelectorAll("[data-color-cita]").forEach((b) => b.addEventListener("click", () => { filtroColor = b.dataset.colorCita; pintar(); }));
@@ -79,7 +80,7 @@ const campoFicha = (campo, titulo, ayuda, valor) => `<div class="tarjeta campo-f
 function filaCita(r, c) {
   const col = COLORES_SUBRAYADO[c.color] || COLORES_SUBRAYADO.otro;
   const sugiere = !c.destino && col.sugiere;
-  return `<div class="cita" style="--color:${col.css}">
+  return `<div class="cita mv-aparece" style="--color:${col.css}">
     <blockquote>${escapar(c.texto)}</blockquote>
     ${c.nota ? `<p class="nota-cita">✎ ${escapar(c.nota)}</p>` : ""}
     <div class="meta"><span>${col.nombre}</span>${c.pagina ? `<span>p. ${escapar(c.pagina)}</span>` : ""}${c.capitulo ? `<span>${escapar(c.capitulo)}</span>` : ""}

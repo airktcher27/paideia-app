@@ -40,6 +40,8 @@ const ESTILOS = [
     fuentes: "family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800" },
   { id: "tinta", nombre: "Tinta", muestra: ["#ffffff", "#111111", "#e4e3de", "#111111"], letra: "Montserrat, Nunito, sans-serif", peso: 800,
     fuentes: "family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800" },
+  // 0.10 · Sobrio viene de la base común (js/apariencia.js, diseno-apps); trae su letra dentro de la app.
+  ...(window.Apariencia ? [window.Apariencia.ESTILO_SOBRIO] : []),
 ];
 const estiloCompartido = () => { try { const e = localStorage.getItem("apps:estilo"); if (ESTILOS.some((x) => x.id === e)) return e; } catch {} return "sereno"; };
 
@@ -104,6 +106,17 @@ function aplicarApariencia() {
   } catch {}
 }
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => estado.datos && aplicarApariencia());
+// 0.10 · El color nuevo se extiende en círculo desde el botón (si el movimiento lo permite).
+const cambiarTema = (evento, fn) => (window.Movimiento ? Movimiento.cambiarTema(evento, fn) : fn());
+// Otra app cambió el tono en otra pestaña: el color de la barra del navegador sigue al de la página.
+document.addEventListener("apariencia:cambio", () => estado.datos && aplicarApariencia());
+// El alto de la barra de arriba, para el índice de módulos que se queda pegado debajo de ella.
+{
+  const barra = $(".barra");
+  const medir = () => document.documentElement.style.setProperty("--alto-barra", `${Math.round(barra.getBoundingClientRect().height)}px`);
+  medir();
+  if (typeof ResizeObserver === "function") new ResizeObserver(medir).observe(barra);
+}
 
 // ---------- navegación ----------
 // #hoy · #rutas · #ruta/<id> · #recursos[/grupo] · #areas · #area/<id> · #buscar/<texto> · #eco/<pregunta> · #repaso · #progreso · #linea …
@@ -113,6 +126,7 @@ function ruta() {
 }
 const SECCION_NAV = { ruta: "rutas", area: "areas", ficha: "recursos", buscar: null, cuaderno: "rutas", leccion: "rutas", leer: "recursos" };
 
+const SECCIONES_LECTURA = new Set(["ruta", "ficha"]);
 function pintar() {
   if (!estado.datos) return;
   const { seccion, id } = ruta();
@@ -151,6 +165,10 @@ function pintar() {
       if (!pintarExtras(raiz, seccion, id)) pintarHoy(raiz);
   }
   avisoSesion(raiz);
+  // 0.10 · La línea de progreso de lectura solo se ve en las páginas largas que se leen (una ruta, una ficha).
+  if (SECCIONES_LECTURA.has(seccion)) document.body.dataset.lectura = "si"; else delete document.body.dataset.lectura;
+  // Al abrir la app, las piezas de la primera vista entran escalonadas (una sola vez; después cambia la vista entera).
+  if (!pintar.ultima) [...raiz.children].slice(0, 10).forEach((el, i) => { el.classList.add("mv-entra"); el.style.setProperty("--i", String(i)); });
   if (pintar.ultima === location.hash) window.scrollTo(0, scroll);
   pintar.ultima = location.hash;
 }
@@ -170,8 +188,8 @@ function pintarBusqueda(raiz, q) {
   raiz.innerHTML = `<div class="cabeza-vista"><div class="titulos"><h1>Buscar</h1><p class="bajada">${q ? `“${escapar(q)}” · ${enRutas.length + enRecursos.length} resultados` : "Escribe arriba para buscar."}</p></div></div>
     ${q ? `<p><a class="enlace" href="#eco/${encodeURIComponent(q)}">Buscar “${escapar(q)}” por idea en tus lecturas, subrayados, clases y notas →</a></p>` : ""}
     ${enRutas.length ? `<p class="subtitulo">En tus rutas</p><div class="lista-recursos">${enRutas.slice(0, 60).map((x) => x.tipo === "ruta"
-      ? `<a class="recurso" href="#ruta/${x.ruta.id}" style="text-decoration:none"><span class="portada">↗</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.ruta.nombre)}</div><div class="meta"><span>Ruta</span></div></div></a>`
-      : `<button type="button" class="recurso" data-paso="${x.paso.id}"><span class="portada">${tipoInfo(x.paso.tipo).icono}</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.paso.titulo)}</div><div class="meta"><span>${escapar(x.ruta.nombre)} · ${escapar(x.modulo.nombre)}</span></div></div></button>`).join("")}</div>` : ""}
+      ? `<a class="recurso mv-aparece" href="#ruta/${x.ruta.id}" style="text-decoration:none"><span class="portada">↗</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.ruta.nombre)}</div><div class="meta"><span>Ruta</span></div></div></a>`
+      : `<button type="button" class="recurso mv-aparece" data-paso="${x.paso.id}"><span class="portada">${tipoInfo(x.paso.tipo).icono}</span><div class="cuerpo"><div class="recurso-titulo">${escapar(x.paso.titulo)}</div><div class="meta"><span>${escapar(x.ruta.nombre)} · ${escapar(x.modulo.nombre)}</span></div></div></button>`).join("")}</div>` : ""}
     ${enRecursos.length ? `<p class="subtitulo">En el catálogo</p><div class="lista-recursos">${enRecursos.slice(0, 60).map((r) => filaRecurso(r)).join("")}</div>` : ""}
     ${q && !enRutas.length && !enRecursos.length ? `<p class="vacio">Nada con ese texto.</p>` : ""}`;
 }
@@ -180,9 +198,33 @@ window.addEventListener("hashchange", () => {
   if (location.hash.startsWith("#enviar=")) { revisarEnvioEntrante(); return; }
   if (document.body.dataset.panel === "lateral") document.body.dataset.panel = "vista";
   if (ruta().seccion !== "buscar" && document.activeElement !== $("#campo-buscar")) $("#campo-buscar").value = "";
-  pintar();
-  if (pintar.ultima !== location.hash) window.scrollTo(0, 0);
-  $("#vista").focus({ preventScroll: true });
+  // 0.10 · La vista nueva entra con un deslizamiento corto (hacia atrás si se vuelve a una lista).
+  // Mientras se escribe en la búsqueda no hay transición: cada letra cambia la dirección.
+  const antes = pintar.ultima;
+  const cambio = () => {
+    pintar();
+    if (antes !== location.hash) window.scrollTo(0, 0);
+  };
+  const escribiendo = document.activeElement === $("#campo-buscar");
+  if (window.Movimiento && !escribiendo && antes !== location.hash) Movimiento.transicion(cambio, { direccion: profundidad(location.hash) < profundidad(antes) ? "atras" : "adelante" });
+  else cambio();
+  if (!escribiendo) $("#vista").focus({ preventScroll: true });
+});
+// Qué tan adentro está una dirección: la lista (#rutas) es 1, una ruta 2, el lector de un recurso 3.
+function profundidad(hash = "") {
+  const [seccion, id] = hash.replace(/^#/, "").split("/");
+  if (seccion === "leer") return 3;
+  if (["ruta", "area", "ficha", "cuaderno"].includes(seccion) || (["leccion", "semana", "recursos", "glosario"].includes(seccion) && id)) return 2;
+  return 1;
+}
+// 0.10 · El índice de módulos de una ruta: lleva a cada módulo sin cambiar la dirección (#ruta/…).
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".indice-ruta a[href^='#mod-']");
+  if (!a) return;
+  e.preventDefault();
+  const destino = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+  const completo = !window.Apariencia || Apariencia.nivel() === "completo";
+  destino?.scrollIntoView({ behavior: completo ? "smooth" : "auto", block: "start" });
 });
 
 // ---------- clics y cambios ----------
@@ -338,7 +380,10 @@ function abrirAjustes(enfocar) {
           <span class="mini" style="background:${x.muestra[0]}"><i style="background:${x.muestra[1]}"></i><i style="background:${x.muestra[2]}"></i><i style="background:${x.muestra[3]}"></i></span>
           <span class="nombre-estilo" style="font-family:${x.letra};font-weight:${x.peso}">${x.nombre}</span></button>`).join("")}</div>
         <div class="segmentado" id="opciones-tema" style="margin-top:10px">${TEMAS.map((t) => `<button type="button" data-tema="${t}" aria-pressed="${t === tema}">${{ auto: "Automático", claro: "Claro", oscuro: "Oscuro", negro: "Negro" }[t]}</button>`).join("")}</div>
-        <p class="ayuda">El estilo se comparte con tus otras apps; el modo es de este dispositivo.</p></div>
+        <div class="fila-apariencia" id="fila-tono" ${d.ajustes.estilo === "sobrio" ? "" : "hidden"}><p class="etiqueta">Tono</p><div id="opciones-tono"></div></div>
+        <div class="fila-apariencia"><p class="etiqueta">Movimiento</p><div id="opciones-movimiento"></div>
+          <p class="ap-ayuda">Suave deja solo fundidos. Apagado quita todo el movimiento en todas tus apps de este equipo.</p></div>
+        <p class="ayuda">El estilo, el tono y el movimiento se comparten con tus otras apps; el modo es de este dispositivo.</p></div>
 
       <div class="ajustes-seccion" id="ajustes-sync"><h3>Sincronización</h3>
         ${c ? `<p class="info-sync">Conectada a <code>${escapar(c.proveedor === "github" ? "github.com" : c.servidor)}/${escapar(c.usuario)}/${escapar(c.repo)}</code>${sync.ultimaSincronizacion ? ` · última vez ${new Date(sync.ultimaSincronizacion).toLocaleString("es-CO")}` : ""}.</p>
@@ -417,12 +462,25 @@ function abrirAjustes(enfocar) {
       f._proveedor = () => proveedor;
       if (enfocar === "sync") f.querySelector("#ajustes-sync").scrollIntoView();
       if (enfocar === "eco") f.querySelector("#ajustes-eco").scrollIntoView();
+      // 0.10 · Tono (solo con Sobrio) y Movimiento, de la base común.
+      if (window.Apariencia) {
+        Apariencia.pintarTonos(f.querySelector("#opciones-tono")); // el color de la barra del navegador lo pone «apariencia:cambio»
+        Apariencia.pintarMovimiento(f.querySelector("#opciones-movimiento"));
+      } else f.querySelectorAll(".fila-apariencia").forEach((x) => (x.hidden = true));
       f.addEventListener("click", async (e) => {
         // Ojo: <html> también lleva data-estilo y data-tema; por eso se buscan solo dentro de sus botones.
         const est = e.target.closest("button[data-estilo]");
-        if (est) { estado.datos.ajustes.estilo = est.dataset.estilo; aplicarApariencia(); guardar(); f.querySelectorAll("[data-estilo]").forEach((b) => b.setAttribute("aria-pressed", String(b === est))); return; }
+        if (est) {
+          estado.datos.ajustes.estilo = est.dataset.estilo;
+          cambiarTema(e, aplicarApariencia);
+          guardar();
+          f.querySelectorAll("[data-estilo]").forEach((b) => b.setAttribute("aria-pressed", String(b === est)));
+          const filaTono = f.querySelector("#fila-tono");
+          if (filaTono) filaTono.hidden = est.dataset.estilo !== "sobrio";
+          return;
+        }
         const t = e.target.closest("button[data-tema]");
-        if (t) { try { localStorage.setItem(K_TEMA, t.dataset.tema); } catch {} aplicarApariencia(); f.querySelectorAll("[data-tema]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); return; }
+        if (t) { try { localStorage.setItem(K_TEMA, t.dataset.tema); } catch {} cambiarTema(e, aplicarApariencia); f.querySelectorAll("[data-tema]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); return; }
         const pv = e.target.closest("[data-proveedor]");
         if (pv) { proveedor = pv.dataset.proveedor; f.querySelectorAll("[data-proveedor]").forEach((b) => b.setAttribute("aria-pressed", String(b === pv))); f.querySelector("[data-solo-forgejo]").classList.toggle("oculto", proveedor !== "forgejo"); return; }
         const a = e.target.closest("[data-ajuste]");

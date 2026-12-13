@@ -82,10 +82,19 @@ let temporizadorToast = null;
 export function toast(texto, { accion, alAccion, ms = 3200 } = {}) {
   const t = $("#toast");
   t.innerHTML = `<span>${escapar(texto)}</span>${accion ? `<button type="button">${escapar(accion)}</button>` : ""}`;
-  t.classList.remove("oculto");
-  if (accion) t.querySelector("button").onclick = () => { t.classList.add("oculto"); alAccion?.(); };
+  clearTimeout(t._sale);
+  t.classList.remove("mv-sale", "oculto"); // 0.10 · entra subiendo (clase mv-aviso, base común)
+  if (accion) t.querySelector("button").onclick = () => { ocultarToast(t); alAccion?.(); };
   clearTimeout(temporizadorToast);
-  temporizadorToast = setTimeout(() => t.classList.add("oculto"), ms);
+  temporizadorToast = setTimeout(() => ocultarToast(t), ms);
+}
+// Sale bajando y se apaga; con el movimiento apagado (o sin la base común) se esconde de una.
+function ocultarToast(t) {
+  if (t.classList.contains("oculto")) return;
+  if (!window.Movimiento || Movimiento.nivel() === "apagado") { t.classList.add("oculto"); return; }
+  t.classList.add("mv-sale");
+  clearTimeout(t._sale);
+  t._sale = setTimeout(() => { t.classList.add("oculto"); t.classList.remove("mv-sale"); }, 260);
 }
 
 // ---------- fragmentos ----------
@@ -93,7 +102,7 @@ export function chipsAreas(ids = []) {
   return ids.map((id) => buscarArea(estado.datos, id)).filter(Boolean)
     .map((a) => `<span class="chip-area"><span class="punto-area" style="--color:${a.color}"></span>${escapar(a.nombre)}</span>`).join("");
 }
-export const barraProgreso = (porcentaje) => `<div class="barra-progreso" role="progressbar" aria-valuenow="${porcentaje}" aria-valuemin="0" aria-valuemax="100"><i style="width:${porcentaje}%"></i></div>`;
+export const barraProgreso = (porcentaje) => `<div class="barra-progreso" role="progressbar" aria-valuenow="${porcentaje}" aria-valuemin="0" aria-valuemax="100"><i class="mv-llena" style="width:${porcentaje}%"></i></div>`;
 export const iconoTipo = (t) => `<span class="icono-tipo" title="${escapar(tipoInfo(t).nombre)}">${tipoInfo(t).icono}</span>`;
 export const insigniaRuta = (e) => `<span class="insignia-estado" data-estado="${e}">${escapar(ESTADOS_RUTA[e] || e)}</span>`;
 export const insigniaRecurso = (e) => `<span class="insignia-estado" data-estado="${e}">${escapar(ESTADOS_RECURSO[e] || e)}</span>`;

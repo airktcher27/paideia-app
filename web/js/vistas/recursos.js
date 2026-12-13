@@ -41,7 +41,7 @@ function contarUsos() {
 }
 
 export function filaRecurso(r, usos = 0) {
-  return `<button type="button" class="recurso" data-recurso="${r.id}">${portadaHTML(r)}<div class="cuerpo">
+  return `<button type="button" class="recurso mv-aparece" data-recurso="${r.id}">${portadaHTML(r)}<div class="cuerpo">
     <div class="recurso-titulo">${escapar(r.titulo || "(sin título)")}</div>
     <div class="meta">${[r.autor, r.editorial, r.anio].filter(Boolean).map((t) => `<span>${escapar(t)}</span>`).join("")}${chipsAreas(r.areas)}</div>
     <div class="meta">${insigniaRecurso(r.estado)}${r.enBandeja ? `<span class="insignia">bandeja</span>` : ""}${usos ? `<span>en ${usos} ${usos === 1 ? "paso" : "pasos"}</span>` : ""}${r.valoracion ? `<span>${"★".repeat(r.valoracion)}</span>` : ""}${r.estado === "abandonado" && r.motivo ? `<span>${escapar(r.motivo)}</span>` : ""}</div></div></button>`;

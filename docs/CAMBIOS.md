@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.10.0 · 13 dic 2026
+Tema **Sobrio** y **movimiento**, con la base común de todas las apps (diseno-apps 1.0).
+
+**Ajustes → Apariencia**
+- Estilo nuevo **Sobrio**: menú lateral y barra de abajo oscuros, tarjetas de rutas y áreas en cuatro pasteles, letra Plus Jakarta Sans (va dentro de la app, también sin internet).
+- **Tono** (solo con Sobrio): 12 colores. **Movimiento**: Según el sistema, Completo, Suave o Apagado. El estilo, el tono y el movimiento se comparten con tus otras apps; el modo sigue siendo de cada dispositivo.
+
+**Efectos**
+- Cambio de vista con transición (hacia adentro o hacia atrás según adónde vas), menú y barras que no parpadean.
+- Botones y chips que se hunden al presionar; tarjetas que se levantan al pasar el ratón.
+- Cambio de estilo, modo o tono que se extiende en círculo desde el botón.
+- Listas que entran escalonadas, filas que aparecen al bajar, barras de progreso que se llenan.
+- Diálogos y avisos que entran y salen suave; check que se dibuja al sincronizar y al guardar una ficha.
+- En una ruta y en una ficha, una línea arriba muestra cuánto llevas leído. Las rutas con 3 módulos o más tienen un índice pegado arriba que marca el módulo donde vas.
+- En Hoy, un fondo suave detrás del saludo baja más lento que la página. Botón para volver arriba en las páginas largas.
+- Con «reducir movimiento» del sistema queda en Suave (solo fundidos); Apagado quita todo.
+
 ## 0.9.0 · 13 dic 2026
 Lo que quedaba del plan de mejoras de diciembre (sin el tutor con Claude).
 
