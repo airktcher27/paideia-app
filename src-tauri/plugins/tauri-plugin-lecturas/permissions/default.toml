@@ -1,3 +1,14 @@
 [default]
-description = "Elegir la carpeta de lecturas, listar sus archivos y abrirlos."
-permissions = ["allow-elegir-carpeta", "allow-listar", "allow-abrir"]
+description = "Elegir la carpeta de lecturas, listar sus archivos y abrirlos; tokens en el Keystore, compartir, widget y KOReader."
+permissions = [
+  "allow-elegir-carpeta",
+  "allow-listar",
+  "allow-abrir",
+  "allow-secreto-guardar",
+  "allow-secreto-leer",
+  "allow-secreto-borrar",
+  "allow-compartidos",
+  "allow-actualizar-widget",
+  "allow-buscar-koreader",
+  "allow-leer-koreader",
+]

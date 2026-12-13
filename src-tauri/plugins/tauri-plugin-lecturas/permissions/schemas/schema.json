@@ -307,6 +307,42 @@
           "markdownDescription": "Denies the abrir command without any pre-configured scope."
         },
         {
+          "description": "Enables the actualizar_widget command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-actualizar-widget",
+          "markdownDescription": "Enables the actualizar_widget command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the actualizar_widget command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-actualizar-widget",
+          "markdownDescription": "Denies the actualizar_widget command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the buscar_koreader command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-buscar-koreader",
+          "markdownDescription": "Enables the buscar_koreader command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the buscar_koreader command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-buscar-koreader",
+          "markdownDescription": "Denies the buscar_koreader command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the compartidos command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-compartidos",
+          "markdownDescription": "Enables the compartidos command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the compartidos command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-compartidos",
+          "markdownDescription": "Denies the compartidos command without any pre-configured scope."
+        },
+        {
           "description": "Enables the elegir_carpeta command without any pre-configured scope.",
           "type": "string",
           "const": "allow-elegir-carpeta",
@@ -317,6 +353,18 @@
           "type": "string",
           "const": "deny-elegir-carpeta",
           "markdownDescription": "Denies the elegir_carpeta command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the leer_koreader command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-leer-koreader",
+          "markdownDescription": "Enables the leer_koreader command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the leer_koreader command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-leer-koreader",
+          "markdownDescription": "Denies the leer_koreader command without any pre-configured scope."
         },
         {
           "description": "Enables the listar command without any pre-configured scope.",
@@ -331,10 +379,46 @@
           "markdownDescription": "Denies the listar command without any pre-configured scope."
         },
         {
-          "description": "Elegir la carpeta de lecturas, listar sus archivos y abrirlos.\n#### This default permission set includes:\n\n- `allow-elegir-carpeta`\n- `allow-listar`\n- `allow-abrir`",
+          "description": "Enables the secreto_borrar command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-secreto-borrar",
+          "markdownDescription": "Enables the secreto_borrar command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the secreto_borrar command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-secreto-borrar",
+          "markdownDescription": "Denies the secreto_borrar command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the secreto_guardar command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-secreto-guardar",
+          "markdownDescription": "Enables the secreto_guardar command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the secreto_guardar command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-secreto-guardar",
+          "markdownDescription": "Denies the secreto_guardar command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the secreto_leer command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-secreto-leer",
+          "markdownDescription": "Enables the secreto_leer command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the secreto_leer command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-secreto-leer",
+          "markdownDescription": "Denies the secreto_leer command without any pre-configured scope."
+        },
+        {
+          "description": "Elegir la carpeta de lecturas, listar sus archivos y abrirlos; tokens en el Keystore, compartir, widget y KOReader.\n#### This default permission set includes:\n\n- `allow-elegir-carpeta`\n- `allow-listar`\n- `allow-abrir`\n- `allow-secreto-guardar`\n- `allow-secreto-leer`\n- `allow-secreto-borrar`\n- `allow-compartidos`\n- `allow-actualizar-widget`\n- `allow-buscar-koreader`\n- `allow-leer-koreader`",
           "type": "string",
           "const": "default",
-          "markdownDescription": "Elegir la carpeta de lecturas, listar sus archivos y abrirlos.\n#### This default permission set includes:\n\n- `allow-elegir-carpeta`\n- `allow-listar`\n- `allow-abrir`"
+          "markdownDescription": "Elegir la carpeta de lecturas, listar sus archivos y abrirlos; tokens en el Keystore, compartir, widget y KOReader.\n#### This default permission set includes:\n\n- `allow-elegir-carpeta`\n- `allow-listar`\n- `allow-abrir`\n- `allow-secreto-guardar`\n- `allow-secreto-leer`\n- `allow-secreto-borrar`\n- `allow-compartidos`\n- `allow-actualizar-widget`\n- `allow-buscar-koreader`\n- `allow-leer-koreader`"
         }
       ]
     }

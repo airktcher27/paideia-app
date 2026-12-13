@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-buscar-koreader"
+description = "Enables the buscar_koreader command without any pre-configured scope."
+commands.allow = ["buscar_koreader"]
+
+[[permission]]
+identifier = "deny-buscar-koreader"
+description = "Denies the buscar_koreader command without any pre-configured scope."
+commands.deny = ["buscar_koreader"]

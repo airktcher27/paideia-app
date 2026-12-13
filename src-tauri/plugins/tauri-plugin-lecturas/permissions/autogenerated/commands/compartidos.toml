@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-compartidos"
+description = "Enables the compartidos command without any pre-configured scope."
+commands.allow = ["compartidos"]
+
+[[permission]]
+identifier = "deny-compartidos"
+description = "Denies the compartidos command without any pre-configured scope."
+commands.deny = ["compartidos"]

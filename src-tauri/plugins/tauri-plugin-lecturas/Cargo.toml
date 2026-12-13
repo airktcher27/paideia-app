@@ -3,7 +3,7 @@ name = "tauri-plugin-lecturas"
 version = "0.1.0"
 edition = "2021"
 links = "tauri-plugin-lecturas"
-description = "Paideia: elegir una carpeta de lecturas, listarla y abrir sus archivos en Android"
+description = "Elegir la carpeta de lecturas, listar sus archivos y abrirlos; tokens cifrados, compartir, widget y KOReader (Android)"
 publish = false
 
 [dependencies]

@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "escritorio",
-  "description": "Actualizaciones automáticas y pantalla completa (F11) en Windows y Linux",
+  "description": "Actualizaciones automáticas, pantalla completa (F11) y la bandeja del sistema en Windows y Linux",
   "windows": [
     "main"
   ],
@@ -14,6 +14,9 @@
     "updater:default",
     "process:allow-restart",
     "core:window:allow-is-fullscreen",
-    "core:window:allow-set-fullscreen"
+    "core:window:allow-set-fullscreen",
+    "core:event:default",
+    "core:window:allow-show",
+    "core:window:allow-set-focus"
   ]
 }

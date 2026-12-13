@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/paideia_widget_raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/paideia_widget_fondo"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+    <TextView
+        android:id="@+id/paideia_widget_repasos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Paideia"
+        android:textColor="#33452F"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
+    <TextView
+        android:id="@+id/paideia_widget_siguiente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Abre Paideia para ver tu día"
+        android:textColor="#4A5A45"
+        android:textSize="13sp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+    <TextView
+        android:id="@+id/paideia_widget_fecha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="#7A8574"
+        android:textSize="11sp"
+        android:maxLines="1" />
+</LinearLayout>

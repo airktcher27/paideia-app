@@ -1,3 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 0.9 · «Compartir» desde otras apps: guarda el enlace o el texto y abre Paideia, que lo deja en la bandeja. -->
+        <activity
+            android:name="io.github.airktcher27.lecturas.CompartirActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:label="Paideia"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- 0.9 · Widget de la pantalla de inicio: repasos de hoy y el siguiente paso. -->
+        <receiver
+            android:name="io.github.airktcher27.lecturas.PaideiaWidget"
+            android:exported="true"
+            android:label="Paideia">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/paideia_widget_info" />
+        </receiver>
+    </application>
 </manifest>
