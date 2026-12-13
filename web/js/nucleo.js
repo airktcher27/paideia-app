@@ -1,6 +1,6 @@
 // Núcleo compartido: estado, utilidades, fechas y catálogos fijos (áreas, tipos, estados).
 
-export const VERSION = "0.8.1";
+export const VERSION = "0.9.0";
 export const ESQUEMA = 1;
 
 export const estado = { datos: null };
