@@ -1,13 +1,16 @@
 // Puente con KOReader: trae el tiempo de lectura al calendario de constancia y los subrayados a las fichas.
-// Escritorio: lee solo la carpeta de KOReader que eliges (o el respaldo que deja la Estación del lector), al abrir
-// Paideia y con «Traer ahora». En la web y en Android se elige el archivo statistics.sqlite3 a mano.
+// Escritorio y Android (0.9): lee solo la carpeta de KOReader que eliges (o el respaldo que deja la Estación del lector),
+// al abrir Paideia y con «Traer ahora». En Android la carpeta se elige con el selector del sistema (queda como permiso).
+// En la web se elige el archivo statistics.sqlite3 o un respaldo .zip a mano.
 import { estado, escapar, guardar, pintar, preferencia, guardarPreferencia, duracion } from "../nucleo.js";
 import { abrirDialogo, toast } from "../ui.js";
-import { puedeLeerKoreader, buscarKoreader, leerArchivoKoreader } from "../plataforma.js";
+import { puedeLeerKoreader, buscarKoreader, leerArchivoKoreader, enAndroid, elegirCarpetaKoreader } from "../plataforma.js";
 import { leerZip } from "../zip-leer.js";
 import { leerLua, libroDeMetadatos, leerEstadisticas, aplicarTiempo, aplicarSubrayados, elegirArchivosKoreader } from "../koreader.js";
 
 export const carpetaKoreader = () => preferencia("carpetaKoreader", "");
+// En Android la carpeta es un permiso content://…; para mostrarla se usa el nombre que dio el selector.
+export const nombreCarpetaKoreader = () => (enAndroid() ? preferencia("carpetaKoreaderNombre", "") : "") || carpetaKoreader();
 
 let promesaSQL = null;
 export function cargarSQL() {
@@ -68,7 +71,7 @@ async function traerDeFuente(lista, leerBytes) {
   return resumen;
 }
 
-// Al abrir la app de escritorio, si ya elegiste la carpeta: en silencio, con un aviso solo si llegó algo.
+// Al abrir la app nativa, si ya elegiste la carpeta: en silencio, con un aviso solo si llegó algo.
 export async function traerDeKoreaderAlAbrir() {
   if (!puedeLeerKoreader() || !carpetaKoreader()) return;
   try {
@@ -95,13 +98,16 @@ function resumenHTML(r) {
 
 export function abrirDialogoKoreader() {
   const escritorio = puedeLeerKoreader();
+  const android = enAndroid();
   const ultima = preferencia("koreaderUltima", null);
   abrirDialogo({
     ancho: true,
     html: `<div class="dialogo-cuerpo"><h2>KOReader</h2>
       <p class="ayuda">Paideia suma al calendario de constancia el tiempo que lees en KOReader los libros que son recursos de tus rutas, y pasa sus subrayados a la ficha de cada recurso (los amarillos se proponen para el glosario; los morados y rojos, para tarjetas). Las lecturas que no están en Paideia, como las de la universidad, no cuentan.</p>
-      ${escritorio ? `<label class="campo"><span>Carpeta de KOReader en este equipo</span><input name="carpeta" value="${escapar(carpetaKoreader())}" placeholder="la copia de KOReader que deja la Estación del lector"></label>
-      <p class="ayuda">Sirve la carpeta <code>koreader</code> del lector o el respaldo que guarda la Estación: Paideia busca dentro <code>settings/statistics.sqlite3</code> y las carpetas <code>.sdr</code> de cada libro, y si hay varias copias por fecha toma la más reciente. Desde ahora lo trae solo cada vez que abres Paideia en este equipo.</p>
+      ${android ? `<div class="campo"><span>Carpeta de KOReader en este teléfono</span><div class="botones-fila"><b data-nombre-carpeta>${escapar(nombreCarpetaKoreader() || "sin elegir")}</b><button type="button" class="boton" data-elegir-carpeta>Elegir carpeta</button></div><input type="hidden" name="carpeta" value="${escapar(carpetaKoreader())}"></div>`
+        : escritorio ? `<label class="campo"><span>Carpeta de KOReader en este equipo</span><input name="carpeta" value="${escapar(carpetaKoreader())}" placeholder="la copia de KOReader que deja la Estación del lector"></label>` : ""}
+      ${escritorio ? `
+      <p class="ayuda">Sirve la carpeta <code>koreader</code> del lector o el respaldo que guarda la Estación: Paideia busca dentro <code>settings/statistics.sqlite3</code> y las carpetas <code>.sdr</code> de cada libro, y si hay varias copias por fecha toma la más reciente. Desde ahora lo trae solo cada vez que abres Paideia en este ${android ? "teléfono" : "equipo"}.${android ? " En el teléfono suele estar en <code>koreader</code> de la memoria interna." : ""}</p>
       ${ultima ? `<p class="ayuda">Última vez: ${new Date(ultima.fecha).toLocaleString("es-CO")}.</p>` : ""}` : ""}
       <div class="botones-fila" style="margin-top:8px"><label class="boton">${escritorio ? "O elegir statistics.sqlite3" : "Elegir statistics.sqlite3"}<input type="file" name="estadisticas" accept=".sqlite3,.sqlite,.db,application/x-sqlite3,application/octet-stream" hidden></label>
         <label class="boton">Elegir un respaldo .zip<input type="file" name="respaldo" accept=".zip,application/zip" hidden></label></div>
@@ -110,6 +116,15 @@ export function abrirDialogoKoreader() {
       <div class="dialogo-pie"><button type="button" class="boton fantasma" onclick="this.closest('dialog').close()">Cerrar</button>
         ${escritorio ? `<button type="submit" class="boton primario" value="ok">Traer ahora</button>` : ""}</div>`,
     alAbrir: (form) => {
+      form.querySelector("[data-elegir-carpeta]")?.addEventListener("click", async () => {
+        try {
+          const r = await elegirCarpetaKoreader();
+          if (!r?.raiz) return;
+          form.carpeta.value = r.raiz;
+          guardarPreferencia("carpetaKoreaderNombre", r.nombre || "");
+          form.querySelector("[data-nombre-carpeta]").textContent = r.nombre || "carpeta elegida";
+        } catch (err) { form.querySelector("[data-resultado]").innerHTML = `<p class="error-form">${escapar(String(err?.message || err))}</p>`; }
+      });
       form.respaldo.addEventListener("change", async () => {
         const archivo = form.respaldo.files[0];
         if (!archivo) return;
@@ -134,7 +149,7 @@ export function abrirDialogoKoreader() {
     alEnviar: async (form) => {
       const caja = form.querySelector("[data-resultado]");
       const raiz = form.carpeta.value.trim().replace(/[\\/]+$/, "");
-      if (!raiz) { caja.innerHTML = `<p class="error-form">Escribe la carpeta.</p>`; return false; }
+      if (!raiz) { caja.innerHTML = `<p class="error-form">${android ? "Elige la carpeta." : "Escribe la carpeta."}</p>`; return false; }
       caja.innerHTML = `<p class="ayuda">Buscando…</p>`;
       try {
         const r = await traerDeKoreader(raiz);

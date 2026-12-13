@@ -143,13 +143,38 @@ export function buscarEnDocs(docs, qvec, consulta, { n = 20, filtros = {}, porDo
 
 // ---------- configuración del índice del celular (solo en este equipo) ----------
 
+// 0.9 · En la app nativa el token y la contraseña del índice van al llavero del sistema (cargarConfigEco al abrir);
+// localStorage solo guarda { enLlavero: true }. Si el llavero falla, se queda en localStorage como antes.
 const K_CONFIG = "paideia:eco";
+let llavero = null;
+let configLlavero = null;
+const leerLocal = () => { try { return JSON.parse(localStorage.getItem(K_CONFIG) || "null"); } catch { return null; } };
+const escribirLocal = (c) => { try { c ? localStorage.setItem(K_CONFIG, JSON.stringify(c)) : localStorage.removeItem(K_CONFIG); } catch {} };
+export async function cargarConfigEco(secretos) {
+  llavero = secretos || null;
+  if (!llavero) return;
+  const local = leerLocal();
+  try {
+    if (local?.enLlavero) configLlavero = JSON.parse((await llavero.leer(K_CONFIG)) || "null");
+    else if (local?.token || local?.clave) guardarConfigEco(local);
+  } catch { configLlavero = null; }
+}
 export function configEco() {
-  try { return JSON.parse(localStorage.getItem(K_CONFIG) || "null"); } catch { return null; }
+  const local = leerLocal();
+  return local?.enLlavero ? configLlavero : local;
 }
 export function guardarConfigEco(c) {
-  try { c ? localStorage.setItem(K_CONFIG, JSON.stringify(c)) : localStorage.removeItem(K_CONFIG); } catch {}
   memoria = null;
+  if (!llavero || !c) {
+    const antes = leerLocal();
+    escribirLocal(c);
+    configLlavero = null;
+    if (!c && antes?.enLlavero && llavero) llavero.borrar(K_CONFIG).catch(() => {});
+    return;
+  }
+  configLlavero = c;
+  escribirLocal({ enLlavero: true });
+  Promise.resolve(llavero.guardar(K_CONFIG, JSON.stringify(c))).catch(() => { configLlavero = null; escribirLocal(c); });
 }
 export const ecoConfigurado = () => { const c = configEco(); return !!(c?.usuario && c?.repo && c?.token && c?.clave); };
 

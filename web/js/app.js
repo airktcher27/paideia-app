@@ -6,9 +6,10 @@ import { aRegistros, desdeRegistros } from "./registros.js";
 import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
 import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, avanzarConBiblioteca, buscarRecurso } from "./modelo.js";
 import { abrirDialogo, toast, confirmar } from "./ui.js";
-import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos, puedePantallaCompleta, pantallaCompleta } from "./plataforma.js";
+import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos, puedePantallaCompleta, pantallaCompleta, secretos } from "./plataforma.js";
+import { iniciarNativo, refrescarNativo, ajustesNativosHTML, guardarAjustesNativos } from "./nativo.js";
 import { abrirDialogoLecturas, carpetaLecturas, nombreCarpetaLecturas } from "./vistas/lecturas.js";
-import { abrirDialogoKoreader, traerDeKoreaderAlAbrir, carpetaKoreader } from "./vistas/koreader.js";
+import { abrirDialogoKoreader, traerDeKoreaderAlAbrir, carpetaKoreader, nombreCarpetaKoreader } from "./vistas/koreader.js";
 import { pintarHoy } from "./vistas/hoy.js";
 import { pintarRutas, pintarRuta, manejarClicRutas, manejarCambioRutas, accionesRutas, buscarEnRutas, abrirSemillas, abrirImportar } from "./vistas/rutas.js";
 import { pintarRecursos, manejarCambioRecursos, accionesRecursos, abrirRecurso, nuevoRecurso, guardarCompartido, buscarEnRecursos, filaRecurso } from "./vistas/recursos.js";
@@ -22,7 +23,7 @@ import { editarConcepto } from "./vistas/glosario.js";
 import { editarTarjeta } from "./vistas/repaso.js";
 import { importarSubrayados } from "./vistas/ficha.js";
 import { pintarEco } from "./vistas/eco.js";
-import { configEco, guardarConfigEco, borrarCacheEco } from "./eco.js";
+import { configEco, guardarConfigEco, borrarCacheEco, cargarConfigEco } from "./eco.js";
 import { manejarClicSintesis } from "./vistas/sintesis.js";
 import { cargarEnlaces } from "./enlaces.js";
 import { revisarEnvioEntrante } from "./vistas/enviar.js";
@@ -51,6 +52,7 @@ const sync = await crearDocumento({
   aRegistros,
   desdeRegistros,
   pedirContrasena,
+  secretos: secretos(), // 0.9 · en la app nativa el token va al llavero del sistema
   crearCliente: (c) => createForgejo({ servidor: c.servidor, owner: c.owner, repo: c.repo, branch: c.branch || "main", path: c.path || "datos.enc.json", token: c.token }),
   alCambiar: ({ estado: e, mensaje, datosCambiaron }) => {
     if (!listo) return;
@@ -63,14 +65,18 @@ const sync = await crearDocumento({
   },
 });
 estado.datos = normalizarDatos(clonar(sync.datos));
+await cargarConfigEco(secretos());
 // 6.5 · Se mide cuánto tarda cada guardado (clonar + mezclar), para el diagnóstico de Ajustes.
 const tiemposGuardado = [];
 ganchos.guardar = () => {
   const t0 = performance.now();
   const r = sync.guardar(clonar(estado.datos));
   Promise.resolve(r).finally(() => { tiemposGuardado.push(performance.now() - t0); if (tiemposGuardado.length > 20) tiemposGuardado.shift(); });
+  refrescoNativo();
   return r;
 };
+let esperaNativo = null;
+const refrescoNativo = () => { clearTimeout(esperaNativo); esperaNativo = setTimeout(refrescarNativo, 1500); };
 ganchos.pintar = () => pintar();
 ganchos.toast = toast;
 const guardar = () => ganchos.guardar();
@@ -347,7 +353,7 @@ function abrirAjustes(enfocar) {
         ${puedeAbrirArchivos() ? `<div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="lecturas">Archivos de lectura en este equipo</button></div>
         <p class="ayuda">${carpetaLecturas() ? `Carpeta: ${escapar(nombreCarpetaLecturas())} · ${new Set(d.recursos.flatMap((r) => (r.archivos || []).map((a) => a.normalize("NFC")))).size} archivos vinculados a ${d.recursos.filter((r) => r.archivos?.length).length} recursos.` : "Elige la carpeta donde guardas los PDF y Paideia los abre desde cada recurso."}</p>` : ""}
         <div class="botones-fila" style="margin-top:10px"><button type="button" class="boton" data-ajuste="koreader">KOReader: tiempo de lectura y subrayados</button></div>
-        <p class="ayuda">${carpetaKoreader() ? `Se trae solo al abrir Paideia desde: ${escapar(carpetaKoreader())}.` : "Suma al calendario lo que lees en KOReader y pasa los subrayados a las fichas."}</p>
+        <p class="ayuda">${carpetaKoreader() ? `Se trae solo al abrir Paideia desde: ${escapar(nombreCarpetaKoreader())}.` : "Suma al calendario lo que lees en KOReader y pasa los subrayados a las fichas."}</p>
         <label class="campo" style="margin-top:12px;max-width:260px"><span>Aviso al pasar de cuántas rutas activas</span><input type="number" name="limite" min="1" max="12" value="${d.ajustes.limiteActivas || 3}"></label></div>
 
       <div class="ajustes-seccion" id="ajustes-eco"><h3>Buscar por idea (Eco)</h3>
@@ -383,6 +389,8 @@ function abrirAjustes(enfocar) {
           <label class="campo"><span>Servidor</span><input type="url" name="ntfyServidor" value="${escapar(d.ajustes.ntfyServidor || "https://ntfy.sh")}"></label>
           <label class="campo"><span>Token (si tu servidor lo pide)</span><input type="password" name="ntfyToken" value="${escapar(d.ajustes.ntfyToken || "")}" autocomplete="off"></label></div></details>
         <p class="ayuda">El aviso solo dice cuántas tarjetas son. Lo manda GitHub Actions desde el repo de la app (secretos PAIDEIA_TOKEN y PAIDEIA_CLAVE; ver README).</p></div>
+
+      ${ajustesNativosHTML()}
 
       <div class="ajustes-seccion"><h3>Servicios (opcional)</h3>
         <div class="fila-campos"><label class="campo"><span>Clave de OpenAlex</span><input type="password" name="openalex" value="${escapar(d.ajustes.claves.openalex || "")}" autocomplete="off"><p class="ayuda">Gratis en openalex.org; da más búsquedas de papers por día.</p></label>
@@ -495,6 +503,8 @@ function abrirAjustes(enfocar) {
         if (eco.usuario !== antes.usuario || eco.repo !== antes.repo || eco.clave !== antes.clave) borrarCacheEco();
         guardarConfigEco(eco.token || eco.clave ? eco : null);
       }
+      const avisoNativo = await guardarAjustesNativos(f);
+      if (avisoNativo) toast(avisoNativo);
       guardar(); pintar();
     },
   });
@@ -610,6 +620,7 @@ pintarEstadoSync();
 sync.iniciar();
 revisarCompartido();
 revisarEnvioEntrante();
+iniciarNativo();
 setTimeout(() => traerDeKoreaderAlAbrir(), 4000);
 setTimeout(() => avanzarConBibliotecaAlAbrir(), 6000);
 setTimeout(() => cargarEnlaces(), 3000);

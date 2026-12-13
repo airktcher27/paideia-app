@@ -91,6 +91,7 @@ export async function crearDocumento({
   datosLegados = null, // () → { datos, fecha } para importar datos de una versión vieja si la base está vacía
   configLegada = null, // () → { owner, repo, branch, token } de una versión vieja
   crearCliente = null, // (config) → cliente { get, put, listVersions, compact } para otro servidor (Forgejo…); por defecto GitHub
+  secretos = null, // { leer(nombre), guardar(nombre, valor), borrar(nombre) } (promesas): el token va al llavero del sistema
   ventana = typeof window !== 'undefined' ? window : null,
 }) {
   const store = await openStore(app);
@@ -102,12 +103,50 @@ export async function crearDocumento({
     await store.setMeta('deviceId', dispositivo);
   }
 
-  const leerConfig = () => {
+  // Con `secretos`, el token no se guarda en localStorage sino en el llavero del sistema (Windows, Linux, Android
+  // Keystore); localStorage solo dice que está allá (`tokenEnLlavero`). Se lee una vez al abrir y queda en memoria.
+  // Si el llavero falla al guardar, el token se queda en localStorage como antes: nunca se pierde la conexión.
+  let tokenLlavero = null;
+  let errorLlavero = '';
+  const leerConfigCruda = () => {
     try { return JSON.parse(localStorage.getItem(K_CONFIG)) || null; } catch { return null; }
   };
-  const escribirConfig = (c) => {
+  const leerConfig = () => {
+    const c = leerConfigCruda();
+    if (c && c.tokenEnLlavero) return { ...c, token: tokenLlavero || '' };
+    return c;
+  };
+  const guardarEnLocal = (c) => {
     try { c ? localStorage.setItem(K_CONFIG, JSON.stringify(c)) : localStorage.removeItem(K_CONFIG); } catch {}
   };
+  const escribirConfig = (c) => {
+    if (!c) {
+      const previa = leerConfigCruda();
+      tokenLlavero = null;
+      guardarEnLocal(null);
+      if (previa?.tokenEnLlavero && secretos) return Promise.resolve(secretos.borrar(K_CONFIG)).catch(() => {});
+      return Promise.resolve();
+    }
+    if (!secretos || !c.token) { guardarEnLocal(c); return Promise.resolve(); }
+    const { token, tokenEnLlavero: _, ...resto } = c;
+    return Promise.resolve(secretos.guardar(K_CONFIG, token)).then(
+      () => { tokenLlavero = token; errorLlavero = ''; guardarEnLocal({ ...resto, tokenEnLlavero: true }); },
+      () => guardarEnLocal({ ...resto, token }),
+    );
+  };
+  if (secretos) {
+    const c = leerConfigCruda();
+    if (c?.tokenEnLlavero) {
+      try {
+        tokenLlavero = (await secretos.leer(K_CONFIG)) || null;
+        if (!tokenLlavero) errorLlavero = 'El token ya no está en el llavero del sistema. Escríbelo otra vez en Ajustes → Sincronización.';
+      } catch (e) {
+        errorLlavero = `No pude leer el token del llavero del sistema (${e?.message || e}).`;
+      }
+    } else if (c?.token) {
+      await escribirConfig(c); // pasa el token que estaba en localStorage al llavero
+    }
+  }
 
   let registros = await store.getAllRecords();
 
@@ -123,7 +162,7 @@ export async function crearDocumento({
   }
   if (!leerConfig() && configLegada) {
     const c = configLegada();
-    if (c) escribirConfig(c);
+    if (c) await escribirConfig(c);
   }
 
   let datos;
@@ -161,6 +200,7 @@ export async function crearDocumento({
     return !!(c && c.owner && c.repo && c.token);
   };
   const reposo = () => {
+    if (errorLlavero && !configurado()) return ESTADOS.ERROR;
     if (!configurado()) return ESTADOS.SIN_CONFIGURAR;
     if (cambioLocal > (ultimaSincronizacion || 0)) return ESTADOS.PENDIENTE;
     return ESTADOS.SINCRONIZADO;
@@ -235,7 +275,7 @@ export async function crearDocumento({
   async function sincronizar({ interactivo = false } = {}) {
     clearTimeout(temporizador);
     if (!configurado()) {
-      emitir(ESTADOS.SIN_CONFIGURAR);
+      emitir(reposo(), errorLlavero && reposo() === ESTADOS.ERROR ? errorLlavero : '');
       return null;
     }
     if (enCurso) return enCurso;
@@ -297,13 +337,13 @@ export async function crearDocumento({
     if (proveedor && proveedor !== 'github') Object.assign(nueva, { proveedor, servidor: servidor.trim().replace(/\/+$/, '') });
     // Si cambia el destino, la clave guardada ya no sirve.
     if (!previa || previa.owner !== nueva.owner || previa.repo !== nueva.repo || (previa.servidor || '') !== (nueva.servidor || '')) await store.delMeta('syncKey');
-    escribirConfig(nueva);
+    await escribirConfig(nueva);
     await sincronizar({ interactivo: true });
     if (estado === ESTADOS.ERROR || estado === ESTADOS.SIN_CONEXION) throw new Error(mensaje);
   }
 
   async function desconectar() {
-    escribirConfig(null);
+    await escribirConfig(null);
     await store.delMeta('syncKey');
     emitir(ESTADOS.SIN_CONFIGURAR);
   }
@@ -330,7 +370,7 @@ export async function crearDocumento({
     get ultimaSincronizacion() { return ultimaSincronizacion; },
     get config() {
       const c = config();
-      return c ? { usuario: c.owner, repo: c.repo, rama: c.branch, proveedor: c.proveedor || 'github', servidor: c.servidor || '' } : null;
+      return c ? { usuario: c.owner, repo: c.repo, rama: c.branch, proveedor: c.proveedor || 'github', servidor: c.servidor || '', enLlavero: !!c.tokenEnLlavero } : null;
     },
     iniciar() {
       emitir(reposo());

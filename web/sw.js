@@ -51,6 +51,7 @@ const ARCHIVOS = [
   "js/nucleo.js",
   "js/otras-apps.js",
   "js/plataforma.js",
+  "js/nativo.js",
   "js/python.js",
   "js/referencias.js",
   "js/registros.js",

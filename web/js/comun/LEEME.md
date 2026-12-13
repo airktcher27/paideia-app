@@ -35,6 +35,11 @@ Si se mejora en una, se copia la carpeta entera a las demás.
 - `configurar({ …, proveedor, servidor })`: opcionales, para conectar con un servidor propio.
 - `forgejo.js`: nuevo.
 
+- `crearDocumento({ secretos })` (Paideia 0.9): opcional. Con `{ leer, guardar, borrar }` (promesas, por nombre) el token
+  de sincronización va al llavero del sistema en lugar de localStorage; localStorage solo guarda `tokenEnLlavero: true`.
+  Un token que ya estaba en localStorage se pasa solo al llavero. Si el llavero falla al guardar, se queda en localStorage.
+  `doc.config.enLlavero` dice dónde quedó.
+
 Son cambios compatibles hacia atrás: las demás apps pueden seguir con la versión anterior hasta que se copie esta carpeta.
 
 ## Dos formas de usarlo

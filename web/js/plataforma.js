@@ -93,11 +93,68 @@ export async function leerPdfLocal(raiz, relativa) {
 }
 export const abrirLectura = (raiz, relativa) => enAndroid() ? invocar("plugin:lecturas|abrir", { raiz, relativa }) : invocar("abrir_lectura", { raiz, relativa });
 
-// ---------- KOReader (escritorio) ----------
-// Comandos propios en src-tauri/src/lib.rs: solo listan y leen statistics.sqlite3 y los metadata.*.lua de los libros.
-export const puedeLeerKoreader = () => puedeAbrirArchivos() && !enAndroid();
-export const buscarKoreader = (raiz) => invocar("buscar_koreader", { raiz }); // → [{ rel, mtime }]
+// ---------- KOReader ----------
+// Escritorio: comandos propios en src-tauri/src/lib.rs. Android (0.9): el plugin «lecturas», con la carpeta elegida en el
+// selector del sistema. En los dos solo se listan y leen statistics.sqlite3, los respaldos .zip y los metadata.*.lua.
+export const puedeLeerKoreader = () => puedeAbrirArchivos();
+export const elegirCarpetaKoreader = () => invocar("plugin:lecturas|elegir_carpeta"); // solo Android → { raiz, nombre }
+export async function buscarKoreader(raiz) { // → [{ rel, mtime }]
+  if (enAndroid()) return (await invocar("plugin:lecturas|buscar_koreader", { raiz })).archivos || [];
+  return invocar("buscar_koreader", { raiz });
+}
+const desdeBase64 = (b64) => { const s = atob(b64 || ""); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 export async function leerArchivoKoreader(raiz, relativa) {
+  if (enAndroid()) return desdeBase64((await invocar("plugin:lecturas|leer_koreader", { raiz, relativa })).base64);
   const r = await invocar("leer_koreader", { raiz, relativa });
   return r instanceof ArrayBuffer ? new Uint8Array(r) : new Uint8Array(r);
+}
+
+// ---------- Llavero del sistema (0.9) ----------
+// Escritorio: Administrador de credenciales de Windows o el llavero de Linux (Secret Service), comandos secreto_* de lib.rs.
+// Android: el plugin cifra con una llave del Android Keystore. En la web no hay: null, y todo sigue en localStorage.
+export function secretos() {
+  if (!tauri()?.core?.invoke) return null;
+  const pre = enAndroid() ? "plugin:lecturas|" : "";
+  return {
+    async leer(clave) { const r = await invocar(`${pre}secreto_leer`, { clave: nombreSecreto(clave) }); return (enAndroid() ? r?.valor : r) ?? null; },
+    guardar: (clave, valor) => invocar(`${pre}secreto_guardar`, { clave: nombreSecreto(clave), valor }),
+    borrar: (clave) => invocar(`${pre}secreto_borrar`, { clave: nombreSecreto(clave) }),
+  };
+}
+const nombreSecreto = (clave) => String(clave).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 64);
+
+// ---------- Bandeja del sistema (escritorio, 0.9) ----------
+export const tieneBandeja = () => !!tauri()?.core?.invoke && !enAndroid();
+export function estadoBandeja(texto) { if (tieneBandeja()) invocar("bandeja_estado", { texto: String(texto || "").slice(0, 80) }).catch(() => {}); }
+export function cerrarALaBandeja(activo) { if (tieneBandeja()) invocar("bandeja_cerrar_oculta", { activo: !!activo }).catch(() => {}); }
+// alElegir(id) con id «hoy» o «repaso» cuando se elige esa opción en el menú de la bandeja.
+export function alMenuBandeja(alElegir) { tauri()?.event?.listen?.("bandeja", (e) => alElegir(e.payload)); }
+
+// ---------- Avisos propios (0.9, plugin notification de Tauri) ----------
+// Android: el aviso diario queda programado en el sistema y suena aunque Paideia esté cerrada.
+// Escritorio: Tauri no programa avisos; se muestra a su hora mientras la app esté abierta (o en la bandeja).
+export const puedeAvisar = () => !!tauri()?.core?.invoke;
+export async function permisoAvisos(pedir = false) {
+  const N = globalThis.Notification;
+  if (!N) return false;
+  if (N.permission === "granted") return true;
+  if (!pedir) return false;
+  try { return (await N.requestPermission()) === "granted"; } catch { return false; }
+}
+export const avisarAhora = (titulo, cuerpo, id = 1) => invocar("plugin:notification|notify", { options: { id, title: titulo, body: cuerpo } });
+export const programarAviso = (id, fecha, titulo, cuerpo) => invocar("plugin:notification|notify", {
+  options: { id, title: titulo, body: cuerpo, schedule: { at: { date: fecha, repeating: false, allowWhileIdle: true } } },
+});
+export const cancelarAviso = (id) => invocar("plugin:notification|cancel", { notifications: [id] }).catch(() => {});
+
+// ---------- Compartir desde otras apps (Android, 0.9) ----------
+// Lo que llega por «Compartir → Paideia» queda guardado en el plugin hasta que la app lo recoge.
+export async function recogerCompartidos() {
+  if (!enAndroid()) return [];
+  try { return (await invocar("plugin:lecturas|compartidos")).lista || []; } catch { return []; }
+}
+
+// ---------- Widget (Android, 0.9) ----------
+export function actualizarWidget({ repasos = "", siguiente = "", fecha = "" }) {
+  if (enAndroid()) invocar("plugin:lecturas|actualizar_widget", { repasos, siguiente, fecha }).catch(() => {});
 }
