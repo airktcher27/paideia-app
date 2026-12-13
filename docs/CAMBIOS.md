@@ -1,10 +1,36 @@
 # Cambios
 
-## Sin publicar
+## 0.9.0 · 13 dic 2026
+Lo que quedaba del plan de mejoras de diciembre (sin el tutor con Claude).
+
+**Repaso**
+- Tarjetas de **imagen con zonas**: subes una lámina, dibujas rectángulos sobre lo que quieres tapar y escribes la respuesta de cada uno. Se preguntan todas juntas o una tarjeta por zona.
+- **Ajustar a mi memoria** (Ajustes → Repaso): calcula tus pesos FSRS dentro de la app, con tu historial (desde unos 400 repasos), sin Python. Muestra cuánto mejora la predicción y tú decides si los guardas.
+
+**En el celular y el PC (apps nativas)**
+- El token de sincronización y el de Eco se guardan en el llavero del sistema (Windows, Linux) o en el almacén de claves de Android, no en el almacenamiento de la página. Se mudan solos al abrir.
+- Avisos propios del sistema para el repaso, sin ntfy (Ajustes → En este teléfono/equipo).
+- Escritorio: icono en la bandeja con los repasos de hoy o la sesión en curso, y la opción de cerrar a la bandeja.
+- Android: **Compartir → Paideia** desde cualquier app deja el enlace en la bandeja; **widget** con los repasos de hoy y el siguiente paso; **KOReader automático** eligiendo una vez su carpeta.
+
+**Rutas y avisos**
+- La revisión de los lunes también comprueba los **DOI** (doi.org) y los **ISBN** (dígito de control, Open Library y Google Books). Un DOI o ISBN roto se ve en el paso.
+- Aviso opcional por ntfy los lunes si se cayó un enlace, DOI o ISBN de **tus** rutas.
+- Contenido de las series 3 a 6 (Filosofía, Política, Historia, Literatura, Artes, Programación y Portugués; segundo caso en Psicología y CBS).
 - **Enviar a…** en la ficha de lectura: a Notas (nota con enlace de vuelta a la ficha, en el cuaderno que elijas) o a Referencias de Biblioteca, con la opción de sumarla a la colección de un proyecto de Tesis. En las apps nativas abre Paideia web para confirmar.
 - Al abrir Paideia web, los libros que terminaste en Biblioteca marcan solos sus pasos.
 - La tarjeta de Paideia ya está en Inicio 0.20 (se quitó `extras/inicio/`). Biblioteca 0.6 deja sus Rutas de consulta.
+
+**Más rápida**
+- Guardar ya no copia todo el documento: solo se comparan a fondo los registros que cambiaron (con tres años de datos, de unos 110 ms a unos 40 ms por guardado en la prueba).
+- Al sincronizar, si nada cambió en GitHub no se vuelve a bajar el archivo (GitHub responde 304).
+- Las listas largas (Recursos, Tarjetas) se pintan por tandas; antes las tarjetas se cortaban en 300.
+
+**Por dentro**
+- Pruebas en un Chromium de verdad en GitHub Actions (todas las vistas en PC y celular, dos dispositivos sincronizando y una tarjeta con zonas).
+- El APK de Android se compila en cada rama que toca `src-tauri` (artefacto de prueba, firmado con una llave temporal) y también a mano desde Actions.
 - `release.yml` crea el release como borrador y lo publica al final, con todos los archivos: mientras se arman los instaladores, «Buscar actualizaciones» ya no falla con «Could not fetch a valid release JSON» (pasó con la v0.8.1).
+- `scripts/optimizar-fsrs.py` avisa bien cuando a py-fsrs le falta el optimizador.
 
 ## 0.8.1 · 12 dic 2026
 - Contenido, serie 2: claves y criterios en los 40 controles de Psicología 6 a 10 y CBS 3 y 4, y casos simulados en Psicología 6, 7, 8 y 10.

@@ -27,18 +27,17 @@ jobs:
   # 0.9 · La app en un Chromium de verdad: todas las vistas (PC y celular), dos dispositivos que se
   # sincronizan con un GitHub de mentira y una tarjeta de imagen con zonas dibujada con el ratón.
   navegador:
-    runs-on: ubuntu-24.04 # Playwright todavía no trae Chromium para la imagen más nueva
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # La imagen oficial de Playwright ya trae Chromium y sus librerías (instalarlas tarda mucho).
+    container: mcr.microsoft.com/playwright:v1.57.0-noble
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: lts/*
-      - name: Playwright y Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.57.0
-          npx playwright install --with-deps chromium
+      - name: Playwright
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.57.0
       - name: Pruebas en el navegador
+        env:
+          HOME: /root
         run: node pruebas/navegador-ci.mjs
   # La parte nativa (Rust) solo se compilaba al etiquetar; así un error en src-tauri se ve en la rama.
   rust:

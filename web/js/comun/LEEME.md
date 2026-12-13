@@ -39,6 +39,11 @@ Si se mejora en una, se copia la carpeta entera a las demás.
   de sincronización va al llavero del sistema en lugar de localStorage; localStorage solo guarda `tokenEnLlavero: true`.
   Un token que ya estaba en localStorage se pasa solo al llavero. Si el llavero falla al guardar, se queda en localStorage.
   `doc.config.enLlavero` dice dónde quedó.
+- `guardar(datos)` (Paideia 0.9): ya no hace falta pasarle una copia. Compara primero el `JSON.stringify` de cada registro
+  con el de la última vez y solo hace la comparación ordenada (`estable`) si cambió; copia (`structuredClone`) solo los
+  registros que van a la base. `diferencias(anteriores, nuevos, { …, rapido })` acepta ese mapa opcional.
+- `github.js` (Paideia 0.9): `get()` manda `If-None-Match` con el ETag de la última descarga del mismo archivo; si GitHub
+  responde 304 devuelve lo mismo sin bajarlo otra vez. `put()` borra lo recordado.
 
 Son cambios compatibles hacia atrás: las demás apps pueden seguir con la versión anterior hasta que se copie esta carpeta.
 

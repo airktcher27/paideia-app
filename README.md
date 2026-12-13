@@ -18,14 +18,14 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
   - **Importar y exportar en Markdown:** escribe o pega una ruta en texto (formato abajo) y queda armada; cualquier ruta se descarga como `.md`.
 - **Estudiar un paso:** se abre la ficha con el recurso (abrir, buscar en Open Library o Buscalibre), un **cronómetro de sesión** que sigue corriendo aunque cierres la app, tus notas o la respuesta al control, y qué tanto lo entendiste (1–4). Al marcarlo hecho pasa al siguiente.
 - **Recursos:** el catálogo completo, por estado (por ver, en curso, hecho, abandonado), área y tipo. **Buscar datos** rellena título, autor, año, portada y duración a partir de un ISBN, DOI, enlace de YouTube o cualquier enlace. Al **abandonar** un recurso eliges el motivo (muy difícil, no era lo que buscaba, mala edición…). Estrellas y reseña.
-- **Bandeja:** lo que compartes desde el celular (en la versión web instalada aparece *Paideia* en el menú **Compartir**) o anotas rápido llega aquí hasta que le asignas un área.
+- **Bandeja:** lo que compartes desde el celular (en la app de Android y en la versión web instalada aparece *Paideia* en el menú **Compartir**) o anotas rápido llega aquí hasta que le asignas un área.
 - **Áreas** con su color, sus rutas, recursos y horas dedicadas.
 - **Traer desde Biblioteca:** importa las obras y las rutas de lectura de tu app Biblioteca (en la web la lee directo del mismo navegador; en la app nativa, desde el JSON que exporta Biblioteca).
 - **Repaso espaciado (FSRS):** tarjetas que vuelven justo antes de que las olvides. Salen del glosario, de los pasos de *repaso* (escribes la definición de cada término), de los *controles* (tu respuesta pasa al reverso) y de tus subrayados. Sesión con teclado (espacio para ver la respuesta, 1–4 para calificar), pronóstico de los próximos 14 días, y en Ajustes cuántas nuevas por día y cuánto quieres recordar.
 - **Glosario** por área: cada concepto con tu definición, un ejemplo, sus fuentes del catálogo y conceptos relacionados (en los dos sentidos). Los que faltan por definir quedan arriba.
 - **Ficha de lectura** de cada recurso: resumen, ideas centrales y preguntas (se guardan solas), los subrayados y las notas del video; se copia en Markdown para Notas u Obsidian. **Enviar a…** la manda directo a Notas (con un enlace de vuelta a la ficha) o a Referencias de Biblioteca, y de paso a la colección de un proyecto de Tesis.
 - **Subrayados de KOReader:** en la app de Windows o Linux llegan solos desde la carpeta de KOReader (o el respaldo de la Estación del lector) cada vez que abres Paideia; en cualquier versión también importas el JSON o el Markdown que exporta (o pegas pasajes). Con tu código de colores, los **amarillos** se proponen para el glosario (intenta adivinar el término) y los **morados** y **rojos** para tarjetas; los cian y grises quedan en la ficha.
-- **Tiempo de lectura de KOReader:** Paideia lee las estadísticas de KOReader (`statistics.sqlite3`) y suma al calendario de constancia, como sesiones, el tiempo que leíste cada día los libros que son recursos de tus rutas, sin usar el cronómetro. Lo que lees fuera de Paideia (las lecturas de la universidad, por ejemplo) no cuenta. En escritorio va solo con la carpeta de *Ajustes → Rutas → KOReader*; en Android y en la web eliges el archivo.
+- **Tiempo de lectura de KOReader:** Paideia lee las estadísticas de KOReader (`statistics.sqlite3`) y suma al calendario de constancia, como sesiones, el tiempo que leíste cada día los libros que son recursos de tus rutas, sin usar el cronómetro. Lo que lees fuera de Paideia (las lecturas de la universidad, por ejemplo) no cuenta. En escritorio y en la app de Android va solo con la carpeta de *Ajustes → Rutas → KOReader* (en Android la eliges una vez con el selector del sistema); en la web eliges el archivo.
 - **Resumen de la semana** (*Semana*): tiempo por día y por área, pasos hechos, recursos terminados, repasos, conceptos nuevos, subrayados y lectura en KOReader, con una reflexión tuya que se guarda sola. Se puede ver cualquier semana y copiar en Markdown. Los domingos y lunes Hoy lo recuerda. Sin metas.
 - **Mapa de conceptos** (*Mapa de conceptos*, o el botón *Mapa* del glosario): el glosario como red. Las líneas llenas son las relaciones que marcas entre conceptos (más gruesas si unen dos áreas); las punteadas, conceptos que salen del mismo recurso. Filtras por área, muestras los recursos como nodos, buscas, acercas y arrastras; al tocar un concepto ves su definición y sus vecinos. Siempre se dibuja igual.
 - **Buscar por idea** (*Buscar por idea*, o el enlace que aparece al buscar): encuentra pasajes de tus lecturas, subrayados, clases y notas por lo que dicen, aunque no uses las mismas palabras. En el PC le pregunta a **Eco** (la app de escritorio que indexa todo); en el celular usa la copia cifrada que Eco sube a tu repo privado y convierte la pregunta en vector en el propio celular (Ajustes → Buscar por idea). Cada pasaje se abre en su PDF, su clase, su nota o su recurso; *Parecidos* trae otros pasajes de la misma idea. Desde un recurso, *En tus lecturas* busca lo relacionado.
@@ -33,7 +33,9 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Videos con notas por minuto:** en los pasos con un video de YouTube, lo ves dentro del paso y anotas con el minuto en que ibas; tocar el minuto salta a ese punto. Si YouTube no deja reproducirlo ahí, lo abres aparte y anotas el minuto a mano.
 - **Bocetos:** en los pasos de dibujo subes la foto (con la cámara en el celular); la galería los ordena por mes para ver tu avance. Las fotos quedan solo en ese dispositivo (son pesadas para la sincronización) y se descargan todas en un .zip.
 - **Progreso:** tiempo total, del mes y de la semana, minutos por semana, horas por área, avance y comprensión media de cada ruta con fecha estimada, recursos terminados por mes, abandonados por motivo, repasos y el calendario del año. Sin metas ni rachas.
-- **Aviso de repaso al celular** por ntfy, una vez al día a la hora que elijas, solo si hay tarjetas pendientes (dice cuántas, nunca cuáles).
+- **Aviso de repaso al celular** por ntfy, una vez al día a la hora que elijas, solo si hay tarjetas pendientes (dice cuántas, nunca cuáles). En las apps nativas también hay **avisos propios del sistema** sin ntfy (*Ajustes → En este teléfono/equipo*). Los lunes, si quieres, otro aviso cuando se cae un enlace, DOI o ISBN de tus rutas.
+- **En el PC:** icono en la bandeja del sistema con los repasos de hoy o la sesión en curso; puedes cerrar la ventana y que Paideia siga en la bandeja. **En Android:** un widget con los repasos de hoy y el siguiente paso.
+- **El token, en el llavero:** en las apps nativas, el token de sincronización y el de Eco se guardan en el llavero del sistema (Windows, Linux) o en el almacén de claves de Android.
 - **Línea de tiempo común:** un carril por área con personas (como barras de vida), obras, eventos y periodos en un solo eje, para ver que Freud, Dostoievski y Kropotkin fueron contemporáneos. Trae fechas verificadas de las rutas iniciales y suma lo que agregues y los recursos de tu catálogo con año.
 - **Novedades:** sigues temas («computational psychiatry»), autores (eliges a la persona correcta en OpenAlex, sin homónimos) o canales de YouTube. Cada domingo una revisión automática trae lo publicado en la semana y lo deja en *Novedades*; lo que te sirva pasa a la bandeja con su área y su resumen, lo demás se descarta. También hay un botón **Buscar ahora**. Si quieres, un aviso por ntfy dice cuántas llegaron.
 - **Cuadernos de Python** dentro de la app (Pyodide: Python 3.14 compilado para el navegador, sin instalar nada ni servidor). Los pasos prácticos de CBS y Programación traen su cuaderno armado (Rescorla-Wagner, ajuste de α por máxima verosimilitud, tiempos de reacción, detección de señales, dados con NumPy); numpy, pandas, matplotlib y scipy se cargan al importarlos y las gráficas salen debajo de la celda. Tu código se guarda y sincroniza con el paso; se descarga como `.py` (formato `# %%`, el de VS Code, Spyder y Jupytext). Desde el botón **+** también hay un cuaderno libre.
@@ -41,10 +43,10 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Controles con clave y casos simulados:** los controles traen una respuesta de referencia y criterios para compararte después de escribir la tuya, y cada ruta trae casos simulados para aplicar lo leído (dos casos clínicos por parte en Psicología, dos problemas de investigación en CBS y uno por parte en las demás áreas). Los pasos de lectura traen preguntas para recordar lo leído (tus respuestas pueden pasar a tarjetas) y, cuando el libro es difícil de conseguir, una alternativa abierta. Cada ruta dice cuándo se revisó. Los *comentarios de texto* se escriben por partes (tesis, argumento, objeciones, tu postura).
 - **Si algo no quedó claro:** al marcar que entendiste poco, Paideia te propone releer en tres días o copiar una pregunta para un tutor con el contexto del paso.
 - **Síntesis y puentes:** al terminar un módulo o una parte, una síntesis corta con tus palabras (se puede apagar); en Hoy, de vez en cuando, una pregunta que une dos de tus áreas; al empezar una parte, una prueba de entrada opcional.
-- **Repaso con huecos, imagen y voz:** tarjetas tipo «La {{amígdala}} procesa el miedo», con foto, y con lectura en voz alta (tecla v; las de portugués con voz de Brasil). Las sesiones mezclan las áreas, cada área puede tener su retención y puedes exportar tus repasos en CSV para calcular pesos FSRS propios.
+- **Repaso con huecos, imagen, zonas y voz:** tarjetas tipo «La {{amígdala}} procesa el miedo», con foto, de **imagen con zonas** (dibujas rectángulos sobre una lámina y se pregunta lo tapado, todo junto o zona por zona), y con lectura en voz alta (tecla v; las de portugués con voz de Brasil). Las sesiones mezclan las áreas, cada área puede tener su retención y con **Ajustar a mi memoria** (Ajustes → Repaso) Paideia calcula pesos FSRS a tu medida con tu historial, dentro de la app.
 - **Leer el PDF dentro de Paideia:** *Leer aquí* en el paso o la ficha abre el PDF con páginas, zoom y modo enfocado; recuerda dónde ibas (Hoy lo muestra) y lo que seleccionas se guarda como cita con su página.
 - **Plan de hoy y paleta:** Hoy propone un orden posible (repasos, relecturas, siguiente paso) con el tiempo según tu ritmo; **Ctrl+K** busca y salta a cualquier sección, ruta, recurso o concepto. El menú agrupa lo menos usado en *Conceptos* y *Seguimiento*; en el celular, *Más* abre el menú completo.
-- **Diagnóstico** en Ajustes, para copiar al pedir ayuda (tamaño de los datos, tiempo de guardado, última sincronización), y aviso de enlaces caídos en los pasos (se revisan cada lunes).
+- **Diagnóstico** en Ajustes, para copiar al pedir ayuda (tamaño de los datos, tiempo de guardado, última sincronización), y aviso de enlaces, DOI e ISBN caídos en los pasos (se revisan cada lunes).
 - Búsqueda en todo, los cinco estilos de tus apps (Sereno, Daylight, Panel, Gatitos y Tinta) en claro, oscuro o negro, exportar JSON y copia cifrada.
 
 ## Rutas que trae
@@ -190,6 +192,8 @@ GitHub Actions construye todo (unos 20–30 minutos la primera vez) y lo deja en
 
 Para la próxima versión: `npm run version 0.4.2` (cambia el número en todos lados y rehace la lista del service worker), sube los cambios y la etiqueta `v0.4.2`.
 
+**APK de prueba sin etiqueta:** cada push a una rama que toca `src-tauri` compila el APK (*Actions → Android*), y también se puede lanzar a mano con *Run workflow*. Queda como artefacto `paideia-android-prueba` por 7 días, firmado con una llave temporal: sirve para probar en un celular sin la app oficial, no para instalarlo encima de ella.
+
 ### 5. Actualizaciones automáticas en el PC (una vez)
 
 Con esto, la app de Windows y Linux revisa Releases al abrirse y te ofrece instalar la versión nueva con un botón (también en *Ajustes → Buscar actualizaciones*). Cada instalador va firmado con una llave tuya, para que la app solo acepte actualizaciones que vienen de ti.
@@ -242,7 +246,7 @@ npm install
 npm run web               # versión web en http://localhost:8080
 npm run tauri dev         # app de escritorio (necesita Rust y, en Linux, libwebkit2gtk-4.1-dev)
 npm run probar            # pruebas de Node: rutas, modelo, repaso, línea, aviso, novedades, lecciones, archivos, KOReader, semana, mapa y citas
-python3 pruebas/navegador_fase3.py   # (y navegador.py, navegador_fase2.py) pruebas en Chrome con Playwright
+node pruebas/navegador-ci.mjs        # pruebas en Chromium con Playwright (las mismas de GitHub Actions; npm install --no-save playwright y npx playwright install chromium)
 ```
 
 Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri android init` y `npx tauri android dev`.
@@ -274,11 +278,13 @@ Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri and
 | `web/js/zip.js` | Descargar los bocetos en .zip (el mismo de Notas) |
 | `web/js/rutas-md.js` | Leer y escribir rutas en Markdown |
 | `web/js/metadatos.js` | Open Library, Crossref, OpenAlex, YouTube |
-| `web/js/plataforma.js` | Diferencias entre app nativa y web |
+| `web/js/plataforma.js`, `web/js/nativo.js` | Diferencias entre app nativa y web; bandeja, widget, avisos propios y lo compartido |
+| `web/js/vistas/oclusion.js` | Tarjetas de imagen con zonas |
+| `web/js/fsrs-optimizar.js`, `web/js/fsrs-trabajador.js` | «Ajustar a mi memoria»: pesos FSRS propios dentro de la app |
 | `web/js/comun/` | Sincronización cifrada compartida con tus otras apps (+ cliente Forgejo) |
 | `web/rutas/` | Las nueve rutas en Markdown |
-| `src-tauri/` | El envoltorio nativo (Rust, Tauri 2): ventana, enlaces externos y peticiones sin CORS |
-| `.github/workflows/` | Publicar la web (`pages.yml`), construir las apps (`release.yml`), el aviso de repaso (`avisar.yml`) y las novedades (`novedades.yml`) |
-| `revisor/avisar.mjs`, `revisor/novedades.mjs` | El aviso de repaso por ntfy y la revisión semanal de novedades |
+| `src-tauri/` | El envoltorio nativo (Rust, Tauri 2): ventana, enlaces externos, peticiones sin CORS, llavero, bandeja y avisos; el plugin de Android (Kotlin) con carpetas, Compartir, widget y KOReader |
+| `.github/workflows/` | Publicar la web (`pages.yml`), pruebas en cada rama (`pruebas.yml`, con navegador), APK de prueba (`android.yml`), construir las apps (`release.yml`), el aviso de repaso (`avisar.yml`) y las novedades (`novedades.yml`) |
+| `revisor/avisar.mjs`, `revisor/novedades.mjs`, `revisor/enlaces.mjs` | Los avisos por ntfy (repaso y enlaces rotos), la revisión semanal de novedades y la de enlaces, DOI e ISBN |
 | `scripts/version.mjs` | Subir el número de versión |
 | `pruebas/` | Pruebas de Node y pruebas en navegador con Playwright |

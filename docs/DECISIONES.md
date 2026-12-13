@@ -2,13 +2,29 @@
 
 Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las más nuevas arriba.
 
+## Lo que faltaba del plan (dic 2026, v0.9.0)
+
+- **Sin el tutor con Claude**, a pedido del usuario.
+- **La sincronización sigue siendo un solo archivo** (`datos.enc.json`), no partes por colección. Inicio (su tarjeta de Paideia), Periódico (sus preguntas de repaso) y los scripts de `revisor/` leen ese archivo entero; partirlo los dejaría sin tarjetas ni pasos, y desde este chat no se pudieron revisar ni cambiar esas apps. En su lugar: la descarga es condicional (ETag → 304, no cuenta para el límite de GitHub) y el guardado es más liviano. Si algún día se parte, hace falta un lector común en `comun/` y que Inicio y Periódico lo usen primero.
+- **El guardado ya no copia todo el documento.** `comun/documento.js` recuerda el `JSON.stringify` de cada registro y solo hace la comparación con claves ordenadas (`estable`) cuando cambió; copia solo los registros que van a la base. La app le pasa su propio objeto.
+- **Listas por tandas, no virtualizadas**: se pintan 80 y se agregan más al acercarse al final (IntersectionObserver, con botón de respaldo), y cada lista recuerda cuántas mostró para que un repintado no la corte. Virtualizar de verdad (filas que se reciclan) complicaría todas las vistas para poca ganancia.
+- **El token va al llavero del sistema** solo en las apps nativas (crate `keyring` en Windows y Linux; Android Keystore con AES-GCM en el plugin). Si el llavero falla, se queda en el almacenamiento local como antes: nunca se pierde la conexión. En la web no hay llavero: sigue igual.
+- **Avisos propios además de ntfy**: en Android se programan con el sistema (siete días por adelantado); en el escritorio la app revisa cada minuto mientras está abierta o en la bandeja. ntfy sigue siendo lo que avisa con la app cerrada.
+- **Compartir en Android guarda en una cola** (preferencias de Android) que la app recoge al abrir o volver: así funciona aunque la app esté cerrada.
+- **KOReader en Android** usa el selector de carpetas del sistema (permiso persistente) y lee `statistics.sqlite3` y los `.sdr` desde ahí; no hace falta el permiso de todos los archivos.
+- **Imagen con zonas**: la imagen vive solo en la tarjeta maestra; las de cada zona la toman de ella (`grupo`, `zona`), para no repetir la imagen en la sincronización. Zonas en fracciones (0 a 1) para que sirvan a cualquier tamaño de pantalla.
+- **El optimizador de FSRS ahora sí corre en la app** (contra la decisión de la 0.8): con el historial guardado basta un descenso de gradiente sobre los 21 pesos dentro de sus límites, en un Worker y sin dependencias; tarda segundos. El script de Python queda para quien prefiera el oficial.
+- **DOI e ISBN se revisan con fuentes abiertas y sin llave** (doi.org, Open Library, Google Books). Un ISBN que ninguna conoce queda «dudoso», no roto.
+- **Las pruebas de navegador corren con Playwright en GitHub Actions** (Chromium, `ubuntu-24.04`) contra un GitHub de mentira dentro de la prueba: nunca tocan datos reales ni necesitan secretos.
+- **El APK de prueba se firma con una llave temporal** en cada build sin etiqueta: sirve para probar, pero Android no lo deja instalar encima del oficial (otra firma).
+
 ## Plan de mejoras en una tanda (dic 2026, v0.8.0)
 
 - **Todo el código de las seis fases sale junto en la 0.8; el contenido nuevo va por series.** El usuario prefirió una sola versión. Escribir claves, criterios y casos para 42 rutas toma más que el código, así que se hace serie por serie (primero Psicología 1 a 5 y CBS 1 y 2) y cada serie cambia la huella de sus rutas (aviso «Actualizar»).
 - **Los detalles de un paso son líneas con sangría debajo del paso**, no un formato aparte: el Markdown sigue siendo legible y las rutas viejas se leen igual.
 - **La huella de una ruta solo incluye los detalles cuando existen**, para que las rutas sin detalles no muestren «Actualizar» por la versión nueva del formato.
 - **El historial de repasos vive dentro de cada tarjeta** (hasta 400, con hora y segundos), no en una colección `repasos` aparte: la mezcla gana por registro y una colección de un registro por repaso crecería sin límite en la sincronización. El CSV exportado es lo que lee el optimizador de FSRS.
-- **Los pesos FSRS propios se calculan fuera de la app** (`scripts/optimizar-fsrs.py`, con el paquete `fsrs` de Python) y se pegan en Ajustes: optimizar en el navegador pediría una dependencia pesada para algo que se hace una vez al año.
+- **Los pesos FSRS propios se calculan fuera de la app** (`scripts/optimizar-fsrs.py`, con el paquete `fsrs` de Python) y se pegan en Ajustes: optimizar en el navegador pediría una dependencia pesada para algo que se hace una vez al año. *(Cambió en la 0.9: ver arriba.)*
 - **El lector de PDF usa pdf.js vendorizado** (`vendor/pdfjs/`, compilación legacy) y se carga solo al abrirlo. En el escritorio el archivo se lee con un comando propio (`leer_lectura`) que solo abre PDF dentro de la carpeta de lecturas, hasta 300 MB.
 - **La política de seguridad del escritorio conserva `'unsafe-inline'`** para estilos y scripts en línea (la app los usa en el HTML y en las vistas); lo que se cerró es la red (`https://*` en el permiso http) y el origen de los scripts.
 - **Las letras van dentro de la app** (woff2 de Fontsource, solo latín, unos 316 KB): la app funciona sin internet desde la primera vez y no le avisa a Google cada vez que se abre.
