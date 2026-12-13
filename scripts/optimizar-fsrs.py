@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Calcula pesos de FSRS a la medida de tu memoria a partir del historial que descarga Paideia.
 
+Desde Paideia 0.9 no hace falta: Ajustes → Repaso → «Ajustar a mi memoria» hace lo mismo dentro de la app.
+Este script queda para comparar con el optimizador oficial (py-fsrs 6, FSRS-6, 21 pesos).
+
 Uso:
   1. En Paideia: Ajustes → Repaso → «Retención por área y pesos propios» → Descargar historial de repasos.
   2. pip install "fsrs[optimizer]"        (una sola vez; trae PyTorch, pesa bastante)
@@ -55,7 +58,12 @@ def main():
         )
         for x in filas
     ]
-    optimizador = Optimizer(registros)
+    try:
+        # Sin «fsrs[optimizer]», py-fsrs trae un Optimizer de mentira que falla al crearlo (no al importarlo).
+        optimizador = Optimizer(registros)
+    except ImportError:
+        print('Falta la librería: pip install "fsrs[optimizer]"')
+        sys.exit(1)
     pesos = optimizador.compute_optimal_parameters()
     print("\nPesos propios (pégalos en Paideia):\n")
     print(", ".join(f"{w:.4f}" for w in pesos))

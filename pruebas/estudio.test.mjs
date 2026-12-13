@@ -136,6 +136,36 @@ assert.equal(vuelta.tarjetas.find((x) => x.id === t.id).fsrs.state, t.fsrs.state
   assert.equal(v2.tarjetas.length, d2.tarjetas.length);
 }
 
+// 0.9 · Ajuste de FSRS a tu historial: con una «memoria» que olvida más rápido que la de fábrica, los pesos
+// ajustados predicen mejor. Con pocos repasos no propone nada.
+{
+  const { secuencias, optimizar, perdida } = await import("../web/js/fsrs-optimizar.js");
+  const { FSRSAlgorithm, generatorParameters, default_w } = await import("../web/js/vendor/ts-fsrs.mjs");
+  const real = [...default_w]; real[0] = 0.1; real[1] = 0.6; real[2] = 1.2; real[3] = 4; real[8] = 1.2; real[20] = 0.3;
+  const alg = new FSRSAlgorithm(generatorParameters({ w: real, enable_short_term: true }));
+  let semilla = 11; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  const base = Date.parse("2026-01-01T12:00:00Z");
+  const d3 = { tarjetas: [] };
+  for (let c = 0; c < 70; c++) {
+    let st = null, dia = Math.floor(azar() * 30), prev = null; const h = [];
+    for (let k = 0; k < 8; k++) {
+      const dt = prev === null ? 0 : dia - prev;
+      const g = !st ? 1 + Math.floor(azar() * 4) : azar() < alg.forgetting_curve(dt, st.stability) ? 3 : 1;
+      h.push({ f: new Date(base + dia * 864e5).toISOString().slice(0, 10), n: g, e: k ? "repaso" : "nueva", t: base + dia * 864e5 });
+      st = alg.next_state(st, dt, g); prev = dia;
+      dia += Math.max(1, Math.round(st.stability * (0.5 + azar())));
+    }
+    d3.tarjetas.push({ id: `c${c}`, historial: h });
+  }
+  const seqs = secuencias(d3);
+  assert.equal(seqs.length, 70);
+  const r = optimizar(seqs, { pasos: 25 });
+  assert.equal(r.pesos.length, 21);
+  assert.ok(r.mejora && r.despues < perdida(default_w, seqs), "los pesos ajustados predicen mejor que los de fábrica");
+  assert.ok(E.pesosValidos(r.pesos));
+  assert.equal(optimizar(seqs.slice(0, 10)).error, "pocos");
+}
+
 // Resumen para estadísticas
 const res = E.resumenRepaso(d, "2026-12-05", new Date("2026-12-05T11:00:00"));
 assert.equal(res.porDia.at(-1).n, 2);

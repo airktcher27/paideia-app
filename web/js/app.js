@@ -376,8 +376,9 @@ function abrirAjustes(enfocar) {
         <details style="margin-top:10px"><summary class="enlace" style="cursor:pointer">Retención por área y pesos propios de FSRS</summary>
           <p class="ayuda">Si un área te importa más (por ejemplo, lo que entra en un examen), pídele más retención. Gana la más alta de las áreas de cada tarjeta.</p>
           <div class="fila-campos">${d.areas.filter((a) => !a.archivada).map((a) => `<label class="campo"><span>${escapar(a.nombre)}</span><select name="ret-${a.id}"><option value="">Como las demás</option>${[0.8, 0.85, 0.9, 0.95, 0.97].map((v) => `<option value="${v}" ${Number(d.ajustes.retencionAreas?.[a.id]) === v ? "selected" : ""}>${Math.round(v * 100)} %</option>`).join("")}</select></label>`).join("")}</div>
-          <p class="ayuda">Con unos 400 repasos o más, FSRS puede ajustarse a tu memoria: descarga tu historial, corre <code>python scripts/optimizar-fsrs.py repasos.csv</code> (está en el repo de Paideia) y pega aquí los números que devuelve.</p>
-          <div class="botones-fila"><button type="button" class="boton" data-ajuste="exportar-repasos">Descargar historial de repasos (${totalRepasos(d)})</button></div>
+          <p class="ayuda">Con unos 400 repasos o más, FSRS puede ajustarse a tu memoria: Paideia mira cuándo recordaste y cuándo olvidaste, y busca los pesos que mejor lo predicen. Solo te los propone si predicen mejor que los actuales.</p>
+          <div class="botones-fila"><button type="button" class="boton" data-ajuste="ajustar-fsrs">Ajustar a mi memoria</button><button type="button" class="boton fantasma" data-ajuste="exportar-repasos">Descargar historial de repasos (${totalRepasos(d)})</button></div>
+          <p class="ayuda" data-resultado-fsrs></p>
           <label class="campo"><span>Pesos propios (vacío = los de fábrica)</span><textarea name="fsrsPesos" rows="2" placeholder="0.212, 1.2931, 2.3065, …">${escapar((d.ajustes.fsrsPesos || []).join(", "))}</textarea></label></details></div>
 
       <div class="ajustes-seccion"><h3>Avisos al celular</h3>
@@ -443,6 +444,7 @@ function abrirAjustes(enfocar) {
           case "biblioteca": traerDeBiblioteca(); break;
           case "lecturas": abrirDialogoLecturas(); break;
           case "koreader": abrirDialogoKoreader(); break;
+          case "ajustar-fsrs": ajustarFsrs(f, a); break;
           case "exportar-repasos": descargar(`paideia-repasos-${new Date().toISOString().slice(0, 10)}.csv`, repasosCSV(estado.datos), "text/csv"); break;
           case "eco-borrar": await borrarCacheEco(); toast("Copia del índice borrada; se baja de nuevo al buscar"); break;
           case "actualizar": a.closest("dialog")?.close(); toast("Buscando actualizaciones…"); revisarActualizacion({ avisarSiNoHay: true }); break;
@@ -509,6 +511,42 @@ function abrirAjustes(enfocar) {
       guardar(); pintar();
     },
   });
+}
+
+// 0.9 · Ajuste de FSRS a tu historial (fsrs-optimizar.js), en un Worker para no trabar la app.
+async function ajustarFsrs(f, boton) {
+  const caja = f.querySelector("[data-resultado-fsrs]");
+  const { secuencias, contarRepasos, MINIMO_REPASOS } = await import("./fsrs-optimizar.js");
+  const seqs = secuencias(estado.datos);
+  const n = contarRepasos(seqs);
+  if (n < MINIMO_REPASOS) { caja.textContent = `Llevas ${n} repasos que sirven para esto; hacen falta unos ${MINIMO_REPASOS}. Mientras tanto, los pesos de fábrica funcionan bien.`; return; }
+  boton.disabled = true;
+  caja.textContent = `Ajustando con ${n} repasos…`;
+  const inicial = pesosValidos(estado.datos.ajustes.fsrsPesos) && estado.datos.ajustes.fsrsPesos.length === 21 ? estado.datos.ajustes.fsrsPesos : null;
+  let r;
+  try {
+    r = await new Promise((resolve, reject) => {
+      let w;
+      try { w = new Worker(new URL("./fsrs-trabajador.js", import.meta.url), { type: "module" }); }
+      catch { import("./fsrs-optimizar.js").then((m) => resolve(m.optimizar(seqs, { inicial }))).catch(reject); return; }
+      w.onmessage = (e) => {
+        if (e.data.progreso !== undefined) caja.textContent = `Ajustando con ${n} repasos… ${Math.round(e.data.progreso * 100)} %`;
+        else { w.terminate(); e.data.error ? reject(new Error(e.data.error)) : resolve(e.data.resultado); }
+      };
+      w.onerror = (e) => { w.terminate(); reject(new Error(e.message || "falló el cálculo")); };
+      w.postMessage({ seqs, inicial });
+    });
+  } catch (err) {
+    caja.textContent = `No pude calcularlo: ${err.message}`;
+    boton.disabled = false;
+    return;
+  }
+  boton.disabled = false;
+  if (r.error) { caja.textContent = `Todavía son pocos repasos (${r.repasos}). Sigue con los pesos que tienes.`; return; }
+  if (!r.mejora) { caja.textContent = `Con tus ${r.repasos} repasos, los pesos que ya usas predicen igual o mejor. No hace falta cambiarlos.`; return; }
+  const pct = Math.round((1 - r.despues / r.antes) * 100);
+  f.fsrsPesos.value = r.pesos.join(", ");
+  caja.textContent = `Listo: con estos pesos FSRS predice ${pct > 0 ? `un ${pct} % mejor` : "un poco mejor"} cuándo vas a olvidar. Ya están en «Pesos propios»; toca Guardar para usarlos.`;
 }
 
 function descargar(nombre, texto, tipo) {
