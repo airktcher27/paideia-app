@@ -1,6 +1,9 @@
 # Cambios
 
 ## Sin publicar
+- **Enviar a…** en la ficha de lectura: a Notas (nota con enlace de vuelta a la ficha, en el cuaderno que elijas) o a Referencias de Biblioteca, con la opción de sumarla a la colección de un proyecto de Tesis. En las apps nativas abre Paideia web para confirmar.
+- Al abrir Paideia web, los libros que terminaste en Biblioteca marcan solos sus pasos.
+- La tarjeta de Paideia ya está en Inicio 0.20 (se quitó `extras/inicio/`). Biblioteca 0.6 deja sus Rutas de consulta.
 - `release.yml` crea el release como borrador y lo publica al final, con todos los archivos: mientras se arman los instaladores, «Buscar actualizaciones» ya no falla con «Could not fetch a valid release JSON» (pasó con la v0.8.1).
 
 ## 0.8.1 · 12 dic 2026

@@ -23,7 +23,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Traer desde Biblioteca:** importa las obras y las rutas de lectura de tu app Biblioteca (en la web la lee directo del mismo navegador; en la app nativa, desde el JSON que exporta Biblioteca).
 - **Repaso espaciado (FSRS):** tarjetas que vuelven justo antes de que las olvides. Salen del glosario, de los pasos de *repaso* (escribes la definición de cada término), de los *controles* (tu respuesta pasa al reverso) y de tus subrayados. Sesión con teclado (espacio para ver la respuesta, 1–4 para calificar), pronóstico de los próximos 14 días, y en Ajustes cuántas nuevas por día y cuánto quieres recordar.
 - **Glosario** por área: cada concepto con tu definición, un ejemplo, sus fuentes del catálogo y conceptos relacionados (en los dos sentidos). Los que faltan por definir quedan arriba.
-- **Ficha de lectura** de cada recurso: resumen, ideas centrales y preguntas (se guardan solas), los subrayados y las notas del video; se copia en Markdown para Notas u Obsidian.
+- **Ficha de lectura** de cada recurso: resumen, ideas centrales y preguntas (se guardan solas), los subrayados y las notas del video; se copia en Markdown para Notas u Obsidian. **Enviar a…** la manda directo a Notas (con un enlace de vuelta a la ficha) o a Referencias de Biblioteca, y de paso a la colección de un proyecto de Tesis.
 - **Subrayados de KOReader:** en la app de Windows o Linux llegan solos desde la carpeta de KOReader (o el respaldo de la Estación del lector) cada vez que abres Paideia; en cualquier versión también importas el JSON o el Markdown que exporta (o pegas pasajes). Con tu código de colores, los **amarillos** se proponen para el glosario (intenta adivinar el término) y los **morados** y **rojos** para tarjetas; los cian y grises quedan en la ficha.
 - **Tiempo de lectura de KOReader:** Paideia lee las estadísticas de KOReader (`statistics.sqlite3`) y suma al calendario de constancia, como sesiones, el tiempo que leíste cada día los libros que son recursos de tus rutas, sin usar el cronómetro. Lo que lees fuera de Paideia (las lecturas de la universidad, por ejemplo) no cuenta. En escritorio va solo con la carpeta de *Ajustes → Rutas → KOReader*; en Android y en la web eliges el archivo.
 - **Resumen de la semana** (*Semana*): tiempo por día y por área, pasos hechos, recursos terminados, repasos, conceptos nuevos, subrayados y lectura en KOReader, con una reflexión tuya que se guarda sola. Se puede ver cualquier semana y copiar en Markdown. Los domingos y lunes Hoy lo recuerda. Sin metas.
@@ -100,7 +100,7 @@ Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuat
 
 Están en `web/rutas/*.md`: puedes corregirlas ahí mismo. Programación es ingeniería de software (CS50, la web, algoritmos, Rust y Tauri); el análisis de datos y los modelos están en CBS.
 
-**Traer libros de Biblioteca** (*Ajustes → Rutas*): pasa tus obras al catálogo con su estado (leído, leyendo) y su área, y marca como hechos, sin sumar tiempo al calendario, los pasos de tus rutas que usan libros que ya leíste.
+**Traer libros de Biblioteca** (*Ajustes → Rutas*): pasa tus obras al catálogo con su estado (leído, leyendo) y su área, y marca como hechos, sin sumar tiempo al calendario, los pasos de tus rutas que usan libros que ya leíste. Después, cada vez que abres Paideia web, los libros que marcaste como *Terminado* en Biblioteca marcan solos sus pasos (no agrega libros nuevos). Las rutas de lectura se arman aquí: en Biblioteca (0.6) quedan de consulta.
 
 ## Escribir una ruta en texto
 
@@ -212,9 +212,10 @@ Con esto, la app de Windows y Linux revisa Releases al abrirse y te ofrece insta
 
 Guarda `paideia.key` y su contraseña con la llave de Android: si las pierdes, tendrías que crear otras e instalar a mano una vez más. Sin estos secretos todo sigue funcionando; solo que la app de escritorio no se actualiza sola.
 
-### 6. La tarjeta en Inicio
+### 6. Tus otras apps
 
-En `extras/inicio/` está Inicio 0.8.0 con la tarjeta de Paideia (siguiente paso de tus rutas, repaso de hoy y tiempo de la semana), como parche de git o como archivos para copiar encima. Las instrucciones están en `extras/inicio/LEEME.md`.
+- **Inicio** (0.20 o más nueva) trae la tarjeta de Paideia: siguiente paso de tus rutas, repaso de hoy y tiempo de la semana. Lee la versión web de Paideia del mismo navegador, o lo último de `paideia-datos` si la conectaste ahí.
+- **Enviar a Notas, Referencias o Tesis** y los **libros terminados en Biblioteca** funcionan en Paideia web, porque comparte sitio con esas apps (`airktcher27.github.io`). Abre cada una al menos una vez en ese navegador. En las apps nativas, *Enviar a…* abre Paideia web con la ficha y confirmas ahí.
 
 ## Cómo se guarda
 
@@ -268,6 +269,8 @@ Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri and
 | `web/js/mapa.js`, `web/js/vistas/mapa.js` | Mapa de conceptos: grafo y disposición por fuerzas, sin librerías |
 | `web/js/eco.js`, `web/js/vistas/eco.js` | Buscar por idea: Eco en el PC o el índice cifrado del celular (Transformers.js), búsqueda híbrida y vista |
 | `web/js/citas.js`, `web/js/vistas/citas.js` | Citas APA 7, cita en el texto y BibTeX |
+| `web/js/conexiones.js`, `web/js/vistas/enviar.js` | Enviar una ficha a Notas o a Referencias (y a Tesis) |
+| `web/js/otras-apps.js`, `web/js/referencias.js` | Leer y escribir en tus otras apps y el módulo APA 7 de Referencias (copias idénticas a las de Biblioteca y Tesis) |
 | `web/js/zip.js` | Descargar los bocetos en .zip (el mismo de Notas) |
 | `web/js/rutas-md.js` | Leer y escribir rutas en Markdown |
 | `web/js/metadatos.js` | Open Library, Crossref, OpenAlex, YouTube |
@@ -278,5 +281,4 @@ Para Android en tu PC necesitas Android Studio (SDK + NDK); luego `npx tauri and
 | `.github/workflows/` | Publicar la web (`pages.yml`), construir las apps (`release.yml`), el aviso de repaso (`avisar.yml`) y las novedades (`novedades.yml`) |
 | `revisor/avisar.mjs`, `revisor/novedades.mjs` | El aviso de repaso por ntfy y la revisión semanal de novedades |
 | `scripts/version.mjs` | Subir el número de versión |
-| `extras/inicio/` | La tarjeta de Paideia para Inicio |
 | `pruebas/` | Pruebas de Node y pruebas en navegador con Playwright |

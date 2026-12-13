@@ -415,3 +415,27 @@ export function importarDeBiblioteca(d, bib) {
   for (const ruta of d.rutas) pasos += marcarLeidosPrevios(d, ruta);
   return { rutas, nuevas, actualizadas, pasos };
 }
+
+// Al abrir Paideia web: lo que marcaste como leído (o leyendo) en Biblioteca avanza los recursos que Paideia ya tiene
+// —el mismo libro ya unido, el mismo ISBN o el mismo título y autor— y marca sus pasos, sin fecha. No agrega libros
+// ni rutas (eso sigue siendo «Traer de Biblioteca») y nunca devuelve un estado atrás. → { recursos, pasos, unidos }
+export function avanzarConBiblioteca(d, bib) {
+  const orden = ["por-ver", "en-curso", "abandonado", "hecho"];
+  const ediciones = bib.ediciones || [];
+  let recursos = 0; let unidos = 0;
+  for (const o of bib.obras || []) {
+    const estado = ESTADO_DE_BIBLIOTECA[normalizar(o.estado)];
+    if (!estado) continue;
+    const isbns = [...ediciones.filter((e) => e.obra === o.id).map((e) => e.isbn), o.deseo?.isbn].filter(Boolean);
+    const libro = { titulo: limpiarTituloLibro(o.titulo), autor: (o.autores || [])[0] || "" };
+    const r = d.recursos.find((x) => x.biblioteca === o.id)
+      || isbns.map((isbn) => recursoIgual(d, { isbn })).find(Boolean)
+      || recursoIgual(d, libro);
+    if (!r || (r.biblioteca && r.biblioteca !== o.id)) continue;
+    if (!r.biblioteca) { r.biblioteca = o.id; unidos++; }
+    if (orden.indexOf(estado) > orden.indexOf(r.estado)) { r.estado = estado; recursos++; }
+  }
+  let pasos = 0;
+  for (const ruta of d.rutas) pasos += marcarLeidosPrevios(d, ruta);
+  return { recursos, pasos, unidos };
+}

@@ -12,6 +12,7 @@ import { sePuedeLeerAqui } from "./lector.js";
 import { editarConcepto } from "./glosario.js";
 import { editarTarjeta } from "./repaso.js";
 import { abrirRecurso } from "./recursos.js";
+import { abrirEnviar } from "./enviar.js";
 
 let filtroColor = "";
 
@@ -34,6 +35,7 @@ export function pintarFicha(raiz, recursoId) {
         <button type="button" class="boton chico" data-accion="importar-subrayados" data-recurso-destino="${r.id}">Importar subrayados</button>
         ${esCitable(r) ? `<button type="button" class="boton chico fantasma" data-citar="${r.id}">Citar</button>` : ""}
         <button type="button" class="boton chico fantasma" data-ver-ficha-recurso="${r.id}">Datos del recurso</button>
+        <button type="button" class="boton chico fantasma" data-enviar-ficha="${r.id}" title="A Notas, Referencias o Tesis">Enviar a…</button>
         <button type="button" class="boton chico fantasma" data-exportar-ficha="${r.id}">Copiar en Markdown</button></div></div></div>
 
     <div class="rejilla-ficha">
@@ -106,6 +108,8 @@ export function manejarClicFicha(e) {
   if (ci) { abrirCitar(ci.dataset.citar); return true; }
   const ex = e.target.closest("[data-exportar-ficha]");
   if (ex) { copiarFicha(ex.dataset.exportarFicha); return true; }
+  const en = e.target.closest("[data-enviar-ficha]");
+  if (en) { abrirEnviar(en.dataset.enviarFicha); return true; }
   if (!enFicha) return false;
   const r = buscarRecurso(d, rid);
   const f = fichaDe(d, rid);

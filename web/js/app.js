@@ -4,7 +4,7 @@ import { createForgejo } from "./comun/forgejo.js";
 import { exportEncrypted, importEncrypted } from "./comun/sync.js";
 import { aRegistros, desdeRegistros } from "./registros.js";
 import { VERSION, estado, ganchos, $, $$, escapar, clonar, normalizar, preferencia, guardarPreferencia, tipoInfo } from "./nucleo.js";
-import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, buscarRecurso } from "./modelo.js";
+import { datosIniciales, normalizarDatos, areasOrdenadas, rutasActivas, recursosEnBandeja, buscarPaso, marcarPaso, importarDeBiblioteca, avanzarConBiblioteca, buscarRecurso } from "./modelo.js";
 import { abrirDialogo, toast, confirmar } from "./ui.js";
 import { plataforma, enTauri, puedeActualizarse, buscarActualizacion, puedeAbrirArchivos, puedePantallaCompleta, pantallaCompleta } from "./plataforma.js";
 import { abrirDialogoLecturas, carpetaLecturas, nombreCarpetaLecturas } from "./vistas/lecturas.js";
@@ -25,6 +25,7 @@ import { pintarEco } from "./vistas/eco.js";
 import { configEco, guardarConfigEco, borrarCacheEco } from "./eco.js";
 import { manejarClicSintesis } from "./vistas/sintesis.js";
 import { cargarEnlaces } from "./enlaces.js";
+import { revisarEnvioEntrante } from "./vistas/enviar.js";
 
 // Estilos del sistema de diseño "Apps de Mateo" (los colores están en css/temas.css).
 const ESTILOS = [
@@ -167,6 +168,7 @@ function pintarBusqueda(raiz, q) {
 }
 
 window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#enviar=")) { revisarEnvioEntrante(); return; }
   if (document.body.dataset.panel === "lateral") document.body.dataset.panel = "vista";
   if (ruta().seccion !== "buscar" && document.activeElement !== $("#campo-buscar")) $("#campo-buscar").value = "";
   pintar();
@@ -530,6 +532,22 @@ async function traerDeBiblioteca() {
   toast(partes.length ? `De Biblioteca: ${partes.join(" · ")}` : "Tu Biblioteca ya estaba al día en Paideia.", { ms: 6000 });
 }
 
+// Al abrir la web: lo que marcaste como leído en Biblioteca avanza tus recursos y marca sus pasos, sin importar nada a mano.
+// Lee la base de Biblioteca de este navegador y, si está conectada, lo último de su repo (solo en memoria). La app nativa
+// no puede leer Biblioteca, pero recibe el progreso por la sincronización.
+async function avanzarConBibliotecaAlAbrir() {
+  if (enTauri() || !estado.datos?.recursos?.length) return;
+  try {
+    const O = await import("./otras-apps.js");
+    if (!(await O.estadoDe("biblioteca")).existe) return;
+    const regs = await O.registrosDe("biblioteca", { cols: ["obras", "ediciones"], remoto: true });
+    const r = avanzarConBiblioteca(estado.datos, { obras: regs.filter((x) => x.col === "obras"), ediciones: regs.filter((x) => x.col === "ediciones") });
+    if (!r.recursos && !r.pasos && !r.unidos) return;
+    guardar(); pintar();
+    if (r.pasos) toast(`De Biblioteca: ${r.pasos} ${r.pasos === 1 ? "paso marcado como leído" : "pasos marcados como leídos"}`, { ms: 5000 });
+  } catch {}
+}
+
 function leerBibliotecaLocal() {
   return new Promise((resolve, reject) => {
     if (enTauri()) { resolve(null); return; }
@@ -591,7 +609,9 @@ pintar();
 pintarEstadoSync();
 sync.iniciar();
 revisarCompartido();
+revisarEnvioEntrante();
 setTimeout(() => traerDeKoreaderAlAbrir(), 4000);
+setTimeout(() => avanzarConBibliotecaAlAbrir(), 6000);
 setTimeout(() => cargarEnlaces(), 3000);
 
 if ("serviceWorker" in navigator && !enTauri() && location.protocol === "https:") {
