@@ -118,7 +118,7 @@ async function recorrer(pg, nombre) {
   const ruta = await pg.getAttribute(".rejilla a.tarjeta", "href");
   await pg.goto(`${BASE}${ruta}`); await esperar(pg, 300);
   comprobar(await pg.isVisible(".paso"), `${nombre}: la ruta muestra sus pasos`);
-  await pg.goto(`${BASE}#recursos`); await esperar(pg, 250);
+  await pg.goto(`${BASE}#recursos/todos`); await esperar(pg, 250);
   await pg.click(".recurso"); await esperar(pg, 300);
   await pg.keyboard.press("Escape");
   await pg.click("#boton-ajustes"); await esperar(pg, 300);
