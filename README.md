@@ -38,7 +38,7 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 - **Novedades:** sigues temas («computational psychiatry»), autores (eliges a la persona correcta en OpenAlex, sin homónimos) o canales de YouTube. Cada domingo una revisión automática trae lo publicado en la semana y lo deja en *Novedades*; lo que te sirva pasa a la bandeja con su área y su resumen, lo demás se descarta. También hay un botón **Buscar ahora**. Si quieres, un aviso por ntfy dice cuántas llegaron.
 - **Cuadernos de Python** dentro de la app (Pyodide: Python 3.14 compilado para el navegador, sin instalar nada ni servidor). Los pasos prácticos de CBS y Programación traen su cuaderno armado (Rescorla-Wagner, ajuste de α por máxima verosimilitud, tiempos de reacción, detección de señales, dados con NumPy); numpy, pandas, matplotlib y scipy se cargan al importarlos y las gráficas salen debajo de la celda. Tu código se guarda y sincroniza con el paso; se descarga como `.py` (formato `# %%`, el de VS Code, Spyder y Jupytext). Desde el botón **+** también hay un cuaderno libre.
 - **Lecciones interactivas** de la ruta de CBS: un **simulador de Rescorla-Wagner** (adquisición y extinción, bloqueo de Kamin con su grupo control, sobreexpectativa e inhibición condicionada, con deslizadores para α, λ y ensayos) y **tu primer experimento con jsPsych**: una tarea de Stroop de 12 ensayos con teclado (o botones en el celular), tus tiempos por condición, el efecto Stroop y los datos en CSV.
-- **Controles con clave y casos simulados:** los controles traen una respuesta de referencia y criterios para compararte después de escribir la tuya, y cada parte de Psicología tiene un caso clínico inventado para practicar formulación. Las preguntas de lectura y tus respuestas pueden pasar a tarjetas. Los *comentarios de texto* se escriben por partes (tesis, argumento, objeciones, tu postura).
+- **Controles con clave y casos simulados:** los controles traen una respuesta de referencia y criterios para compararte después de escribir la tuya, y cada ruta trae casos simulados para aplicar lo leído (dos casos clínicos por parte en Psicología, dos problemas de investigación en CBS y uno por parte en las demás áreas). Los pasos de lectura traen preguntas para recordar lo leído (tus respuestas pueden pasar a tarjetas) y, cuando el libro es difícil de conseguir, una alternativa abierta. Cada ruta dice cuándo se revisó. Los *comentarios de texto* se escriben por partes (tesis, argumento, objeciones, tu postura).
 - **Si algo no quedó claro:** al marcar que entendiste poco, Paideia te propone releer en tres días o copiar una pregunta para un tutor con el contexto del paso.
 - **Síntesis y puentes:** al terminar un módulo o una parte, una síntesis corta con tus palabras (se puede apagar); en Hoy, de vez en cuando, una pregunta que une dos de tus áreas; al empezar una parte, una prueba de entrada opcional.
 - **Repaso con huecos, imagen y voz:** tarjetas tipo «La {{amígdala}} procesa el miedo», con foto, y con lectura en voz alta (tecla v; las de portugués con voz de Brasil). Las sesiones mezclan las áreas, cada área puede tener su retención y puedes exportar tus repasos en CSV para calcular pesos FSRS propios.
@@ -49,54 +49,54 @@ Es la misma app en **Windows, Linux y Android (nativas, con Tauri)** y en la **w
 
 ## Rutas que trae
 
-Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuatro por área y diez en Psicología (42 rutas, unos 1150 pasos). Usan tus ediciones de Biblioteca cuando son la mejor opción para ese paso; en diciembre de 2026 se revisaron una por una y se cambiaron los recursos donde había uno mejor. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente. Cuando una ruta inicial cambia en una versión nueva de Paideia, la ruta que ya agregaste muestra un aviso **Actualizar**: los pasos que siguen igual conservan tu avance, tus notas y tus tarjetas, y los que tenían avance y ya no están se guardan en un módulo «De la versión anterior».
+Nueve áreas, cada una en **partes encadenadas** de inicial a muy avanzado: cuatro por área y diez en Psicología (42 rutas, unos 1250 pasos). Usan tus ediciones de Biblioteca cuando son la mejor opción para ese paso; en diciembre de 2026 se revisaron una por una y se cambiaron los recursos donde había uno mejor. En **Rutas → Rutas iniciales** eliges cuáles agregar (vienen marcadas las primeras partes; *CBS 1* y *Psicología 1* empiezan activas). Cada ruta muestra en qué parte vas, y al terminar una Paideia te ofrece agregar la siguiente. Cuando una ruta inicial cambia en una versión nueva de Paideia, la ruta que ya agregaste muestra un aviso **Actualizar**: los pasos que siguen igual conservan tu avance, tus notas y tus tarjetas, y los que tenían avance y ya no están se guardan en un módulo «De la versión anterior».
 
 **Archivos de lectura (app nativa).** En Ajustes → *Archivos de lectura en este equipo*, en Windows o Linux pegas la carpeta donde guardas los PDF y EPUB de Paideia (por ejemplo `Lecturas\Paideia`, con subcarpetas `Área\Parte N`). Paideia vincula cada archivo con su recurso por el nombre (`Autor - Título.pdf`) y te pide elegir a mano solo los dudosos, como las traducciones. Desde ese momento el paso y la ficha de lectura muestran **Abrir PDF**, que lo abre con el lector del sistema. La carpeta se recuerda en cada equipo; los vínculos se guardan como rutas relativas y llegan a tus otros equipos con la sincronización. En Android tocas **Elegir carpeta** y escoges con el selector del sistema la misma carpeta `Paideia` que sincronizas (por ejemplo con Syncthing); Android da el permiso una vez y el archivo se abre con la app que prefieras (lo hace el plugin propio `src-tauri/plugins/tauri-plugin-lecturas`). Solo se abren archivos de lectura (PDF, EPUB, DjVu, MOBI…) dentro de esa carpeta.
 
 | Serie | Parte | Nivel | Pasos | Horas |
 |---|---|---|---|---|
-| **CBS** | 1 · Datos y estadística para la conducta | inicial | 20 | 54 |
-|  | 2 · Modelos de aprendizaje y decisión | intermedio | 29 | 81 |
-|  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 22 | 78 |
-|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 31 | 81 |
-| **Psicología** | 1 · Fundamentos de la clínica | inicial | 26 | 58 |
-|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 33 | 80 |
-|  | 3 · Relaciones objetales: la escuela británica | intermedio | 40 | 104 |
-|  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 33 | 98 |
-|  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 46 | 124 |
-|  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 24 | 63 |
-|  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 32 | 91 |
-|  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 37 | 132 |
-|  | 9 · Otros enfoques en psicoterapia | intermedio | 17 | 43 |
-|  | 10 · Psicología forense | muy avanzado | 32 | 81 |
-| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 37 | 75 |
-|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 27 | 74 |
-|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 41 | 119 |
-|  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 45 | 79 |
-| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 25 | 47 |
-|  | 2 · Ideologías modernas: liberalismo, conservadurismo, socialismo y anarquismo | intermedio | 39 | 64 |
-|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 31 | 69 |
-|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 24 | 74 |
-| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 20 | 71 |
-|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 20 | 55 |
-|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 24 | 108 |
-|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 24 | 89 |
-| **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 19 | 45 |
-|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 23 | 102 |
-|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 26 | 113 |
-|  | 4 · Latinoamérica, Colombia hoy y la teoría literaria | muy avanzado | 27 | 164 |
-| **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 30 | 66 |
-|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 30 | 62 |
-|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 24 | 73 |
-|  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 24 | 73 |
-| **Programación** | 1 · Fundamentos de computación | inicial | 23 | 82 |
-|  | 2 · La web: HTML, CSS y JavaScript | intermedio | 25 | 91 |
-|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 20 | 139 |
-|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 30 | 162 |
-| **Portugués** | 1 · A1-A2 desde el español | inicial | 22 | 59 |
-|  | 2 · B1: gramática completa y escucha diaria | intermedio | 20 | 66 |
-|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 18 | 83 |
-|  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 18 | 64 |
+| **CBS** | 1 · Datos y estadística para la conducta | inicial | 22 | 55 |
+|  | 2 · Modelos de aprendizaje y decisión | intermedio | 31 | 82 |
+|  | 3 · Bayes, modelos jerárquicos y experimentos propios | avanzado | 24 | 80 |
+|  | 4 · Fronteras: lenguaje, agentes, psiquiatría computacional y forense | muy avanzado | 33 | 83 |
+| **Psicología** | 1 · Fundamentos de la clínica | inicial | 27 | 59 |
+|  | 2 · Psicoanálisis clásico: Freud y Klein | intermedio | 34 | 81 |
+|  | 3 · Relaciones objetales: la escuela británica | intermedio | 41 | 105 |
+|  | 4 · El self, la intersubjetividad y el giro relacional | avanzado | 34 | 99 |
+|  | 5 · El proceso psicoterapéutico psicodinámico | avanzado | 47 | 125 |
+|  | 6 · Psicoterapias psicodinámicas: breves y para la personalidad | avanzado | 25 | 64 |
+|  | 7 · Psicoterapia humanista, existencial y experiencial | avanzado | 33 | 92 |
+|  | 8 · Psicoterapia de pareja, familia y grupos | muy avanzado | 38 | 133 |
+|  | 9 · Otros enfoques en psicoterapia | intermedio | 19 | 45 |
+|  | 10 · Psicología forense | muy avanzado | 33 | 82 |
+| **Filosofía** | 1 · Fundamentos: de los griegos a Kant | inicial | 41 | 79 |
+|  | 2 · Sistemas y sospecha: de Hegel a Nietzsche | intermedio | 31 | 78 |
+|  | 3 · Siglo XX: existencia, fenomenología y teoría crítica | avanzado | 45 | 123 |
+|  | 4 · Genealogía del poder y pensamiento contemporáneo | muy avanzado | 49 | 83 |
+| **Política** | 1 · Fundamentos: los clásicos del pensamiento político | inicial | 28 | 50 |
+|  | 2 · Ideologías modernas: liberalismo, conservadurismo, socialismo y anarquismo | intermedio | 42 | 67 |
+|  | 3 · Teoría política contemporánea: justicia, hegemonía y lo político | avanzado | 34 | 72 |
+|  | 4 · Poder, Estado y autonomía hoy | muy avanzado | 27 | 77 |
+| **Historia** | 1 · Panorama: el mundo, América Latina y Colombia | inicial | 23 | 74 |
+|  | 2 · El largo siglo XIX: revoluciones, capital e imperio | intermedio | 23 | 58 |
+|  | 3 · El siglo XX: guerras, totalitarismos y posguerra | avanzado | 27 | 111 |
+|  | 4 · El oficio del historiador y la violencia en Colombia | muy avanzado | 27 | 92 |
+| **Literatura** | 1 · Aprender a leer: cuento y novela corta | inicial | 23 | 49 |
+|  | 2 · La novela rusa: Dostoievski y Tolstói | intermedio | 27 | 105 |
+|  | 3 · La novela europea del siglo XX: conciencia, absurdo y totalitarismo | avanzado | 30 | 117 |
+|  | 4 · Latinoamérica, Colombia hoy y la teoría literaria | muy avanzado | 31 | 168 |
+| **Artes** | 1 · Ver y construir: línea, forma y perspectiva | inicial | 31 | 67 |
+|  | 2 · La figura humana: gesto, anatomía y cabezas | intermedio | 31 | 63 |
+|  | 3 · Luz, valor y color, del papel a la pintura digital | avanzado | 25 | 74 |
+|  | 4 · Estilo propio: anime, manga y narración visual | muy avanzado | 25 | 74 |
+| **Programación** | 1 · Fundamentos de computación | inicial | 24 | 83 |
+|  | 2 · La web: HTML, CSS y JavaScript | intermedio | 26 | 92 |
+|  | 3 · Algoritmos, diseño de software y bases de datos | avanzado | 21 | 140 |
+|  | 4 · Sistemas: Rust, apps nativas, redes y seguridad | muy avanzado | 31 | 163 |
+| **Portugués** | 1 · A1-A2 desde el español | inicial | 23 | 60 |
+|  | 2 · B1: gramática completa y escucha diaria | intermedio | 21 | 66 |
+|  | 3 · B2: literatura, prensa y Celpe-Bras intermedio | avanzado | 20 | 85 |
+|  | 4 · C1: portugués académico y psicología en portugués | muy avanzado | 20 | 66 |
 
 Están en `web/rutas/*.md`: puedes corregirlas ahí mismo. Programación es ingeniería de software (CS50, la web, algoritmos, Rust y Tauri); el análisis de datos y los modelos están en CBS.
 
