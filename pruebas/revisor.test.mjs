@@ -1,6 +1,6 @@
 // Prueba del aviso de repaso por ntfy con un repositorio falso en memoria.
 import assert from "node:assert/strict";
-import { memoria, ejecutar, decidir, horaLocal } from "../revisor/avisar.mjs";
+import { memoria, ejecutar, decidir, horaLocal, rotosEnMisRutas, decidirEnlaces } from "../revisor/avisar.mjs";
 import { runSync } from "../web/js/comun/sync.js";
 import { aRegistros } from "../web/js/registros.js";
 import { datosIniciales, normalizarDatos } from "../web/js/modelo.js";
@@ -39,6 +39,38 @@ assert.equal(enviados.length, 1);
 await runSync({ store: app, gh: repo, getPassphrase: async () => "clave de prueba" });
 const marca = (await app.getAllRecords()).find((x) => x.col === "config" && x.id === "aviso-repaso");
 assert.equal(marca?.fecha, "2026-12-05");
+
+// 0.9 · Enlaces, DOI e ISBN rotos en tus rutas (informe de los lunes).
+{
+  const d2 = normalizarDatos(datosIniciales());
+  d2.recursos.push({ id: "r1", titulo: "A", url: "https://a.org/x/" }, { id: "r2", titulo: "B", doi: "10.1/ABC" }, { id: "r3", titulo: "C", isbn: "978-0-306-40615-7" }, { id: "r4", titulo: "D", url: "https://ok.org" });
+  d2.rutas.push({ id: "ru1", nombre: "Uno", estado: "activa", modulos: [{ pasos: [{ id: "p1", recursoId: "r1" }, { id: "p2", recursoId: "r2" }, { id: "p4", recursoId: "r4" }] }] });
+  d2.rutas.push({ id: "ru2", nombre: "Dos", estado: "terminada", modulos: [{ pasos: [{ id: "p3", recursoId: "r3" }] }] });
+  d2.rutas.push({ id: "ru3", nombre: "Tres", estado: "por-empezar", modulos: [{ pasos: [{ id: "p5", recursoId: "r3" }] }] });
+  const inf = { fecha: "2026-12-14", rotos: [{ url: "https://a.org/x" }, { url: "https://doi.org/10.1/abc", doi: "10.1/abc" }, { url: "", isbn: "9780306406157" }, { url: "https://otra.org" }] };
+  assert.equal(rotosEnMisRutas(d2, inf).length, 3);
+  Object.assign(d2.ajustes, { ntfyTema: "t", avisoEnlaces: true });
+  const lunes10 = Date.parse("2026-12-14T15:00:00Z");
+  const av = decidirEnlaces(d2, inf, null, lunes10);
+  assert.equal(av.titulo, "Paideia · 3 enlaces no responden");
+  assert.match(av.mensaje, /2 rutas tuyas/);
+  assert.equal(decidirEnlaces(d2, inf, "2026-12-14", lunes10), null, "una vez por informe");
+  assert.equal(decidirEnlaces(d2, inf, null, Date.parse("2026-12-14T08:00:00Z")), null, "3 a. m.: no");
+  assert.equal(decidirEnlaces(d2, inf, null, Date.parse("2026-12-22T15:00:00Z")), null, "informe viejo");
+  assert.equal(decidirEnlaces({ ...d2, ajustes: { ...d2.ajustes, avisoEnlaces: false } }, inf, null, lunes10), null);
+  // De punta a punta: el aviso de enlaces se marca aparte del de repaso.
+  const repo2 = { archivo: null, sha: 0, get: repo.get, put: repo.put };
+  const app2 = memoria();
+  await app2.putRecords(aRegistros(d2).map((r) => ({ ...r, updatedAt: 1000, dev: "pc", deleted: false })));
+  await runSync({ store: app2, gh: repo2, getPassphrase: async () => "k" });
+  const env2 = [];
+  const f2 = async (url, op) => { env2.push(JSON.parse(op.body)); return { ok: true }; };
+  let r2 = await ejecutar({ gh: repo2, clave: "k", ahora: () => lunes10, fetchFn: f2, informeEnlaces: async () => inf });
+  assert.deepEqual(r2.avisos, ["aviso-enlaces"]);
+  r2 = await ejecutar({ gh: repo2, clave: "k", ahora: () => lunes10 + 3600e3, fetchFn: f2, informeEnlaces: async () => inf });
+  assert.equal(r2.mandado, false);
+  assert.equal(env2.length, 1);
+}
 
 // Contraseña equivocada → error con código
 await assert.rejects(() => ejecutar({ gh: repo, clave: "otra", ahora, fetchFn }), (e) => e.code === "WRONG_KEY" || /clave|contrase|decrypt/i.test(e.message));

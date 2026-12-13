@@ -383,6 +383,7 @@ function abrirAjustes(enfocar) {
       <div class="ajustes-seccion"><h3>Avisos al celular</h3>
         <label class="casilla"><input type="checkbox" name="avisoRepaso" ${d.ajustes.avisoRepaso ? "checked" : ""}> Avisarme una vez al día si hay tarjetas para repasar</label>
         <label class="casilla"><input type="checkbox" name="avisoNovedades" ${d.ajustes.avisoNovedades ? "checked" : ""}> Avisarme los domingos cuántas novedades llegaron</label>
+        <label class="casilla"><input type="checkbox" name="avisoEnlaces" ${d.ajustes.avisoEnlaces ? "checked" : ""}> Avisarme los lunes si un enlace, DOI o ISBN de mis rutas dejó de funcionar</label>
         <div class="fila-campos"><label class="campo"><span>A partir de</span><select name="horaAviso">${Array.from({ length: 17 }, (_, i) => i + 6).map((h) => `<option value="${String(h).padStart(2, "0")}:00" ${(d.ajustes.horaAviso || "19:00") === `${String(h).padStart(2, "0")}:00` ? "selected" : ""}>${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}</option>`).join("")}</select></label>
         <label class="campo"><span>Tema de ntfy</span><input type="text" name="ntfyTema" value="${escapar(d.ajustes.ntfyTema || "")}" placeholder="el mismo de Vigía o Viaje" autocomplete="off"></label></div>
         <details><summary class="enlace" style="cursor:pointer">Servidor propio de ntfy</summary><div class="fila-campos" style="margin-top:8px">
@@ -494,8 +495,8 @@ function abrirAjustes(enfocar) {
       const pesos = f.fsrsPesos.value.trim() ? f.fsrsPesos.value.replace(/[[\]]/g, "").split(/[\s,;]+/).filter(Boolean).map(Number) : [];
       if (pesos.length && !pesosValidos(pesos)) { toast("Los pesos deben ser 17, 19 o 21 números; no los cambié."); }
       else d.ajustes.fsrsPesos = pesos.length ? pesos : null;
-      Object.assign(d.ajustes, { avisoRepaso: f.avisoRepaso.checked, avisoNovedades: f.avisoNovedades.checked, horaAviso: f.horaAviso.value, ntfyTema: f.ntfyTema.value.trim(), ntfyServidor: f.ntfyServidor.value.trim() || "https://ntfy.sh", ntfyToken: f.ntfyToken.value.trim() });
-      if ((d.ajustes.avisoRepaso || d.ajustes.avisoNovedades) && !d.ajustes.ntfyTema) toast("Falta el tema de ntfy para los avisos.");
+      Object.assign(d.ajustes, { avisoRepaso: f.avisoRepaso.checked, avisoNovedades: f.avisoNovedades.checked, avisoEnlaces: f.avisoEnlaces.checked, horaAviso: f.horaAviso.value, ntfyTema: f.ntfyTema.value.trim(), ntfyServidor: f.ntfyServidor.value.trim() || "https://ntfy.sh", ntfyToken: f.ntfyToken.value.trim() });
+      if ((d.ajustes.avisoRepaso || d.ajustes.avisoNovedades || d.ajustes.avisoEnlaces) && !d.ajustes.ntfyTema) toast("Falta el tema de ntfy para los avisos.");
       d.ajustes.claves = { ...d.ajustes.claves, openalex: f.openalex.value.trim(), youtube: f.youtube.value.trim() };
       const eco = { usuario: f.ecoUsuario.value.trim(), repo: f.ecoRepo.value.trim(), token: f.ecoToken.value.trim(), clave: f.ecoClave.value };
       const antes = configEco() || {};

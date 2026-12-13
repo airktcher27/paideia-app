@@ -1,6 +1,9 @@
 // Paideia · revisión semanal de enlaces de las rutas iniciales (web/rutas/*.md).
 // La corre «Publicar web» los lunes: prueba cada url de las rutas y deja web/enlaces.json, que se publica con la web.
 // La app lo lee para avisar en un paso cuando su enlace no respondía y sugerir las alternativas.
+// 0.9 · También revisa los DOI (en doi.org, que conoce los de todas las agencias) y los ISBN (que el número sea válido
+// y que Open Library o Google Books lo conozcan). Un ISBN que ningún catálogo conoce queda como «dudoso», no roto.
+// El aviso por ntfy de los rotos que tocan tus rutas lo manda revisor/avisar.mjs (necesita tus datos).
 // No usa tus datos ni secretos: las rutas son públicas.
 import { readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -16,13 +19,80 @@ export function extraerEnlaces(archivos) {
     const { ruta } = leerRutaMarkdown(texto);
     for (const m of ruta.modulos) for (const p of m.pasos) {
       const urls = [p.recurso?.url, ...(p.alternativas || []).map((a) => a.match(/https?:\/\/\S+/)?.[0])].filter(Boolean);
+      const uso = { archivo, ruta: ruta.nombre, paso: p.titulo };
       for (const url of urls) {
         if (!enlaces.has(url)) enlaces.set(url, { url, usos: [] });
-        enlaces.get(url).usos.push({ archivo, ruta: ruta.nombre, paso: p.titulo });
+        enlaces.get(url).usos.push(uso);
+      }
+      const doi = limpiarDoi(p.recurso?.doi);
+      if (doi) {
+        const k = `doi:${doi}`;
+        if (!enlaces.has(k)) enlaces.set(k, { url: `https://doi.org/${doi}`, doi, usos: [] });
+        enlaces.get(k).usos.push(uso);
+      }
+      const isbn = limpiarIsbn(p.recurso?.isbn);
+      if (isbn) {
+        const k = `isbn:${isbn}`;
+        if (!enlaces.has(k)) enlaces.set(k, { url: `https://openlibrary.org/isbn/${isbn}`, isbn, usos: [] });
+        enlaces.get(k).usos.push(uso);
       }
     }
   }
   return [...enlaces.values()];
+}
+
+// ---------- DOI e ISBN ----------
+export const limpiarDoi = (d) => String(d || "").trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, "").replace(/[.,;]+$/, "");
+export const limpiarIsbn = (i) => String(i || "").replace(/[^0-9Xx]/g, "").toUpperCase();
+export function isbnValido(isbn) {
+  const s = limpiarIsbn(isbn);
+  if (/^\d{9}[\dX]$/.test(s)) {
+    const suma = [...s].reduce((n, c, i) => n + (c === "X" ? 10 : Number(c)) * (10 - i), 0);
+    return suma % 11 === 0;
+  }
+  if (/^\d{13}$/.test(s)) {
+    const suma = [...s].reduce((n, c, i) => n + Number(c) * (i % 2 ? 3 : 1), 0);
+    return suma % 10 === 0;
+  }
+  return false;
+}
+
+async function pedirConTiempo(fetchFn, url, ms, opciones = {}) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try { return await fetchFn(url, { redirect: "follow", headers: { "User-Agent": "Paideia (revision de enlaces; github.com/airktcher27/paideia-app)", Accept: "application/json" }, signal: ctl.signal, ...opciones }); }
+  finally { clearTimeout(t); }
+}
+
+export async function probarDoi(doi, { fetchFn = fetch, ms = 15000 } = {}) {
+  try {
+    const r = await pedirConTiempo(fetchFn, `https://doi.org/api/handles/${encodeURIComponent(doi).replace(/%2F/g, "/")}`, ms);
+    if (r.status === 404) return { estado: "roto", codigo: 404, error: "el DOI no existe" };
+    if (!r.ok) return { estado: "dudoso", codigo: r.status };
+    const j = await r.json().catch(() => null);
+    if (j && j.responseCode === 1) return { estado: "ok", codigo: 200 };
+    if (j && j.responseCode === 100) return { estado: "roto", codigo: 404, error: "el DOI no existe" };
+    return { estado: "dudoso", codigo: r.status };
+  } catch (e) {
+    return { estado: "dudoso", codigo: 0, error: e.name === "AbortError" ? "doi.org no respondió a tiempo" : "no se pudo conectar con doi.org" };
+  }
+}
+
+export async function probarIsbn(isbn, { fetchFn = fetch, ms = 15000 } = {}) {
+  if (!isbnValido(isbn)) return { estado: "roto", codigo: 0, error: "el ISBN no es válido (revisa los dígitos)" };
+  try {
+    const r = await pedirConTiempo(fetchFn, `https://openlibrary.org/isbn/${isbn}.json`, ms);
+    if (r.ok) return { estado: "ok", codigo: r.status };
+  } catch {}
+  try {
+    const r = await pedirConTiempo(fetchFn, `https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}&fields=totalItems`, ms);
+    if (r.ok) {
+      const j = await r.json().catch(() => null);
+      if (j?.totalItems > 0) return { estado: "ok", codigo: 200 };
+      return { estado: "dudoso", codigo: 404, error: "ningún catálogo conoce ese ISBN" };
+    }
+  } catch {}
+  return { estado: "dudoso", codigo: 0, error: "no se pudo revisar el ISBN" };
 }
 
 export async function probar(url, { fetchFn = fetch, ms = 15000 } = {}) {
@@ -49,7 +119,8 @@ export async function revisar(enlaces, { fetchFn = fetch, paralelo = 6, ms } = {
   const trabajador = async () => {
     while (i < enlaces.length) {
       const e = enlaces[i++];
-      out.push({ ...e, ...(await probar(e.url, { fetchFn, ms })) });
+      const r = e.doi ? await probarDoi(e.doi, { fetchFn, ms }) : e.isbn ? await probarIsbn(e.isbn, { fetchFn, ms }) : await probar(e.url, { fetchFn, ms });
+      out.push({ ...e, ...r });
     }
   };
   await Promise.all(Array.from({ length: paralelo }, trabajador));
@@ -57,15 +128,19 @@ export async function revisar(enlaces, { fetchFn = fetch, paralelo = 6, ms } = {
 }
 
 export function informe(resultados, fecha = new Date().toISOString().slice(0, 10)) {
-  const rotos = resultados.filter((r) => r.estado === "roto").map(({ url, codigo, error, usos }) => ({ url, codigo, error: error || "", usos }));
-  return { fecha, revisados: resultados.length, rotos, dudosos: resultados.filter((r) => r.estado === "dudoso").length };
+  const rotos = resultados.filter((r) => r.estado === "roto").map(({ url, doi, isbn, codigo, error, usos }) => ({ url, ...(doi ? { doi } : {}), ...(isbn ? { isbn } : {}), codigo, error: error || "", usos }));
+  const cuenta = (f) => resultados.filter(f).length;
+  return {
+    fecha, revisados: resultados.length, rotos, dudosos: cuenta((r) => r.estado === "dudoso"),
+    doi: cuenta((r) => r.doi), isbn: cuenta((r) => r.isbn),
+  };
 }
 
 export function resumenMarkdown(inf) {
-  const l = [`### Enlaces de las rutas · ${inf.fecha}`, "", `${inf.revisados} revisados · ${inf.rotos.length} rotos · ${inf.dudosos} dudosos (el sitio no deja revisar).`];
+  const l = [`### Enlaces de las rutas · ${inf.fecha}`, "", `${inf.revisados} revisados (${inf.doi || 0} DOI, ${inf.isbn || 0} ISBN) · ${inf.rotos.length} rotos · ${inf.dudosos} dudosos (el sitio no deja revisar o el catálogo no lo conoce).`];
   if (inf.rotos.length) {
     l.push("", "| Enlace | Respuesta | Dónde |", "|---|---|---|");
-    for (const r of inf.rotos) l.push(`| ${r.url} | ${r.codigo || r.error} | ${r.usos.map((u) => `${u.archivo}: ${u.paso}`).join("<br>")} |`);
+    for (const r of inf.rotos) l.push(`| ${r.doi ? `DOI ${r.doi}` : r.isbn ? `ISBN ${r.isbn}` : r.url} | ${r.error || r.codigo} | ${r.usos.map((u) => `${u.archivo}: ${u.paso}`).join("<br>")} |`);
   }
   return l.join("\n") + "\n";
 }
