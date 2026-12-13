@@ -97,6 +97,45 @@ assert.equal(vuelta.conceptos.length, d.conceptos.length);
 assert.equal(vuelta.fichas.find((x) => x.id === "r1").citas.length, 2);
 assert.equal(vuelta.tarjetas.find((x) => x.id === t.id).fsrs.state, t.fsrs.state);
 
+// 0.9 · Imagen con zonas: una tarjeta por zona, la imagen solo en la maestra.
+{
+  const d2 = normalizarDatos(datosIniciales());
+  const zonas = [{ id: "z1", x: 0.1, y: 0.1, w: 0.2, h: 0.1, etiqueta: "hipocampo" }, { id: "z2", x: 0.5, y: 0.5, w: 0.2, h: 0.2, etiqueta: "amígdala" }, { id: "z3", x: 0.7, y: 0.1, w: 0.1, h: 0.1, etiqueta: "" }];
+  const m = E.nuevaTarjeta(d2, { tipo: "oclusion", imagen: "data:image/jpeg;base64,AAA", zonas, areas: ["cbs"], zona: "" });
+  assert.deepEqual(E.sincronizarOclusion(d2, m), { nuevas: 2, borradas: 0 });
+  assert.equal(d2.tarjetas.length, 3);
+  assert.equal(m.zona, "z1");
+  assert.ok(d2.tarjetas.filter((x) => x.grupo === m.id).every((x) => !x.imagen && x.areas[0] === "cbs"));
+  const h2 = d2.tarjetas.find((x) => x.zona === "z2");
+  const x2 = E.textoTarjeta(d2, h2);
+  assert.equal(x2.imagen, m.imagen);
+  assert.equal(x2.reverso, "amígdala");
+  assert.deepEqual(x2.oclusion.preguntadas, ["z2"]);
+  assert.equal(E.colaRepaso(d2, ahora).total, 3);
+  // Quitar una zona borra su tarjeta; volver a sincronizar no duplica.
+  m.zonas = zonas.filter((z) => z.id !== "z2");
+  assert.deepEqual(E.sincronizarOclusion(d2, m), { nuevas: 0, borradas: 1 });
+  assert.deepEqual(E.sincronizarOclusion(d2, m), { nuevas: 0, borradas: 0 });
+  // Si se quita la zona de la maestra, toma una libre.
+  m.zonas = m.zonas.filter((z) => z.id !== "z1");
+  E.sincronizarOclusion(d2, m);
+  assert.equal(m.zona, "z3");
+  assert.equal(d2.tarjetas.length, 1);
+  // Todas juntas: sin hermanas, se preguntan todas.
+  m.zonas = zonas;
+  E.sincronizarOclusion(d2, m, { porZona: false });
+  assert.equal(d2.tarjetas.length, 1);
+  assert.equal(E.textoTarjeta(d2, m).oclusion.preguntadas.length, 3);
+  assert.equal(E.textoTarjeta(d2, m).reverso, "hipocampo · amígdala");
+  // Sin la maestra (borrada en otro dispositivo), las hermanas no salen en el repaso.
+  E.sincronizarOclusion(d2, m);
+  d2.tarjetas = d2.tarjetas.filter((x) => x.id !== m.id);
+  assert.equal(E.colaRepaso(d2, ahora).total, 0);
+  // Viaja por los registros.
+  const v2 = normalizarDatos(desdeRegistros(aRegistros(d2)));
+  assert.equal(v2.tarjetas.length, d2.tarjetas.length);
+}
+
 // Resumen para estadísticas
 const res = E.resumenRepaso(d, "2026-12-05", new Date("2026-12-05T11:00:00"));
 assert.equal(res.porDia.at(-1).n, 2);

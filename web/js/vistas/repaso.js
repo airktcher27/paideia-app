@@ -7,6 +7,7 @@ import {
 import { abrirDialogo, toast, confirmar, opcionesAreas } from "../ui.js";
 import { tieneHuecos } from "../estudio.js";
 import { editarConcepto } from "./glosario.js";
+import { oclusionHTML, editarOclusion } from "./oclusion.js";
 
 let filtro = preferencia("filtro-tarjetas", { estado: "", area: "" });
 
@@ -55,7 +56,7 @@ function filaTarjeta(t) {
   const x = textoTarjeta(estado.datos, t);
   const e = estadoTarjeta(t);
   const cuando = t.fsrs && !t.suspendida ? (new Date(t.fsrs.due) <= new Date() ? "para hoy" : fechaCorta(hoyISO(new Date(t.fsrs.due)))) : "";
-  return `<button type="button" class="recurso" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : t.tipo === "huecos" ? "[ ]" : t.imagen ? "🖼" : "▭"}</span>
+  return `<button type="button" class="recurso" data-tarjeta="${t.id}"><span class="portada">${t.conceptoId ? "Aa" : t.tipo === "cita" ? "❝" : t.tipo === "pregunta" ? "?" : t.tipo === "huecos" ? "[ ]" : t.tipo === "oclusion" ? "▦" : t.imagen ? "🖼" : "▭"}</span>
     <div class="cuerpo"><div class="recurso-titulo">${escapar(x.frente || "(sin frente)")}</div>
     <div class="meta"><span class="insignia-estado" data-estado="${e}">${ESTADOS_TARJETA[e]}</span>${cuando ? `<span>${cuando}</span>` : ""}${x.pista ? `<span>${escapar(x.pista)}</span>` : ""}</div></div></button>`;
 }
@@ -85,7 +86,7 @@ export function abrirSesionRepaso() {
         const iv = mostrando ? intervalos(d, actual) : null;
         cuerpo.innerHTML = `<div class="progreso-sesion"><span>${hechas} de ${total}${fila.length > total - hechas ? ` · ${fila.length - (total - hechas)} repetidas` : ""}</span>${barra(hechas / total)}</div>
           ${x.pista ? `<p class="etiqueta">${escapar(x.pista)}</p>` : ""}
-          ${medios(x)}
+          ${x.oclusion ? oclusionHTML(x, mostrando) : medios(x)}
           ${voz(d, actual) ? `<button type="button" class="boton chico fantasma" data-leer-voz title="Tecla v">🔊 Escuchar</button>` : ""}
           <div class="frente">${parrafos(x.frente)}</div>
           ${mostrando ? `<hr><div class="reverso" aria-live="polite">${parrafos(x.reverso)}</div>${x.extra ? `<div class="ayuda">${parrafos(x.extra)}</div>` : ""}` : ""}`;
@@ -182,6 +183,7 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
   const d = estado.datos;
   const t = id ? buscarTarjeta(d, id) : null;
   if (t?.conceptoId) { editarConcepto(t.conceptoId, { segundo, alGuardar }); return; }
+  if (t?.tipo === "oclusion") { editarOclusion(t.id, { segundo, alGuardar }); return; }
   const v = t || { frente: "", reverso: "", extra: "", areas: [], ...datos };
   abrirDialogo({
     segundo,
@@ -194,7 +196,7 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
           ${v.imagen ? `<button type="button" class="boton chico fantasma" data-quitar-imagen>Quitar imagen</button>` : ""}</div>
         <div id="vista-imagen">${v.imagen ? `<img class="imagen-tarjeta" src="${escapar(v.imagen)}" alt="">` : ""}</div>
         <input type="url" name="audio" placeholder="Enlace a un audio (mp3, ogg…)" value="${escapar(v.audio || "")}">
-        <p class="ayuda">Sirve para láminas de anatomía, obras de arte, partituras o pronunciación en portugués.</p></div>
+        <p class="ayuda">Sirve para láminas de anatomía, obras de arte, partituras o pronunciación en portugués.${t ? "" : ` Para tapar partes de una lámina y preguntarlas, usa <button type="button" class="enlace" data-oclusion>una imagen con zonas</button>.`}</p></div>
       <label class="campo"><span>Detalle o ejemplo (opcional)</span><input type="text" name="extra" value="${escapar(v.extra || "")}"></label>
       <div class="campo"><span>Áreas</span><div class="casillas">${opcionesAreas(v.areas)}</div></div>
       ${t ? `<p class="ayuda">${ESTADOS_TARJETA[estadoTarjeta(t)]}${t.historial?.length ? ` · repasada ${t.historial.length} ${t.historial.length === 1 ? "vez" : "veces"}` : ""}${t.fsrs?.lapses ? ` · olvidada ${t.fsrs.lapses}` : ""}</p>` : ""}
@@ -210,6 +212,7 @@ export function editarTarjeta(id, { segundo = false, alGuardar, datos = {} } = {
         try { f._imagen = await imagenComoDatos(a); f.querySelector("#vista-imagen").innerHTML = `<img class="imagen-tarjeta" src="${f._imagen}" alt="">`; }
         catch (err) { toast(err.message); }
       });
+      f.querySelector("[data-oclusion]")?.addEventListener("click", () => { dlg.close(); editarOclusion(null, { segundo, alGuardar, datos }); });
       f.querySelector("[data-quitar-imagen]")?.addEventListener("click", (e) => { f._imagen = ""; f.querySelector("#vista-imagen").innerHTML = ""; e.target.remove(); });
       f.querySelector("[data-borrar]")?.addEventListener("click", async () => {
         if (!(await confirmar("¿Borrar esta tarjeta y su historial?", { si: "Borrar", peligro: true }))) return;

@@ -93,6 +93,7 @@ const ARCHIVOS = [
   "js/vistas/progreso.js",
   "js/vistas/recursos.js",
   "js/vistas/repaso.js",
+  "js/vistas/oclusion.js",
   "js/vistas/rutas.js",
   "js/vistas/semana.js",
   "js/vistas/sintesis.js",

@@ -635,6 +635,18 @@ textarea.texto-md { white-space: pre-wrap; flex: 1; }
 .bloque-alternativas { margin: 8px 0; }
 .imagen-tarjeta { display: block; max-width: 100%; max-height: 46vh; margin: 8px auto; border-radius: var(--radio-chico); }
 .sesion-repaso audio { display: block; margin: 8px auto; }
+/* 0.9 · imagen con zonas para tapar */
+.oclusion { position: relative; width: fit-content; max-width: 100%; margin: 8px auto; touch-action: none; user-select: none; }
+.oclusion img { display: block; max-width: 100%; max-height: 52vh; border-radius: var(--radio-chico); }
+.oclusion.editor { min-height: 80px; cursor: crosshair; }
+.zona-oclusion { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: .8rem; font-weight: 600; overflow: hidden; }
+.zona-oclusion span { padding: 0 4px; text-align: center; line-height: 1.1; }
+.zona-oclusion.tapada { background: var(--acento, #c56a2d); color: #fff; border: 2px solid rgba(0,0,0,.25); }
+.zona-oclusion.otra { border: 1px dashed var(--texto-3, #888); }
+.zona-oclusion.descubierta { border: 3px solid var(--acento, #c56a2d); background: color-mix(in srgb, var(--fondo, #fff) 15%, transparent); color: var(--texto, #222); align-items: flex-end; }
+.zona-oclusion.descubierta span { background: var(--fondo, #fff); border-radius: 3px; }
+.zona-oclusion.elegida { background: color-mix(in srgb, var(--acento, #c56a2d) 45%, transparent); border: 2px dashed var(--acento, #c56a2d); color: #fff; cursor: pointer; }
+.oclusion.editor .zona-oclusion.tapada { cursor: pointer; }
 .lista-sintesis details { padding: 6px 0; border-bottom: 1px solid var(--borde); }
 .lista-sintesis details:last-child { border-bottom: 0; }
 .lista-sintesis summary { cursor: pointer; }

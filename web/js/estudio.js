@@ -61,6 +61,17 @@ export function textoTarjeta(d, t) {
     const c = buscarConcepto(d, t.conceptoId);
     if (c) return { frente: c.termino, reverso: c.definicion, extra: c.ejemplo || "", pista: "Concepto" };
   }
+  if (t.tipo === "oclusion") {
+    const m = maestraOclusion(d, t);
+    const zonas = m?.zonas || [];
+    const preguntadas = t.zona ? zonas.filter((z) => z.id === t.zona) : zonas;
+    const nombres = preguntadas.map((z) => z.etiqueta).filter(Boolean);
+    return {
+      frente: t.frente || m?.frente || "", reverso: nombres.join(" · ") || "(mira la zona descubierta)", extra: m?.extra || "",
+      pista: "Imagen con zonas", imagen: m?.imagen || "", audio: "",
+      oclusion: { zonas, preguntadas: preguntadas.map((z) => z.id), todas: !t.zona },
+    };
+  }
   if (t.tipo === "huecos") {
     const h = leerHuecos(t.frente);
     return { frente: h.pregunta, reverso: h.respuesta, extra: [t.reverso, t.extra].filter(Boolean).join("\n"), pista: "Completa los huecos", huecos: h.huecos, imagen: t.imagen || "", audio: t.audio || "" };
@@ -71,6 +82,46 @@ export function textoTarjeta(d, t) {
     pista: t.tipo === "cita" ? `Subrayado${fuente ? ` · ${fuente.titulo}` : ""}` : t.tipo === "pregunta" ? (t.pista || "Pregunta de control") : t.tipo === "caso" ? "Caso clínico" : fuente ? fuente.titulo : "",
     imagen: t.imagen || "", audio: t.audio || "",
   };
+}
+
+// ---------- tarjetas de imagen con zonas (oclusión, 0.9) ----------
+// La tarjeta «maestra» guarda la imagen y las zonas { id, x, y, w, h, etiqueta } (en fracciones de la imagen, 0 a 1).
+// Si se pregunta cada zona por separado, cada zona extra es una tarjeta hermana { tipo: "oclusion", grupo: idMaestra,
+// zona } sin imagen propia: así la imagen viaja una sola vez. `zona` vacío = se tapan y preguntan todas juntas.
+export const maestraOclusion = (d, t) => (t.grupo ? buscarTarjeta(d, t.grupo) : t);
+export const grupoOclusion = (d, maestra) => d.tarjetas.filter((x) => x.id === maestra.id || (x.tipo === "oclusion" && x.grupo === maestra.id));
+
+// Deja el grupo al día con las zonas de la maestra: crea las hermanas que faltan y borra las de zonas que ya no existen.
+// Devuelve { nuevas, borradas }.
+export function sincronizarOclusion(d, m, { porZona = true } = {}) {
+  const zonas = m.zonas || [];
+  const hermanas = d.tarjetas.filter((x) => x.tipo === "oclusion" && x.grupo === m.id);
+  let nuevas = 0, borradas = 0;
+  if (!porZona || !zonas.length) {
+    m.zona = "";
+    borradas = hermanas.length;
+    d.tarjetas = d.tarjetas.filter((x) => !(x.tipo === "oclusion" && x.grupo === m.id));
+    return { nuevas, borradas };
+  }
+  const ids = new Set(zonas.map((z) => z.id));
+  if (!m.zona || !ids.has(m.zona)) {
+    const usadas = new Set(hermanas.filter((h) => ids.has(h.zona)).map((h) => h.zona));
+    m.zona = (zonas.find((z) => !usadas.has(z.id)) || zonas[0]).id;
+  }
+  const vistas = new Set([m.zona]);
+  d.tarjetas = d.tarjetas.filter((x) => {
+    if (x.tipo !== "oclusion" || x.grupo !== m.id) return true;
+    if (!ids.has(x.zona) || vistas.has(x.zona)) { borradas++; return false; }
+    vistas.add(x.zona);
+    return true;
+  });
+  for (const z of zonas) {
+    if (vistas.has(z.id)) continue;
+    nuevaTarjeta(d, { tipo: "oclusion", grupo: m.id, zona: z.id, frente: "", reverso: "", areas: [...(m.areas || [])] });
+    nuevas++;
+  }
+  for (const h of d.tarjetas) if (h.tipo === "oclusion" && h.grupo === m.id) h.areas = [...(m.areas || [])];
+  return { nuevas, borradas };
 }
 
 // ---------- tarjetas de huecos ----------
@@ -87,6 +138,7 @@ export const tieneHuecos = (texto) => leerHuecos(texto).huecos.length > 0;
 const util = (d, t) => {
   const x = textoTarjeta(d, t);
   if (t.tipo === "huecos") return !!x.huecos?.length;
+  if (t.tipo === "oclusion") return !!(x.imagen && x.oclusion?.preguntadas.length);
   return !!((String(x.frente || "").trim() || x.imagen || x.audio) && String(x.reverso || "").trim());
 };
 export const vencida = (t, ahora = new Date()) => !t.suspendida && !!t.fsrs && new Date(t.fsrs.due) <= ahora;
