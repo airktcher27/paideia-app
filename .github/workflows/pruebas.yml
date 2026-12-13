@@ -27,7 +27,7 @@ jobs:
   # 0.9 · La app en un Chromium de verdad: todas las vistas (PC y celular), dos dispositivos que se
   # sincronizan con un GitHub de mentira y una tarjeta de imagen con zonas dibujada con el ratón.
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright todavía no trae Chromium para la imagen más nueva
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
