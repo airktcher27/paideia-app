@@ -1,6 +1,6 @@
 // Permite abrir Paideia sin internet (solo en la versión web; la app nativa ya trae sus archivos).
 // Siempre intenta traer la versión nueva primero.
-const CACHE = "paideia-v0.10.0";
+const CACHE = "paideia-v0.11.0";
 const ARCHIVOS = [
   "./",
   "css/estilos.css",
@@ -152,7 +152,11 @@ const ARCHIVOS = [
   "rutas/psicologia-6.md",
   "rutas/psicologia-7.md",
   "rutas/psicologia-8.md",
-  "rutas/psicologia-9.md"
+  "rutas/psicologia-9.md",
+  "rutas/telefonia-1.md",
+  "rutas/telefonia-2.md",
+  "rutas/telefonia-3.md",
+  "rutas/telefonia-4.md"
 ];
 
 self.addEventListener("install", (e) => {

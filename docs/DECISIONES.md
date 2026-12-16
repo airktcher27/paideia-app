@@ -2,6 +2,13 @@
 
 Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las más nuevas arriba.
 
+## Telefonía IP (dic 2026, v0.11.0)
+
+- **Es una serie nueva, no un área nueva.** Va en el área Programación (redes, servidores y código), con su propia clave de serie (`telefonia`) para que se encadenen sus partes y para que sus archivos de lectura vayan a `Telefonía IP/Parte N`. Así no cambia la lista fija de áreas ni se crean áreas en los equipos que ya tienen datos.
+- **Cuatro partes, en el orden en que se necesitan para montar la central**: redes, Linux y la voz en la red; Asterisk y el repartidor en Python; WebRTC y el borde con Kamailio y rtpengine; red del sitio, alta disponibilidad, carga y operación. Cada parte termina con un caso simulado de una falla real de telefonía.
+- **Sin datos del laboratorio ni del sitio del usuario**: el repo es público, así que los ejercicios hablan de «tu laboratorio» y los ejemplos usan direcciones de documentación.
+- **Se estudia en Asterisk 22 LTS y se apunta a 24 LTS para producción**, por el ciclo de soporte publicado en la documentación de Asterisk.
+
 ## Lo que faltaba del plan (dic 2026, v0.9.0)
 
 - **Sin el tutor con Claude**, a pedido del usuario.

@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.11.0 · 16 dic 2026
+Serie nueva **Telefonía IP**, en el área Programación: cuatro partes para montar, entender y mantener una central de llamadas propia con Asterisk.
+
+- **Telefonía IP 1 · Redes, Linux y la voz en la red** (inicial): capas, subredes, DHCP, NAT y VLAN; Linux en el servidor; capturas con tcpdump, Wireshark y sngrep; SIP, SDP, RTP, códecs y calidad de la voz.
+- **Telefonía IP 2 · Asterisk por dentro y un repartidor de llamadas en Python** (intermedio): arquitectura, PJSIP y NAT, dialplan y colas, ARI y AMI, Python asíncrono, Redis y PostgreSQL.
+- **Telefonía IP 3 · WebRTC, la consola del agente y el borde con Kamailio y rtpengine** (avanzado): TLS y certificados propios, WebRTC por dentro, SIP.js y FastAPI, Kamailio con dispatcher y rtpengine.
+- **Telefonía IP 4 · Red del sitio, alta disponibilidad, pruebas de carga y operación** (muy avanzado): planear y simular la red en GNS3, QoS y ancho de banda, keepalived y Ansible, SIPp, grabación, Prometheus y HOMER, seguridad y troncales.
+- Cada parte trae preguntas de lectura, controles con clave y criterios, ejercicios de laboratorio y un caso simulado. Se agregan desde **Rutas → Rutas iniciales**.
+
 ## 0.10.0 · 13 dic 2026
 Tema **Sobrio** y **movimiento**, con la base común de todas las apps (diseno-apps 1.0).
 

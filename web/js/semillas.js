@@ -1,10 +1,11 @@
 // Rutas iniciales que trae Paideia (en web/rutas/*.md). Las armó Claude en diciembre de 2026.
 // Cada área es una serie de partes encadenadas, de principiante a muy avanzado (versión 0.4): cuatro por área,
 // salvo Psicología, que tiene diez desde la 0.5 (clínica psicodinámica, humanista, pareja, familia y grupos, otros enfoques y forense).
+// Telefonía IP (0.11) es una serie de cuatro partes dentro del área Programación: montar y mantener una central de llamadas con Asterisk.
 // "activa" marca las que empiezan activas al importarlas por primera vez (CBS 1 y Psicología 1).
 const SERIES = [
   ["cbs", "CBS"], ["psicologia", "Psicología", 10], ["filosofia", "Filosofía"], ["politica", "Política"], ["historia", "Historia"],
-  ["literatura", "Literatura"], ["artes", "Artes"], ["programacion", "Programación"], ["idiomas", "Portugués"],
+  ["literatura", "Literatura"], ["artes", "Artes"], ["programacion", "Programación"], ["telefonia", "Telefonía IP"], ["idiomas", "Portugués"],
 ];
 const ACTIVAS = new Set(["cbs-1", "psicologia-1"]);
 

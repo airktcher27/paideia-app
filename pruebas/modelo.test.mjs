@@ -6,8 +6,9 @@ const M = await import('../web/js/modelo.js');
 const { SEMILLAS, siguienteSemilla, semillaPorId } = await import('../web/js/semillas.js');
 const { aRegistros, desdeRegistros } = await import('../web/js/registros.js');
 
-// Las 42 semillas: cuatro partes por área (diez en Psicología), encadenadas con «requiere».
-assert.equal(SEMILLAS.length, 42);
+// Las 46 semillas: cuatro partes por serie (diez en Psicología), encadenadas con «requiere».
+assert.equal(SEMILLAS.length, 46);
+assert.equal(SEMILLAS.filter((s) => s.area === 'telefonia').length, 4);
 assert.equal(SEMILLAS.filter((s) => s.area === 'psicologia').length, 10);
 assert.ok(SEMILLAS.every((s) => s.partes === SEMILLAS.filter((x) => x.area === s.area).length), 'cada semilla sabe cuántas partes tiene su serie');
 const leidas = new Map(SEMILLAS.map((s) => [s.id, leerRutaMarkdown(readFileSync(new URL(`../web/${s.archivo}`, import.meta.url), 'utf8')).ruta]));
@@ -50,7 +51,7 @@ const minAntes = [...M.minutosPorDia(d).values()].reduce((a, b) => a + b, 0);
 console.log('minutos', minAntes, 'ritmo', M.ritmoSemanal(d), 'fecha est', M.fechaEstimada(d, cbs));
 // registros ida y vuelta
 const d2 = M.normalizarDatos(desdeRegistros(aRegistros(d)));
-assert.equal(d2.rutas.length, 42); assert.equal(Object.keys(d2.progreso).length, 1);
+assert.equal(d2.rutas.length, 46); assert.equal(Object.keys(d2.progreso).length, 1);
 assert.equal(d2.rutas.find((r) => r.semilla === 'politica-3').requiere[0], leidas.get('politica-2').nombre);
 
 // Biblioteca: con un respaldo real (pruebas/datos/biblioteca-muestra.json, que no se sube al repo público) se prueba todo;

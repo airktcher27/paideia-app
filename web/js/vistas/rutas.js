@@ -357,7 +357,7 @@ export async function abrirSemillas() {
   abrirDialogo({
     ancho: true,
     html: `<div class="dialogo-cuerpo"><h2>Rutas iniciales</h2>
-      <p class="ayuda" style="margin:0 0 12px">Nueve áreas, cada una en partes encadenadas de principiante a muy avanzado (cuatro por área; Psicología tiene diez). Vienen marcadas las primeras partes; las demás puedes agregarlas ahora o cuando termines la anterior.</p>
+      <p class="ayuda" style="margin:0 0 12px">Nueve áreas, cada una en partes encadenadas de principiante a muy avanzado (cuatro por área; Psicología tiene diez y Programación suma la serie Telefonía IP). Vienen marcadas las primeras partes; las demás puedes agregarlas ahora o cuando termines la anterior.</p>
       ${antiguas.length ? `<div class="aviso" style="margin-bottom:12px"><label class="casilla" style="margin:0"><input type="checkbox" name="reemplazar" checked>
         Reemplazar ${antiguas.length === 1 ? "tu ruta" : `tus ${antiguas.length} rutas`} de la versión anterior (las que no tienen avance se borran; las que tienen avance se archivan con sus notas)</label></div>` : ""}
       ${series.map((area) => {
