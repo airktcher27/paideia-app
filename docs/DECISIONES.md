@@ -7,6 +7,7 @@ Cada decisión con su porqué, para no volver a discutirla sin necesidad. Las m�
 - **Es una serie nueva, no un área nueva.** Va en el área Programación (redes, servidores y código), con su propia clave de serie (`telefonia`) para que se encadenen sus partes y para que sus archivos de lectura vayan a `Telefonía IP/Parte N`. Así no cambia la lista fija de áreas ni se crean áreas en los equipos que ya tienen datos.
 - **Cuatro partes, en el orden en que se necesitan para montar la central**: redes, Linux y la voz en la red; Asterisk y el repartidor en Python; WebRTC y el borde con Kamailio y rtpengine; red del sitio, alta disponibilidad, carga y operación. Cada parte termina con un caso simulado de una falla real de telefonía.
 - **Sin datos del laboratorio ni del sitio del usuario**: el repo es público, así que los ejercicios hablan de «tu laboratorio» y los ejemplos usan direcciones de documentación.
+- **Quinta parte en 0.12.0 para la aplicación**, en vez de repartir esos temas en las partes 2 a 4: así no cambian las rutas que ya estaban agregadas (sin aviso de Actualizar) y la parte 4 sigue terminando en la central lista para un piloto. La quinta va después porque usa todo lo anterior (repartidor, consola, Kamailio, pruebas de carga).
 - **Se estudia en Asterisk 22 LTS y se apunta a 24 LTS para producción**, por el ciclo de soporte publicado en la documentación de Asterisk.
 
 ## Lo que faltaba del plan (dic 2026, v0.9.0)

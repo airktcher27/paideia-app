@@ -6,9 +6,9 @@ const M = await import('../web/js/modelo.js');
 const { SEMILLAS, siguienteSemilla, semillaPorId } = await import('../web/js/semillas.js');
 const { aRegistros, desdeRegistros } = await import('../web/js/registros.js');
 
-// Las 46 semillas: cuatro partes por serie (diez en Psicología), encadenadas con «requiere».
-assert.equal(SEMILLAS.length, 46);
-assert.equal(SEMILLAS.filter((s) => s.area === 'telefonia').length, 4);
+// Las 47 semillas: cuatro partes por serie (diez en Psicología, cinco en Telefonía IP), encadenadas con «requiere».
+assert.equal(SEMILLAS.length, 47);
+assert.equal(SEMILLAS.filter((s) => s.area === 'telefonia').length, 5);
 assert.equal(SEMILLAS.filter((s) => s.area === 'psicologia').length, 10);
 assert.ok(SEMILLAS.every((s) => s.partes === SEMILLAS.filter((x) => x.area === s.area).length), 'cada semilla sabe cuántas partes tiene su serie');
 const leidas = new Map(SEMILLAS.map((s) => [s.id, leerRutaMarkdown(readFileSync(new URL(`../web/${s.archivo}`, import.meta.url), 'utf8')).ruta]));
@@ -24,6 +24,8 @@ assert.equal(siguienteSemilla('cbs-1').id, 'cbs-2');
 assert.equal(siguienteSemilla('cbs-4'), null);
 assert.equal(siguienteSemilla('psicologia-4').id, 'psicologia-5');
 assert.equal(siguienteSemilla('psicologia-10'), null);
+assert.equal(siguienteSemilla('telefonia-4').id, 'telefonia-5');
+assert.equal(siguienteSemilla('telefonia-5'), null);
 assert.equal(semillaPorId('cbs'), null, 'las semillas de la 0.3 ya no existen');
 
 // Ida y vuelta: exportar una ruta e importarla de nuevo conserva serie, parte y requiere.
@@ -51,7 +53,7 @@ const minAntes = [...M.minutosPorDia(d).values()].reduce((a, b) => a + b, 0);
 console.log('minutos', minAntes, 'ritmo', M.ritmoSemanal(d), 'fecha est', M.fechaEstimada(d, cbs));
 // registros ida y vuelta
 const d2 = M.normalizarDatos(desdeRegistros(aRegistros(d)));
-assert.equal(d2.rutas.length, 46); assert.equal(Object.keys(d2.progreso).length, 1);
+assert.equal(d2.rutas.length, 47); assert.equal(Object.keys(d2.progreso).length, 1);
 assert.equal(d2.rutas.find((r) => r.semilla === 'politica-3').requiere[0], leidas.get('politica-2').nombre);
 
 // Biblioteca: con un respaldo real (pruebas/datos/biblioteca-muestra.json, que no se sube al repo público) se prueba todo;

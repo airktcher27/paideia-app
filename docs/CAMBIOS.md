@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.12.0 · 16 dic 2026
+Quinta parte de la serie **Telefonía IP**.
+
+- **Telefonía IP 5 · La aplicación de la central: roles, casos, WhatsApp, supervisión y pruebas** (muy avanzado): usuarios con contraseñas Argon2id, segundo factor TOTP y sesiones; permisos por rol revisados en la API; casos e historial en PostgreSQL con edición concurrente; tablero en vivo con WebSocket y Redis pub/sub; escuchar, susurrar e intervenir con canales espía de ARI; llamadas salientes con drouting de Kamailio y límites contra fraude; WhatsApp con la API de Meta (webhook firmado, ventana de 24 horas, plantillas, estados); pruebas de navegador con Playwright y micrófono falso; manuales de falla y ensayos.
+- Trae preguntas de lectura, controles con clave y criterios en los seis módulos, un proyecto final de la serie y un caso simulado. Si ya agregaste Telefonía IP 4, Paideia te ofrece la 5 al terminarla; también está en **Rutas → Rutas iniciales**.
+
 ## 0.11.0 · 16 dic 2026
 Serie nueva **Telefonía IP**, en el área Programación: cuatro partes para montar, entender y mantener una central de llamadas propia con Asterisk.
 

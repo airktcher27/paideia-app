@@ -25,8 +25,8 @@ export function pintarHoy(raiz) {
 
   if (!d.rutas.length) {
     html += `<div class="tarjeta tarjeta-destacada"><p class="etiqueta">Para empezar</p>
-      <p class="titulo-paso">Paideia trae 46 rutas armadas para ti</p>
-      <p class="meta">Nueve áreas (CBS, psicología, filosofía, política, historia, literatura, artes, programación y portugués), cada una en partes de principiante a muy avanzado: cuatro por área y diez en psicología. Programación suma una serie de telefonía IP para montar una central de llamadas.</p>
+      <p class="titulo-paso">Paideia trae 47 rutas armadas para ti</p>
+      <p class="meta">Nueve áreas (CBS, psicología, filosofía, política, historia, literatura, artes, programación y portugués), cada una en partes de principiante a muy avanzado: cuatro por área y diez en psicología. Programación suma una serie de telefonía IP, en cinco partes, para montar una central de llamadas.</p>
       <div class="botones-fila" style="margin-top:14px"><button type="button" class="boton" data-accion="semillas">Ver e importar las rutas</button>
       <button type="button" class="boton fantasma" data-accion="importar">Importar una ruta en texto</button></div></div>`;
   } else if (primera) {
